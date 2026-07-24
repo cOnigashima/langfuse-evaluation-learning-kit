@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "LF-YT-001",
+  "capture_status": "captured",
+  "rights": {
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "YouTube channel metadata; no separate redistribution license was identified.",
+    "checked_at": "2026-07-24",
+    "notes": "Metadata for 66 videos is retained in the ignored private directory. Individual transcript rights are assessed in each video manifest."
+  },
+  "artifacts": [
+    {
+      "id": "channel-videos-json",
+      "role": "snapshot",
+      "path": "research/sources/materials/LF-YT-001/private/channel-videos.json",
+      "language": "en",
+      "media_type": "application/json",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "2423cd3b98ff4c56f3e64d85c5a5422935f86e45aadd7155b438c6648c3faf24"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "LF-ACADEMY-001",
+  "capture_status": "captured",
+  "rights": {
+    "redistribution": "allowed",
+    "translation": "allowed",
+    "basis": "langfuse/langfuse-docs MIT License",
+    "checked_at": "2026-07-24",
+    "notes": "Source file from langfuse/langfuse-docs commit e04e0b2e15d29b8af367dc5f816c4efc88853c3b. License copy: research/sources/materials/LICENSES/langfuse-docs-MIT.txt"
+  },
+  "artifacts": [
+    {
+      "id": "original-mdx",
+      "role": "original",
+      "path": "research/sources/materials/LF-ACADEMY-001/public/original.mdx",
+      "language": "en",
+      "media_type": "text/mdx",
+      "storage_scope": "public",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "78c30f5de8094a18933232fab4860043ca60f9e0687bbc21f667830fc3fcac81"
+    }
+  ]
+}

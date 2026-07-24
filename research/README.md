@@ -8,6 +8,8 @@
 sources/registry.json     全ソースの機械可読台帳
 sources/cards/            重要資料の人間向け要約
 sources/INDEX.md           台帳から生成する索引
+sources/COVERAGE.md        公式corpusの取得・登録・review状況
+source-coverage-matrix.md  topicごとの根拠と不足
 topics/<topic>/           章・論点ごとの問い、brief、lab plan
 generated/                topic packet の一時生成物
 raw/                      旧形式。新規取得物は sources/materials/ へ
@@ -30,6 +32,7 @@ raw/                      旧形式。新規取得物は sources/materials/ へ
 ```bash
 npm run sources:check
 npm run sources:index
+npm run sources:catalog
 npm run topic:packet -- scores
 ```
 

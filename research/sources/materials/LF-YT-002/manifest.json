@@ -1,13 +1,47 @@
 {
   "schema_version": 1,
   "source_id": "LF-YT-002",
-  "capture_status": "planned",
+  "capture_status": "captured",
   "rights": {
-    "redistribution": "unassessed",
-    "translation": "unassessed",
-    "basis": "",
-    "checked_at": null,
-    "notes": "字幕取得方法、保存範囲、翻訳公開可否を確認してからartifactを追加する。"
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "YouTube-provided caption tracks; no separate redistribution license was identified.",
+    "checked_at": "2026-07-24",
+    "notes": "English and Japanese caption tracks are retained only in the ignored private directory. Do not commit or publish them without confirming permission."
   },
-  "artifacts": []
+  "artifacts": [
+    {
+      "id": "watch-page-html",
+      "role": "snapshot",
+      "path": "research/sources/materials/LF-YT-002/private/watch.html",
+      "language": "en",
+      "media_type": "text/html",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "1461001c24eb321100eeb74d42fcc2dd8e27655c3279ace4e4d9e429b9907bfd"
+    },
+    {
+      "id": "transcript-en-vtt",
+      "role": "transcript",
+      "path": "research/sources/materials/LF-YT-002/private/transcript.en.vtt",
+      "language": "en",
+      "media_type": "text/vtt",
+      "storage_scope": "private",
+      "derived_from": "watch-page-html",
+      "captured_at": "2026-07-24",
+      "sha256": "8e38ed0990ee32197c096c0e970b005e903987d9b1970e243673c9a11bf63bbb"
+    },
+    {
+      "id": "translation-ja-vtt",
+      "role": "translation",
+      "path": "research/sources/materials/LF-YT-002/private/translation.ja.vtt",
+      "language": "ja",
+      "media_type": "text/vtt",
+      "storage_scope": "private",
+      "derived_from": "transcript-en-vtt",
+      "captured_at": "2026-07-24",
+      "sha256": "3658b6fc4c33881c000442f8f2e5d69b1767f39f0b93151cb96c9424feccb4f0"
+    }
+  ]
 }

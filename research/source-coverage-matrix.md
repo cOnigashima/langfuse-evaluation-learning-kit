@@ -1,5 +1,7 @@
 # Source Coverage Matrix
 
+これはtopicごとに「何を根拠にでき、何が不足しているか」を見る表です。公式サイト・GitHub・YouTubeから何件取得したかは `research/sources/COVERAGE.md`、引用可能なSource IDは `research/sources/registry.json` を正本にします。
+
 | Topic | Definition / current behavior | Hands-on / video | Research / critique | Japanese / practice | Main gap |
 |---|---|---|---|---|---|
 | why-evaluation | `LF-EVAL-001`, `LF-EVAL-002`, `LF-BLOG-001` | local baseline | evaluation literature to expand | `JP-TECHDOCTOR-001` | business/product examples |

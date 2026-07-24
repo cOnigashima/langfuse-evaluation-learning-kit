@@ -2,6 +2,8 @@
 
 `research/contexts/` は、Source materialとOntologyから記事の問いに必要な情報だけを組み立てる層です。
 
+Context engineering自体の記事を作ることが目的ではありません。LangfuseとLLM評価の記事を書く際に、必要なSourceとClaimだけをagentへ渡すために使います。
+
 ## 構成
 
 ```text

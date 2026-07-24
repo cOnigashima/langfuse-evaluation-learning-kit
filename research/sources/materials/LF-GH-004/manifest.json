@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "LF-GH-004",
+  "capture_status": "captured",
+  "rights": {
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "No license file was identified in langfuse/langfuse-workshop at commit abeaea98c657e1f01c86eeaeecf8647afb07dcb5.",
+    "checked_at": "2026-07-24",
+    "notes": "Learner lessons, instructor notes, code, data, and assets are retained only in the ignored private directory."
+  },
+  "artifacts": [
+    {
+      "id": "repository-snapshot-tar-gz",
+      "role": "snapshot",
+      "path": "research/sources/materials/LF-GH-004/private/langfuse-workshop-abeaea9.tar.gz",
+      "language": "en",
+      "media_type": "application/gzip",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "d47b037aca0a9d694817ca37a3d03732c312559768d2038477fe7185cbd10373"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "LF-BLOG-INDEX-001",
+  "capture_status": "captured",
+  "rights": {
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "Rendered website snapshot; no separate redistribution license was identified for the complete HTML response.",
+    "checked_at": "2026-07-24",
+    "notes": "The rendered index snapshot is retained only in the ignored private directory. Individual blog source files are captured through LF-GH-002 under the upstream repository MIT license."
+  },
+  "artifacts": [
+    {
+      "id": "blog-index-html",
+      "role": "snapshot",
+      "path": "research/sources/materials/LF-BLOG-INDEX-001/private/original.html",
+      "language": "en",
+      "media_type": "text/html",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "0a233f5a6ab76332a24c33d021ed83248545b614235db9d485d4accd69c8b099"
+    }
+  ]
+}

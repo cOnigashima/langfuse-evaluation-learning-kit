@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source_id": "LF-YT-005",
+  "capture_status": "captured",
+  "rights": {
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "YouTube-provided caption tracks; no separate redistribution license was identified.",
+    "checked_at": "2026-07-24",
+    "notes": "English and Japanese captions are retained only in the ignored private directory. Do not commit or publish them without confirming permission."
+  },
+  "artifacts": [
+    {
+      "id": "transcript-en-vtt",
+      "role": "transcript",
+      "path": "research/sources/materials/LF-YT-005/private/transcript.en.vtt",
+      "language": "en",
+      "media_type": "text/vtt",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "619e6b5d0c3e79b4082a2b18fe3cc2bf1d37b19a576d7fa763446310686fb6f6"
+    },
+    {
+      "id": "translation-ja-vtt",
+      "role": "translation",
+      "path": "research/sources/materials/LF-YT-005/private/translation.ja.vtt",
+      "language": "ja",
+      "media_type": "text/vtt",
+      "storage_scope": "private",
+      "derived_from": "transcript-en-vtt",
+      "captured_at": "2026-07-24",
+      "sha256": "3946bca385a12ac1ffc52ccdb2a2ea371af889a56570366753b3beeb06cea155"
+    }
+  ]
+}

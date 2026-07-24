@@ -1,0 +1,72 @@
+---
+title: 概要
+description: Score は評価結果を保存するための Langfuse の共通データオブジェクトです。Score の型、作成方法、使いどころを説明します。
+sidebarTitle: 概要
+---
+
+> 翻訳注記: これは Langfuse 公式ドキュメント `Scores / Overview` の日本語訳です。原文は同じディレクトリの `original.mdx` を参照してください。製品固有のオブジェクト名は、原文との対応を保つため英語表記を残しています。
+
+# Scores
+
+Score は、評価結果を保存するための Langfuse の共通データオブジェクトです。[人手によるアノテーション](/docs/evaluation/evaluation-methods/scores-via-ui)、[LLM judge](/docs/evaluation/evaluation-methods/llm-as-a-judge)、[プログラムによるチェック](/docs/evaluation/evaluation-methods/scores-via-sdk)、エンドユーザーからのフィードバックなど、LLM の出力に品質上の判断を付与したいとき、その結果は Score として保存されます。
+
+すべての Score には、`"correctness"` や `"helpfulness"` のような **name**、**value**、そして **[data type](#score-types)** があります。追加の文脈を記録するための **[comment](#score-comments)** も任意で付けられます。
+
+Score は [trace](/docs/observability/data-model#observations-and-traces)、[observation](/docs/observability/data-model#observations-and-traces)、[session](/docs/observability/data-model#sessions)、[dataset run](/docs/evaluation/experiments/data-model) に関連付けられます。最も一般的なのは、1回のエンドツーエンドのやり取りを評価するために trace へ関連付ける方法です。
+
+作成した Score は [Score Analytics](/docs/evaluation/scores/score-analytics) に表示され、[カスタムダッシュボード](/docs/metrics/features/custom-dashboards)で可視化でき、[API](/docs/api)から問い合わせることもできます。
+
+## Score を使う場面 [#when-to-use-scores]
+
+Score は、アプリケーションが「何をしているか」の観測から一歩進み、「どの程度うまくできているか」を測りたいときに役立ちます。代表的な用途は次のとおりです。
+
+- **ユーザーフィードバックの収集**: ユーザーの高評価／低評価や星評価を取得し、trace に関連付けます。[ユーザーフィードバックのガイド](/docs/observability/features/user-feedback)を参照してください。
+- **本番品質のモニタリング**: [LLM-as-a-Judge](/docs/evaluation/evaluation-methods/llm-as-a-judge) のような自動 evaluator を設定し、実際の trace に対して hallucination、relevance、tone などを継続的に採点します。
+- **ガードレールの実行**: PII 検出、形式検証、コンテンツポリシーへの適合など、安全性チェックを出力が通過したか採点します。
+- **実験による変更の比較**: prompt、model、pipeline を変更したとき、[experiment](/docs/evaluation/experiments)を実行して新しいバージョンを dataset に対して採点します。
+
+## Score の型 [#score-types]
+
+Langfuse は4種類の Score の data type をサポートします。
+
+| Type          | Value                                                                  | 使う場面                                                                                                                                                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NUMERIC`     | 浮動小数点数（例: `0.9`）                                              | accuracy、relevance、similarity score のような連続値による判断                                                                                                                                                                                            |
+| `CATEGORICAL` | 事前定義したカテゴリの文字列（例: `"correct"`、`"partially correct"`） | 選択肢があらかじめ分かっている離散的な分類                                                                                                                                                                                                                |
+| `BOOLEAN`     | `0` または `1`                                                         | hallucination 検出や形式検証のような pass/fail チェック                                                                                                                                                                                                   |
+| `TEXT`        | 自由記述の文字列（1〜500文字）                                         | reviewer note や定性的フィードバックのような、自由記述によるアノテーション。定量化できる Score へ形式化する前の [open coding](https://en.wikipedia.org/wiki/Open_coding) や [axial coding](https://en.wikipedia.org/wiki/Axial_coding) でよく使われます。 |
+
+<Callout type="info">
+  Text Score
+  は、定性的で自由記述の採点のために設計されています。自由記述テキストは意味のある集計や比較ができないため、Text
+  Score は
+  [experiment](/docs/evaluation/core-concepts#experiments)、[LLM-as-a-Judge](/docs/evaluation/evaluation-methods/llm-as-a-judge)、[Score
+  Analytics](/docs/evaluation/scores/score-analytics) ではサポートされません。
+</Callout>
+
+## Score の作成方法 [#how-to-create-scores]
+
+Score を追加する方法は5つあります。
+
+- **LLM-as-a-Judge**: 独自の基準（hallucination、tone、relevance など）に基づいて trace を採点する[自動 evaluator](/docs/evaluation/evaluation-methods/llm-as-a-judge)を設定します。数値またはカテゴリの Score と、その判断理由を返せます。実際の本番 trace にも experiment の結果にも適用できます。
+- **Code evaluator**: Langfuse 上で[独自の Python または TypeScript evaluator](/docs/evaluation/evaluation-methods/code-evaluators)を実行し、完全一致、JSON 検証、独自の業務ルールといった決定的なチェックを行います。
+- **UI からの Score**: チームメンバーが Langfuse UI 上で trace、observation、session を[手動で採点](/docs/evaluation/evaluation-methods/scores-via-ui)します。事前に [score config](/faq/all/manage-score-configs) を設定する必要があります。
+- **Annotation Queue**: reviewer が trace のまとまりを順に処理する[構造化されたレビューワークフロー](/docs/evaluation/evaluation-methods/annotation-queues)を設定します。
+- **API/SDK からの Score**: アプリケーションコードから [Langfuse API/SDK を使って Score を追加](/docs/evaluation/evaluation-methods/scores-via-sdk)します。高評価／低評価や星評価などのユーザーフィードバック、ガードレールの結果、独自の評価パイプラインにはこの方法を使います。
+
+## Score と Tag のどちらを使うべきか [#scores-vs-tags]
+
+|              | Scores                                                         | Tags                                     |
+| ------------ | -------------------------------------------------------------- | ---------------------------------------- |
+| **目的**     | 対象が「どの程度よいか」を測る                                 | 対象が「何であるか」を記述する           |
+| **データ**   | 数値、カテゴリ、真偽値、テキスト                               | 単純な文字列ラベル                       |
+| **追加時期** | trace の作成から長時間が経過したあとを含め、いつでも追加できる | tracing 中に設定し、その後は変更できない |
+| **用途**     | 品質測定、分析、実験                                           | フィルタリング、セグメンテーション、整理 |
+
+目安として、tracing の時点でカテゴリが分かっている場合（どの機能や API endpoint が trace を発生させたか、など）は tag を使います。trace をあとから分類または評価する必要がある場合は Score を使います。
+
+## Score の Comment [#score-comments]
+
+すべての Score には任意の **comment** フィールドがあります。LLM judge がその Score を付けた理由、reviewer note、Score の値を理解する助けとなる文脈などを記録できます。Comment は Langfuse UI で Score と一緒に表示されます。
+
+単独の定性的フィードバックを記録する場合は、comment ではなく [`TEXT` Score](#score-types) を使ってください。Comment は、既存の Score に判断理由を補足する用途に適しています。

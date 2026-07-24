@@ -1,13 +1,7 @@
 #!/usr/bin/env node
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
-import {
-  createReporter,
-  displayPath,
-  exists,
-  fromRoot,
-  walkFiles,
-} from "./lib/fs-utils.mjs";
+import { createReporter, displayPath, exists, fromRoot, walkFiles } from "./lib/fs-utils.mjs";
 
 const report = createReporter("local references");
 const scanRoots = [
@@ -45,9 +39,7 @@ const repositoryRoots = [
   "research",
   "scripts",
 ];
-const rootPattern = repositoryRoots
-  .map((value) => value.replaceAll(".", "\\."))
-  .join("|");
+const rootPattern = repositoryRoots.map((value) => value.replaceAll(".", "\\.")).join("|");
 const pathPattern = new RegExp(
   `(?:^|[\\s('"\\x60])((?:${rootPattern})(?:\\/[A-Za-z0-9_.@\\-]+)+\\/?)`,
   "gmu",
@@ -71,12 +63,11 @@ for (const root of scanRoots) {
 const ignoredPrefixes = [
   "research/contexts/generated/",
   "research/generated/",
+  "research/sources/materials/",
   "reports/experiments/generated/",
   "reports/tmp/",
 ];
-const optionalReferences = new Set([
-  ".claude/settings.local.json",
-]);
+const optionalReferences = new Set([".claude/settings.local.json"]);
 const optionalReferencePrefixes = [
   "research/contexts/generated/",
   "research/sources/materials/cache/",

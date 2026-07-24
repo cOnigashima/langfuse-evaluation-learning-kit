@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "LF-WORKSHOP-002",
+  "capture_status": "captured",
+  "rights": {
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "No license file was identified in langfuse/langfuse-workshop at commit abeaea98c657e1f01c86eeaeecf8647afb07dcb5.",
+    "checked_at": "2026-07-24",
+    "notes": "The README snapshot is retained only in the ignored private directory."
+  },
+  "artifacts": [
+    {
+      "id": "original-readme",
+      "role": "original",
+      "path": "research/sources/materials/LF-WORKSHOP-002/private/original.md",
+      "language": "en",
+      "media_type": "text/markdown",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "74c3d4c6b583313f6eee17f2edeafe39a226393d3d9dbdc66495e60fb1cc7d09"
+    }
+  ]
+}

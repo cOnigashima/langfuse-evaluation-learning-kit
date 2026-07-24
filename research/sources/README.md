@@ -6,21 +6,29 @@
 
 - `registry.json`: 全ソースの機械可読台帳
 - `INDEX.md`: registry から生成する一覧
+- `official-catalog.json`: 公式repo／YouTubeから発見した全itemとregistryの対応
+- `COVERAGE.md`: 発見・取得・個別登録・reviewの件数
+- `official-reference-leads.json`: 公式Docsが参照する外部URLの発見台帳
+- `REFERENCE_LEADS.md`: Libraryと外部参照先を読むための一覧
 - `cards/`: 複数回使う重要資料の要約と検証メモ
 
 ```bash
 npm run sources:check
 npm run sources:index
+npm run sources:catalog
+npm run sources:leads
 ```
+
+`registry.json` は引用可能なSource IDの正本です。`official-catalog.json` は網羅性を確認するための棚卸しであり、別のSource台帳ではありません。Catalog上の未登録itemは、collection Source IDとsnapshot pathで原文へ戻れます。Claimとして使う段階で個別Source IDへ昇格します。
 
 ## status
 
-| status | 意味 | 原稿の根拠に使えるか |
-|---|---|---|
-| `indexed` | URL と metadata だけ登録 | 原則まだ使わない |
-| `metadata-needs-review` | タイトル・公開日・動画 chapter 等が未確認 | 使わない |
-| `reviewed` | 原典を開き、内容と metadata を確認 | claim fit を確認して使う |
-| `stale` | 古い、または current behavior の根拠に不向き | 歴史・比較用途のみ |
+| status                  | 意味                                         | 原稿の根拠に使えるか     |
+| ----------------------- | -------------------------------------------- | ------------------------ |
+| `indexed`               | URL と metadata だけ登録                     | 原則まだ使わない         |
+| `metadata-needs-review` | タイトル・公開日・動画 chapter 等が未確認    | 使わない                 |
+| `reviewed`              | 原典を開き、内容と metadata を確認           | claim fit を確認して使う |
+| `stale`                 | 古い、または current behavior の根拠に不向き | 歴史・比較用途のみ       |
 
 `reviewed` でも、その資料があらゆる主張を支えるわけではありません。実際の文章と source-to-claim fit を監査します。
 

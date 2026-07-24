@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "LF-GH-002",
+  "capture_status": "captured",
+  "rights": {
+    "redistribution": "allowed",
+    "translation": "allowed",
+    "basis": "langfuse/langfuse-docs MIT License",
+    "checked_at": "2026-07-24",
+    "notes": "Text, notebook, and metadata snapshot from commit e04e0b2e15d29b8af367dc5f816c4efc88853c3b. Large snapshot stays private to avoid vendoring the entire upstream repository. License copy: research/sources/materials/LICENSES/langfuse-docs-MIT.txt"
+  },
+  "artifacts": [
+    {
+      "id": "content-snapshot-tar-gz",
+      "role": "snapshot",
+      "path": "research/sources/materials/LF-GH-002/private/langfuse-docs-e04e0b2-content.tar.gz",
+      "language": "en",
+      "media_type": "application/gzip",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "25e69afedea82e4648017ee070db8c498aa45feb6f8ad8b1af54b65fc1ea8903"
+    }
+  ]
+}

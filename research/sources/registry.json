@@ -1107,54 +1107,234 @@
       "notes": "接続変数: LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY / LANGFUSE_BASE_URL。ソースカード未作成。"
     },
     {
-      "id": "ANTHROPIC-CTX-001",
-      "title": "Effective context engineering for AI agents",
-      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
-      "kind": "official-blog",
-      "publisher": "Anthropic",
+      "id": "LF-GUIDES-001",
+      "title": "Langfuse Guides",
+      "url": "https://langfuse.com/guides",
+      "kind": "official-page",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "guides",
+        "cookbooks",
+        "videos",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "Official Guides entrypoint reviewed and captured from langfuse/langfuse-docs commit e04e0b2e15d29b8af367dc5f816c4efc88853c3b."
+    },
+    {
+      "id": "LF-ACADEMY-001",
+      "title": "Langfuse Academy",
+      "url": "https://langfuse.com/academy",
+      "kind": "official-academy",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "ai-engineering-loop",
+        "tracing",
+        "monitoring",
+        "datasets",
+        "experiments",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "Official Academy entrypoint reviewed; all 19 Academy source pages are included in the LF-GH-002 local snapshot."
+    },
+    {
+      "id": "LF-WORKSHOP-002",
+      "title": "Langfuse Workshop - the AI engineering loop, end to end",
+      "url": "https://langfuse.com/workshop",
+      "kind": "official-workshop",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "workshop",
+        "ai-engineering-loop",
+        "tracing",
+        "prompt-management",
+        "monitoring",
+        "datasets",
+        "experiments",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "Official Workshop entrypoint reviewed against langfuse/langfuse-workshop commit abeaea98c657e1f01c86eeaeecf8647afb07dcb5."
+    },
+    {
+      "id": "LF-LIBRARY-001",
+      "title": "AI Engineering Library",
+      "url": "https://langfuse.com/library",
+      "kind": "official-library",
+      "publisher": "Langfuse",
       "language": "en",
       "authority": "official-secondary",
+      "status": "reviewed",
+      "topics": [
+        "reading-list",
+        "ai-engineering",
+        "evaluation",
+        "prompting",
+        "agents"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "Official curated reading-list entrypoint reviewed and captured. Linked third-party resources require separate Source IDs before use as evidence."
+    },
+    {
+      "id": "LF-BLOG-INDEX-001",
+      "title": "Langfuse Blog",
+      "url": "https://langfuse.com/blog",
+      "kind": "official-blog-index",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "blog",
+        "product-updates",
+        "ai-engineering"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "Blog entrypoint reviewed; 75 official blog source files are included in the LF-GH-002 local snapshot."
+    },
+    {
+      "id": "LF-GH-004",
+      "title": "langfuse/langfuse-workshop",
+      "url": "https://github.com/langfuse/langfuse-workshop",
+      "kind": "official-github",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "workshop",
+        "typescript",
+        "ai-engineering-loop",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "Repository metadata and commit abeaea98c657e1f01c86eeaeecf8647afb07dcb5 reviewed. No license file was found; local snapshot remains private."
+    },
+    {
+      "id": "BLOG-EUGENE-EVAL-001",
+      "title": "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)",
+      "url": "https://eugeneyan.com/writing/llm-evaluators/",
+      "kind": "expert-blog",
+      "publisher": "Eugene Yan",
+      "language": "en",
+      "authority": "expert-secondary",
       "status": "indexed",
       "topics": [
-        "context-engineering",
+        "llm-as-a-judge",
+        "meta-evaluation",
+        "human-alignment",
+        "bias"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "BLOG-HAMEL-EVALS-001",
+      "title": "Your AI Product Needs Evals",
+      "url": "https://hamel.dev/blog/posts/evals/",
+      "kind": "expert-blog",
+      "publisher": "Hamel Husain",
+      "language": "en",
+      "authority": "expert-secondary",
+      "status": "indexed",
+      "topics": [
+        "why-evaluation",
+        "evaluation-system",
+        "tracing",
+        "rag"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "BLOG-HAMEL-EVAL-FAQ-001",
+      "title": "LLM Evals: Everything You Need to Know",
+      "url": "https://hamel.dev/blog/posts/evals-faq/",
+      "kind": "expert-blog",
+      "publisher": "Hamel Husain and Shreya Shankar",
+      "language": "en",
+      "authority": "expert-secondary",
+      "status": "indexed",
+      "topics": [
+        "evaluation",
+        "error-analysis",
+        "human-evaluation",
+        "production"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "BLOG-HAMEL-JUDGE-001",
+      "title": "Using LLM-as-a-Judge For Evaluation: A Complete Guide",
+      "url": "https://hamel.dev/blog/posts/llm-judge/",
+      "kind": "expert-blog",
+      "publisher": "Hamel Husain",
+      "language": "en",
+      "authority": "expert-secondary",
+      "status": "indexed",
+      "topics": [
+        "llm-as-a-judge",
+        "datasets",
+        "error-analysis",
+        "human-evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "BLOG-SHREYA-FLYWHEEL-001",
+      "title": "Data Flywheels for LLM Applications",
+      "url": "https://www.sh-reya.com/blog/ai-engineering-flywheel/",
+      "kind": "expert-blog",
+      "publisher": "Shreya Shankar",
+      "language": "en",
+      "authority": "expert-secondary",
+      "status": "indexed",
+      "topics": [
+        "llmops",
+        "evaluation",
+        "monitoring",
+        "continuous-improvement"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "COURSE-HF-AGENT-EVAL-001",
+      "title": "AI Agent Observability & Evaluation",
+      "url": "https://huggingface.co/learn/agents-course/bonus-unit2/introduction",
+      "kind": "course",
+      "publisher": "Hugging Face",
+      "language": "en",
+      "authority": "expert-secondary",
+      "status": "indexed",
+      "topics": [
         "agents",
-        "agent-harness"
-      ],
-      "retrieved_at": "2026-07-24",
-      "last_verified_at": "",
-      "notes": "Added by register-source; content review pending."
-    },
-    {
-      "id": "W3C-OWL-001",
-      "title": "OWL 2 Web Ontology Language Primer (Second Edition)",
-      "url": "https://www.w3.org/TR/owl2-primer/",
-      "kind": "standard",
-      "publisher": "W3C",
-      "language": "en",
-      "authority": "primary",
-      "status": "indexed",
-      "topics": [
-        "ontology",
-        "knowledge-representation",
-        "semantic-web"
-      ],
-      "retrieved_at": "2026-07-24",
-      "last_verified_at": "",
-      "notes": "Added by register-source; content review pending."
-    },
-    {
-      "id": "W3C-RDF-001",
-      "title": "RDF 1.2 Primer",
-      "url": "https://www.w3.org/TR/rdf12-primer/",
-      "kind": "standard-draft",
-      "publisher": "W3C",
-      "language": "en",
-      "authority": "primary",
-      "status": "indexed",
-      "topics": [
-        "ontology",
-        "rdf",
-        "knowledge-representation"
+        "observability",
+        "evaluation",
+        "llm-as-a-judge"
       ],
       "retrieved_at": "2026-07-24",
       "last_verified_at": "",

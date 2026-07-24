@@ -20,6 +20,17 @@
       "derived_from": null,
       "captured_at": "2026-07-24",
       "sha256": "9c202b0d73ddf7c69f6483d2fd04c005e8799f6d52826917fc95dfd6a189ce94"
+    },
+    {
+      "id": "translation-ja-mdx",
+      "role": "translation",
+      "path": "research/sources/materials/LF-SCORE-001/public/translation.ja.mdx",
+      "language": "ja",
+      "media_type": "text/mdx",
+      "storage_scope": "public",
+      "derived_from": "original-mdx",
+      "captured_at": "2026-07-24",
+      "sha256": "ee54e9226f6069bbb18d6ef2ffdff0ebac70ed4b0edf9bfd89486601d443bdf2"
     }
   ]
 }

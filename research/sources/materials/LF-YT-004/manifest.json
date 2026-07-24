@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "LF-YT-004",
+  "capture_status": "partial",
+  "rights": {
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "YouTube-provided caption track; no separate redistribution license was identified.",
+    "checked_at": "2026-07-24",
+    "notes": "English captions are retained only in the ignored private directory. Japanese caption retrieval was rate-limited and remains pending."
+  },
+  "artifacts": [
+    {
+      "id": "transcript-en-vtt",
+      "role": "transcript",
+      "path": "research/sources/materials/LF-YT-004/private/transcript.en.vtt",
+      "language": "en",
+      "media_type": "text/vtt",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "1430126ce7b5fc8372c1b3305342939546e287edd372bafc93eadc1808d0ad22"
+    }
+  ]
+}

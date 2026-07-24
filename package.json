@@ -13,6 +13,8 @@
     "check": "node scripts/check-all.mjs && npm run typecheck && npm run test",
     "sources:check": "node scripts/check-sources.mjs",
     "sources:index": "node scripts/build-source-index.mjs",
+    "sources:catalog": "node scripts/build-official-source-catalog.mjs",
+    "sources:leads": "node scripts/build-source-leads.mjs",
     "sources:add": "node scripts/register-source.mjs",
     "materials:check": "node scripts/check-source-materials.mjs",
     "ontology:check": "node scripts/check-ontology.mjs",

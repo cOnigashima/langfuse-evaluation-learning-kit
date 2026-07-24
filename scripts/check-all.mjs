@@ -6,6 +6,9 @@ import { fromRoot } from "./lib/fs-utils.mjs";
 const baseOnly = argv.includes("--base");
 const checks = [
   "check-sources.mjs",
+  "check-source-materials.mjs",
+  "check-ontology.mjs",
+  "check-contexts.mjs",
   "check-zenn.mjs",
   "check-datasets.mjs",
   "check-prompts.mjs",

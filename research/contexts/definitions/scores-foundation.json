@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "scores-foundation",
+  "title": "Scoreは評価器ではない",
+  "question": "LangfuseのScoreと評価処理をどう分けて設計するか",
+  "topic": "scores",
+  "source_ids": [
+    "LF-EVAL-002",
+    "LF-EXP-001",
+    "LF-OBS-001",
+    "LF-SCORE-001",
+    "LF-SCORE-002",
+    "LF-SCORE-003"
+  ],
+  "concept_ids": [
+    "concept:score",
+    "concept:evaluation-method",
+    "concept:trace",
+    "concept:observation",
+    "concept:dataset-run"
+  ],
+  "claim_ids": [
+    "claim:score-is-result-not-method",
+    "claim:score-has-four-data-types",
+    "claim:score-attaches-to-multiple-targets",
+    "claim:keyword-baseline-format-can-hide-critical-failure"
+  ],
+  "report_paths": [
+    "reports/experiments/examples/local-baseline-v0.1.md",
+    "reports/decisions/2026-07-24-keep-keyword-baseline-as-negative-control.md"
+  ],
+  "constraints": {
+    "max_claims": 12,
+    "allowed_claim_statuses": ["reviewed"],
+    "include_relation_evidence": true,
+    "require_unresolved_questions": true
+  }
+}

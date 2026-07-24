@@ -16,6 +16,17 @@ topics: [scores]
 - [OFFICIAL] 公式資料の主張。`source_id: EXAMPLE-001`
 - [SOURCE] 論文・実務記事などの主張。`source_id: EXAMPLE-001`
 
+# Corpus artifacts
+
+- Manifest: `research/sources/materials/EXAMPLE-001/manifest.json`
+- 原文・字幕・翻訳の保存範囲と派生元はmanifestを正本にする。
+
+# Knowledge links
+
+- Claims:
+- Concepts:
+- Relations:
+
 # 操作・コード
 
 # 制約・変更されやすい点

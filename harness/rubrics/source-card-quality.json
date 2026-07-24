@@ -4,7 +4,7 @@
   "blocking_failures": [
     "source URL or source ID is missing",
     "claims are presented as official although the source does not support them",
-    "substantial copyrighted text is copied or translated",
+    "substantial source text is copied into a Source card instead of its policy-controlled Source material directory",
     "retrieval or verification date is missing"
   ],
   "criteria": [
@@ -12,7 +12,7 @@
     { "id": "faithfulness", "description": "Summary and claims stay within what the source supports", "weight": 0.3 },
     { "id": "boundaries", "description": "Official fact, inference, author opinion and unresolved questions are separated", "weight": 0.2 },
     { "id": "usefulness", "description": "The card states which question, chapter or lab the source helps with", "weight": 0.15 },
-    { "id": "copyright", "description": "Uses original summary and only minimal quotation", "weight": 0.1 }
+    { "id": "copyright", "description": "Keeps the Source card as an original summary and routes captured text through the Source material manifest", "weight": 0.1 }
   ],
   "pass_threshold": 0.8,
   "human_review_required": true

@@ -1019,6 +1019,146 @@
       "retrieved_at": "2026-07-24",
       "last_verified_at": "2026-07-24",
       "notes": ""
+    },
+    {
+      "id": "LF-SELFHOST-001",
+      "title": "Self-hosting Overview",
+      "url": "https://langfuse.com/self-hosting",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "self-hosting",
+        "deployment"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "source-researcher 2026-07-24 で確認。ソースカード未作成。"
+    },
+    {
+      "id": "LF-SELFHOST-002",
+      "title": "Self-host with Docker Compose",
+      "url": "https://langfuse.com/self-hosting/deployment/docker-compose",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "self-hosting",
+        "docker-compose"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "起動: git clone → docker compose up。web はコンテナ3000。ソースカード未作成。"
+    },
+    {
+      "id": "LF-SELFHOST-003",
+      "title": "Configuration (env vars)",
+      "url": "https://langfuse.com/self-hosting/configuration",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "self-hosting",
+        "configuration"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "必須: NEXTAUTH_SECRET, SALT, ENCRYPTION_KEY(64 hex)。ソースカード未作成。"
+    },
+    {
+      "id": "LF-SELFHOST-004",
+      "title": "Headless Initialization",
+      "url": "https://langfuse.com/self-hosting/headless-initialization",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "self-hosting",
+        "provisioning"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "LANGFUSE_INIT_* で org/project/user/key を初回起動時にシード。ソースカード未作成。"
+    },
+    {
+      "id": "LF-SDK-TS-002",
+      "title": "TypeScript SDK Setup (v5)",
+      "url": "https://langfuse.com/docs/observability/sdk/typescript/setup",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "sdk",
+        "typescript",
+        "configuration"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "接続変数: LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY / LANGFUSE_BASE_URL。ソースカード未作成。"
+    },
+    {
+      "id": "ANTHROPIC-CTX-001",
+      "title": "Effective context engineering for AI agents",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "kind": "official-blog",
+      "publisher": "Anthropic",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "indexed",
+      "topics": [
+        "context-engineering",
+        "agents",
+        "agent-harness"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "W3C-OWL-001",
+      "title": "OWL 2 Web Ontology Language Primer (Second Edition)",
+      "url": "https://www.w3.org/TR/owl2-primer/",
+      "kind": "standard",
+      "publisher": "W3C",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "ontology",
+        "knowledge-representation",
+        "semantic-web"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "W3C-RDF-001",
+      "title": "RDF 1.2 Primer",
+      "url": "https://www.w3.org/TR/rdf12-primer/",
+      "kind": "standard-draft",
+      "publisher": "W3C",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "ontology",
+        "rdf",
+        "knowledge-representation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
     }
   ]
 }

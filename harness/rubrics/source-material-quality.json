@@ -1,0 +1,40 @@
+{
+  "id": "source-material-quality-v1",
+  "name": "Source material quality",
+  "blocking_failures": [
+    "artifact has no registered source ID",
+    "public artifact has no recorded redistribution basis",
+    "public translation has no recorded translation basis",
+    "translation or extraction has no derivation link",
+    "recorded content hash does not match the artifact"
+  ],
+  "criteria": [
+    {
+      "id": "provenance",
+      "description": "Source ID, retrieval date, artifact role and acquisition context are traceable",
+      "weight": 0.25
+    },
+    {
+      "id": "integrity",
+      "description": "Artifact path, media type and optional content hash identify the captured material",
+      "weight": 0.2
+    },
+    {
+      "id": "rights-boundary",
+      "description": "Public, private and metadata-only storage decisions have an explicit basis",
+      "weight": 0.25
+    },
+    {
+      "id": "derivation",
+      "description": "Transcript, extraction and translation artifacts point to their direct parent",
+      "weight": 0.2
+    },
+    {
+      "id": "downstream-use",
+      "description": "The manifest states what Claim, Concept, topic or article the artifact can support",
+      "weight": 0.1
+    }
+  ],
+  "pass_threshold": 0.9,
+  "human_review_required": true
+}

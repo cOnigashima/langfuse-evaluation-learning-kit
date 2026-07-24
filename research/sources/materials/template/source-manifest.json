@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_id": "EXAMPLE-001",
+  "capture_status": "planned",
+  "rights": {
+    "redistribution": "unassessed",
+    "translation": "unassessed",
+    "basis": "",
+    "checked_at": null,
+    "notes": "公開範囲を決める前に原典の利用条件を確認する。"
+  },
+  "artifacts": []
+}

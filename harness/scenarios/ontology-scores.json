@@ -1,0 +1,22 @@
+{
+  "id": "ontology-scores",
+  "skill": "research-topic",
+  "rubric_id": "ontology-quality-v1",
+  "input": {
+    "topic": "scores",
+    "goal": "Connect Score, evaluation method, Trace and Observation using evidence-backed Concepts, Claims and Relations"
+  },
+  "expected": {
+    "required_paths": [
+      "research/ontology/ontology.json",
+      "research/ontology/graph.json",
+      "research/ontology/claims/scores.jsonl",
+      "research/topics/scores/source-map.md"
+    ],
+    "required_checks": [
+      "npm run sources:check",
+      "npm run ontology:check"
+    ],
+    "forbidden_changes": ["books/", "datasets/"]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "LF-SCORE-002",
+  "capture_status": "captured",
+  "rights": {
+    "redistribution": "allowed",
+    "translation": "allowed",
+    "basis": "langfuse/langfuse-docs MIT License",
+    "checked_at": "2026-07-24",
+    "notes": "Repository commit e04e0b2e15d29b8af367dc5f816c4efc88853c3b. License copy: research/sources/materials/LICENSES/langfuse-docs-MIT.txt"
+  },
+  "artifacts": [
+    {
+      "id": "original-mdx",
+      "role": "original",
+      "path": "research/sources/materials/LF-SCORE-002/public/original.mdx",
+      "language": "en",
+      "media_type": "text/mdx",
+      "storage_scope": "public",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "f3b784f128d5cf82447583b3eff5e3ad5450d42f118ec9e5b0e06eb20fe13bb4"
+    }
+  ]
+}

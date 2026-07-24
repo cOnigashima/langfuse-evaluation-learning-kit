@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_id": "LF-YT-002",
+  "capture_status": "planned",
+  "rights": {
+    "redistribution": "unassessed",
+    "translation": "unassessed",
+    "basis": "",
+    "checked_at": null,
+    "notes": "字幕取得方法、保存範囲、翻訳公開可否を確認してからartifactを追加する。"
+  },
+  "artifacts": []
+}

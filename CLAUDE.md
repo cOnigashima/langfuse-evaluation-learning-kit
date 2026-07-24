@@ -34,11 +34,20 @@ Langfuse と LLM アプリケーション評価を、調査・実験・執筆の
 ## Authoring rules
 
 - 章を生成する前に、その章の `research/topics/<topic>/questions.md` と `brief.md` を読む。
+- 対応する `research/contexts/definitions/` がある場合は Context Pack を生成し、全文Source materialではなく選択済みのClaimを執筆入力にする。
 - 重要な主張には source ID を作業原稿上で付ける。Zenn 公開時の表記へ変換してよいが、根拠を失わない。
 - 公式ページの順番を機械的になぞるより、読者が遭遇する問題と操作を優先する。
 - AI が勝手に「体験談」を捏造しない。実行記録がない場合は仮説・予定として書く。
 - 「実際に試した」「確認した」と書くのは、`reports/` または実行ログがある場合だけ。
 - AI臭さ対策は語尾の崩しではなく、実測、失敗、比較、判断、不確実性を入れること。
+
+## Corpus and knowledge rules
+
+- 原文、字幕、抽出、翻訳は `research/sources/materials/<SOURCE_ID>/` で由来と派生元を管理する。
+- `public` artifactは再配布と翻訳公開の根拠を記録する。
+- 根拠が未確認のartifactは `private` または `metadata-only` にする。
+- 外部ClaimとRelationは `source_id` を持ち、実測Claimはreport pathを持つ。
+- Source materialの全文や作業訳を公開原稿へそのまま移さない。
 
 ## Data rules
 
@@ -52,8 +61,12 @@ Langfuse と LLM アプリケーション評価を、調査・実験・執筆の
 ```bash
 npm run check:base
 npm run sources:check
+npm run materials:check
+npm run ontology:check
+npm run contexts:check
 npm run sources:index
 npm run topic:packet -- scores
+npm run context:build -- scores-foundation
 npm run datasets:check
 npm run zenn:check
 npm run lab:local
@@ -73,6 +86,9 @@ npm run lab:langfuse
 
 - `books/`, `articles/`: 公開原稿
 - `research/`: 根拠と学習パケット
+- `research/sources/materials/`: Source IDごとの原文、字幕、抽出、翻訳
+- `research/ontology/`: Claim、Concept、Relation
+- `research/contexts/`: 記事単位のContext Pack定義
 - `datasets/`, `prompts/`, `labs/`, `experiments/`: 実践素材
 - `reports/`: 実行結果と判断
 - `authoring/`: 執筆方針

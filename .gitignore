@@ -13,4 +13,7 @@ labs/**/output/
 datasets/raw/private/
 research/raw/private/
 research/raw/cache/
+research/sources/materials/*/private/
+research/sources/materials/cache/
+research/contexts/generated/
 *.log

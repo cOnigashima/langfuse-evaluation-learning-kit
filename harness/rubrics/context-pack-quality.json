@@ -1,0 +1,40 @@
+{
+  "id": "context-pack-quality-v1",
+  "name": "Context Pack quality",
+  "blocking_failures": [
+    "selected Claim has a disallowed review status",
+    "Claim source or Concept provenance is omitted from the pack",
+    "measured Claim is included without its report",
+    "known counterevidence is silently excluded",
+    "private Source material is copied into a public output without a publication decision"
+  ],
+  "criteria": [
+    {
+      "id": "question-fit",
+      "description": "Every selected Claim, Concept and report helps answer the stated question",
+      "weight": 0.25
+    },
+    {
+      "id": "evidence-coverage",
+      "description": "Load-bearing official, research and measured evidence is present",
+      "weight": 0.25
+    },
+    {
+      "id": "provenance",
+      "description": "Source IDs, locators, evidence classes and reports survive composition",
+      "weight": 0.2
+    },
+    {
+      "id": "balance",
+      "description": "Limitations, disagreements and unresolved questions are not optimized away",
+      "weight": 0.15
+    },
+    {
+      "id": "context-discipline",
+      "description": "The pack is bounded and excludes irrelevant Source material",
+      "weight": 0.15
+    }
+  ],
+  "pass_threshold": 0.9,
+  "human_review_required": true
+}

@@ -20,7 +20,6 @@ const protectedPatterns = [
   /^\.git(?:\/|$)/u,
   /^\.env$/u,
   /^datasets\/raw\/private(?:\/|$)/u,
-  /^research\/raw(?:\/|$)/u,
   /^node_modules(?:\/|$)/u,
 ];
 for (const pattern of protectedPatterns) {

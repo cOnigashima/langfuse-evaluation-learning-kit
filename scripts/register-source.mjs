@@ -91,6 +91,25 @@ topics: [${(args.topics.length ? args.topics : ["unclassified"]).join(", ")}]
 - 原典をレビューし、status と last_verified_at を更新する。
 `;
 await writeFile(cardPath, card, "utf8");
+
+const manifestPath = fromRoot(`research/sources/materials/${args.id}/manifest.json`);
+await mkdir(resolve(manifestPath, ".."), { recursive: true });
+const manifest = {
+  schema_version: 1,
+  source_id: args.id,
+  capture_status: "planned",
+  rights: {
+    redistribution: "unassessed",
+    translation: "unassessed",
+    basis: "",
+    checked_at: null,
+    notes: "Created with registry entry; assess before capturing or publishing artifacts.",
+  },
+  artifacts: [],
+};
+await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+
 console.log(`Registered ${args.id}`);
 console.log(`Created research/sources/cards/inbox/${slug}.md`);
-console.log("Next: review the source, move the card to a category, set status=reviewed, then run source checks/index.");
+console.log(`Created research/sources/materials/${args.id}/manifest.json`);
+console.log("Next: assess artifact storage, review the source, move the card, set status=reviewed, then run source/material checks and index.");

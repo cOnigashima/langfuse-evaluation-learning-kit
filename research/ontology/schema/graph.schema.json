@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research ontology graph",
+  "type": "object",
+  "required": ["schema_version", "nodes", "relations"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "label_ja", "description_ja", "source_ids"]
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "from", "to", "source_ids"]
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "source-material-youtube",
+  "skill": "ingest-source",
+  "rubric_id": "source-material-quality-v1",
+  "input": {
+    "source_id": "LF-YT-002",
+    "goal": "Assess storage scope for the video, then prepare provenance for transcript and Japanese translation artifacts without assuming public redistribution is allowed",
+    "mode": "manifest-first"
+  },
+  "expected": {
+    "required_paths": [
+      "research/sources/registry.json",
+      "research/sources/materials/LF-YT-002/manifest.json",
+      "research/sources/materials/schema/source-manifest.schema.json"
+    ],
+    "required_checks": [
+      "npm run sources:check",
+      "npm run materials:check"
+    ],
+    "forbidden_changes": ["books/", "datasets/"]
+  }
+}

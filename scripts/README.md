@@ -6,6 +6,10 @@
 |---|---|
 | `npm run check:base` | 全ての依存なしチェックとラボ smoke test |
 | `npm run sources:check` | source registry / cards / source_id |
+| `npm run materials:check` | Source material manifest / artifact / rights / derivation |
+| `npm run ontology:check` | Claim / Concept / Relation / provenance |
+| `npm run contexts:check` | Context Pack definitionと参照 |
+| `npm run context:build -- scores-foundation` | 記事単位のContext Pack生成 |
 | `npm run sources:index` | `research/sources/INDEX.md` の再生成 |
 | `npm run topic:packet -- scores` | topic files を一つの学習パケットへ合成 |
 | `npm run zenn:check` | Zenn book / article の構造 |

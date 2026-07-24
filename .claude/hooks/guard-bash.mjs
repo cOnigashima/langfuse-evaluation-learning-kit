@@ -19,7 +19,6 @@ const rules = [
   [/\bchmod\s+-R\s+777\b/u, "recursive world-writable permissions are blocked"],
   [/(?:^|[\s/])\.env(?:[\s'";]|$)/u, "do not read or print .env from Claude Bash; use .env.example and let the user manage secrets"],
   [/datasets\/raw\/private\//u, "private raw datasets must not be read through Claude Bash"],
-  [/research\/raw\//u, "unreviewed raw source copies are outside the public workflow"],
 ];
 
 for (const [pattern, reason] of rules) {

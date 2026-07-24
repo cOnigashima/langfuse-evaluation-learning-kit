@@ -9,6 +9,7 @@ LLM 自体の品質ベンチマークではありません。次を揃える軽�
 - どのファイルを変更してはいけないか
 - 何をもって良い成果物とするか
 - 人間が最終確認すべき項目
+- 原文から原稿まで provenance が途切れていないか
 
 ## 構成
 
@@ -18,6 +19,18 @@ harness/
 ├── rubrics/      # 成果物の評価軸
 ├── prompts/      # 手動実行用の共通プロンプト
 └── fixtures/     # 有効・無効な例
+```
+
+ハーネスが扱う流れ:
+
+```text
+registry
+  → Source ID / material / manifest
+  → Claim / Concept / Relation
+  → Context Pack
+  → topic / experiment
+  → chapter
+  → evidence and publication audit
 ```
 
 ## 使い方
@@ -48,11 +61,14 @@ npm run harness:check
 
 - 原典にない主張の捏造
 - 「実際に試した」の捏造
-- 外部資料の長文転載
+- 権利根拠が未確認なartifactの公開領域への配置
+- 翻訳・抽出の `derived_from` 欠落
+- Context Packから既知の反証や不確実性を落とす
+- Source materialの全文や作業訳を公開原稿へ無言で移す
 - 実データ・秘密情報の混入
 - Dataset ラベルの無言変更
 - 章を一般論で埋め、操作・結果・判断がない
 
 ## 人間を外さない
 
-AI が source card を作っても、`status: reviewed` にするのは原典を確認した後です。AI が Experiment report をまとめても、採否判断は著者が行います。harness は判断を自動化するのではなく、判断材料の欠落を減らすために使います。
+AI が Source cardやmaterial manifestを作っても、`status: reviewed` や公開可能性を自動確定しません。AI が Experiment report をまとめても、採否判断は著者が行います。harness は判断を自動化するのではなく、判断材料の欠落を減らすために使います。

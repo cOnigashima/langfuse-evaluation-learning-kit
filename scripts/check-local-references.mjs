@@ -69,6 +69,7 @@ for (const root of scanRoots) {
 }
 
 const ignoredPrefixes = [
+  "research/contexts/generated/",
   "research/generated/",
   "reports/experiments/generated/",
   "reports/tmp/",
@@ -77,6 +78,8 @@ const optionalReferences = new Set([
   ".claude/settings.local.json",
 ]);
 const optionalReferencePrefixes = [
+  "research/contexts/generated/",
+  "research/sources/materials/cache/",
   "reports/experiments/generated/",
   "reports/tmp/",
   "research/raw/private/",
@@ -99,7 +102,8 @@ for (const file of files) {
     }
     if (
       optionalReferences.has(referenced) ||
-      optionalReferencePrefixes.some((prefix) => referenced.startsWith(prefix))
+      optionalReferencePrefixes.some((prefix) => referenced.startsWith(prefix)) ||
+      /^research\/sources\/materials\/[^/]+\/private\//u.test(referenced)
     ) {
       continue;
     }

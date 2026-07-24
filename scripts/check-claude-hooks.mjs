@@ -44,6 +44,21 @@ const cases = [
     status: 0,
   },
   {
+    name: "allow private Source material edit",
+    path: ".claude/hooks/protect-files.mjs",
+    input: {
+      cwd: fromRoot("."),
+      tool_input: { file_path: "research/sources/materials/LF-YT-002/private/transcript.en.txt" },
+    },
+    status: 0,
+  },
+  {
+    name: "allow private Source material read",
+    path: ".claude/hooks/guard-bash.mjs",
+    input: { tool_input: { command: "cat research/sources/materials/LF-YT-002/private/transcript.en.txt" } },
+    status: 0,
+  },
+  {
     name: "block secret edit",
     path: ".claude/hooks/protect-files.mjs",
     input: { cwd: fromRoot("."), tool_input: { file_path: ".env" } },

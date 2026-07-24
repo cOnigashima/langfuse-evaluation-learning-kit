@@ -1,0 +1,40 @@
+{
+  "id": "ontology-quality-v1",
+  "name": "Research ontology quality",
+  "blocking_failures": [
+    "external Claim has no source ID",
+    "measured Claim has no report",
+    "Relation has no supporting source",
+    "Relation references an unknown Concept",
+    "inference is presented as official or measured evidence"
+  ],
+  "criteria": [
+    {
+      "id": "concept-boundaries",
+      "description": "Concepts are distinct enough to support an actual writing decision",
+      "weight": 0.2
+    },
+    {
+      "id": "claim-provenance",
+      "description": "Claims retain evidence class, source IDs, locators and report paths",
+      "weight": 0.3
+    },
+    {
+      "id": "relation-fit",
+      "description": "Relations express a defensible meaning supported by their sources",
+      "weight": 0.25
+    },
+    {
+      "id": "counterevidence",
+      "description": "Disagreement, scope limitations and disputed Claims remain visible",
+      "weight": 0.15
+    },
+    {
+      "id": "usefulness",
+      "description": "The graph helps answer a concrete topic or article question",
+      "weight": 0.1
+    }
+  ],
+  "pass_threshold": 0.88,
+  "human_review_required": true
+}

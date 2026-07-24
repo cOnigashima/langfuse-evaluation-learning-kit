@@ -37,12 +37,12 @@ npm run lab:langfuse
 2. `research/topics/scores/questions.md` を読み、資料を見ずに暫定回答を書く
 3. `npm run topic:packet -- scores` を実行する
 4. `research/generated/scores-packet.md` で地図をつかむ
-5. `research/topics/scores/source-map.md` にある公式資料の重要箇所だけ確認する
-6. `npm run lab:local` を実行し、失敗ケース `it-db-index-003` と `it-password-003` を読む
-7. `reports/templates/learning-log.md` を使って、自分の理解を書く
-8. `books/langfuse-evaluation-notes/04-scores.md` を更新する
-9. Claude Code で `/review-zenn-chapter books/langfuse-evaluation-notes/04-scores.md` と `/audit-evidence ...` を実行する
-10. `npm run check:base` で締める
+5. `npm run context:build -- scores-foundation` を実行する
+6. `research/contexts/generated/scores-foundation.md` でClaim、Concept、Relation、未解決の問いを確認する
+7. `research/topics/scores/source-map.md` にある公式資料の重要箇所だけ確認する
+8. `npm run lab:local` を実行し、失敗ケース `it-db-index-003` と `it-password-003` を読む
+9. `reports/templates/learning-log.md` を使って、自分の理解を書く
+10. `books/langfuse-evaluation-notes/04-scores.md` を更新し、査読・根拠監査・`npm run check:base` で締める
 
 ## 迷ったときの正本
 
@@ -51,6 +51,9 @@ npm run lab:langfuse
 | 何を学ぶか | `research/topics/<topic>/questions.md` |
 | 外部資料の一覧 | `research/sources/registry.json` |
 | 資料から抽出した理解 | `research/sources/cards/` |
+| 原文、字幕、抽出、翻訳 | `research/sources/materials/<SOURCE_ID>/` |
+| 再利用する主張と概念 | `research/ontology/` |
+| 記事へ渡す執筆入力 | `research/contexts/definitions/` |
 | 公開する文章 | `books/`、`articles/` |
 | Dataset の意味と段階 | `datasets/DATASET_CARD.md` と `datasets/manifests/` |
 | Prompt の現在版 | `prompts/registry.json` と各 `CHANGELOG.md` |

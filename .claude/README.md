@@ -25,9 +25,9 @@ Project Skills と Hooks は、リポジトリを信頼した後に有効にな�
 
 | Command | Use |
 |---|---|
-| `/ingest-source <URL>` | 外部資料を registry と source card に正規化 |
-| `/research-topic <slug>` | 既存資料から問い、合意点、相違、欠落を整理 |
-| `/build-learning-packet <slug>` | topic ファイルを一つの読み物へ合成・点検 |
+| `/ingest-source <URL>` | registry、Source card、Source ID別materialsへ正規化 |
+| `/research-topic <slug>` | 問い、Claim、Concept、Relation、欠落を整理 |
+| `/build-learning-packet <slug>` | topic packetと記事用Context Packを生成・点検 |
 | `/write-zenn-chapter <path-or-slug>` | source と実測を根拠に章を執筆 |
 | `/review-zenn-chapter <path>` | 書き換えずに、事実・実践・AI臭さを査読 |
 | `/run-grading-lab [definition]` | ローカル実験を再現し、代表的失敗を分析 |
@@ -71,11 +71,11 @@ Use the chapter-reviewer agent to review books/langfuse-evaluation-notes/04-scor
 - force push
 - 広範囲の `rm -rf`
 - `curl | sh`
-- `.env` や private raw data の shell 読み出し
+- `.env` や private Dataset の shell 読み出し
 
 ### PreToolUse: Edit / Write
 
-`.env`、`.git/`、`datasets/raw/private/`、`research/raw/` への変更を block します。
+`.env`、`.git/`、`datasets/raw/private/` への変更をblockします。Source ID配下の `private/` と旧 `research/raw/` は、Source Skillがローカル研究素材を扱えるよう許可しますが、Git管理外です。
 
 ### PostToolUse: Edit / Write
 
@@ -83,7 +83,7 @@ Use the chapter-reviewer agent to review books/langfuse-evaluation-notes/04-scor
 
 ### SessionStart
 
-compaction や再開後にも、source hierarchy、実測の捏造禁止、現在の Git 差分を短く文脈へ戻します。
+compaction や再開後にも、source hierarchy、Source materialの公開境界、Context Pack優先、実測の捏造禁止、現在のGit差分を短く文脈へ戻します。
 
 ## Guard の限界
 

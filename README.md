@@ -5,10 +5,10 @@ Langfuse と LLM アプリケーション評価を、**調査・実践・執筆�
 最初の成果物は Zenn 本です。ただし、Zenn の Markdown だけを置くのではなく、次の段階まで育てられる構造にしています。
 
 1. 公式ドキュメント、公式 YouTube、Cookbook、論文、国内外の記事を収集する
-2. 資料を「ソースカード」に正規化し、章・論点ごとの学習パケットを作る
-3. 架空の「社内 IT 研修の自由記述採点」を題材に、ローカルでデータと評価処理を動かす
-4. 実験結果、判断、失敗を記録し、Zenn 原稿へ反映する
-5. 後から問題駆動・ストーリー駆動の商業書へ再構成する
+2. 原文、字幕、抽出、翻訳を公開範囲別のコーパスとして保持する
+3. Claim、Concept、Relationへ構造化し、記事ごとのContext Packを作る
+4. 架空の「社内 IT 研修の自由記述採点」を題材に、ローカルでデータと評価処理を動かす
+5. 実験結果、判断、失敗を執筆ハーネスで監査し、Zenn原稿や将来の実践書へ反映する
 
 > このリポジトリは完成原稿ではなく、理解と執筆を生み出す作業場です。AI は代筆者ではなく、司書・調査員・査読者・実験補助者として使います。
 
@@ -32,7 +32,8 @@ Zenn 第1版は次の7章を中心に進めます。
 
 - **公開原稿と作業素材を分離する**: `books/` と `articles/` は Zenn 公開物、`research/`・`datasets/`・`reports/` は制作素材です。
 - **原典を追跡できる**: 重要な主張は `source_id` で `research/sources/registry.json` へ辿れます。
-- **全文転載をしない**: 外部ページや動画の本文・字幕を丸ごとコミットせず、自分の要約と短い引用だけを保存します。
+- **原文を研究資産にする**: 原文、字幕、抽出、翻訳を `research/sources/materials/<SOURCE_ID>/` で保持します。
+- **全文を執筆入力にしない**: `research/ontology/` のClaim・Concept・Relationから、問いに必要なContext Packだけを組み立てます。
 - **Golden set を早まって名乗らない**: `raw → candidates → annotated → adjudicated → regression/holdout` の段階を区別します。
 - **実験と判断を残す**: 数値だけでなく、仮説・結果・採否・次の実験を `reports/` に記録します。
 - **AI臭さを文体だけで誤魔化さない**: 実際の操作、コード、失敗、判断、不確実性を本文へ入れます。
@@ -88,9 +89,11 @@ npm run lab:langfuse
   ↓
 ソースを登録する
   ↓
-ソースカードを作る
+Source ID別のmanifestを作り、原文・字幕・翻訳の保存範囲を決める
   ↓
-章別パケットを生成する
+Claim・Concept・Relationを更新する
+  ↓
+章別パケットとContext Packを生成する
   ↓
 原典の重要箇所を確認する
   ↓
@@ -107,8 +110,12 @@ AI に事実・論理・根拠だけを査読させる
 
 ```bash
 npm run sources:check
+npm run materials:check
+npm run ontology:check
+npm run contexts:check
 npm run sources:index
 npm run topic:packet -- scores
+npm run context:build -- scores-foundation
 npm run zenn:check
 npm run datasets:check
 npm run harness:check
@@ -121,6 +128,9 @@ npm run harness:check
 | `books/` | Zenn 本。公開原稿の正本 |
 | `articles/` | Zenn 記事。告知、章外の検証記事など |
 | `research/` | ソース台帳、ソースカード、章別学習パケット |
+| `research/sources/materials/` | Source IDごとの原文、字幕、抽出、翻訳 |
+| `research/ontology/` | 根拠付きのClaim、Concept、Relation |
+| `research/contexts/` | 記事単位のContext Pack定義。生成物はGit管理外 |
 | `datasets/` | 架空の IT 研修データとライフサイクル管理 |
 | `prompts/` | ローカル版プロンプト、変更履歴、Langfuse 移行前の正本 |
 | `labs/` | 手元で動かす採点アプリと実験コード |
@@ -148,7 +158,6 @@ npm run harness:check
 - 日本語の実践記事
 - Zenn CLI 公式ガイド
 - Claude Code 公式ドキュメント
-
 登録済みだから正しいとは限りません。`authority`、`status`、`last_verified_at` を見てください。特に UI、SDK、料金、制約は変化しやすいため、公開前に再検証します。
 
 ## Claude Code
@@ -172,7 +181,8 @@ Claude Code はルートの `CLAUDE.md` を読みます。主な Skill は次の
 
 - `.env`、API キー、認証情報
 - 会社・顧客・研修受講者の実データ
-- 外部記事や動画字幕の全文コピー
+- `private` に分類した原文、字幕、PDF、抽出、翻訳
+- 再配布・翻訳公開の根拠が未確認の公開Source material
 - `datasets/raw/private/` の素材
 - 著者が公開許可を確認していないスクリーンショット
 - Langfuse からエクスポートした機密 Trace
@@ -181,7 +191,7 @@ Claude Code はルートの `CLAUDE.md` を読みます。主な Skill は次の
 
 - コード: `LICENSE-CODE`（MIT）
 - 執筆物・調査ノート: `LICENSE-CONTENT.md` を参照
-- 外部資料: 各権利者に帰属。URL と自分の要約のみを基本とします
+- 外部資料: 各権利者に帰属。保存範囲と判断根拠は各Source materialのmanifestに記録します
 
 ## 次の一手
 

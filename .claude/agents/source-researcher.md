@@ -18,4 +18,4 @@ For every finding report:
 6. limitations or likely staleness
 7. proposed source ID and topics
 
-Do not edit files. Do not present a search snippet as confirmed source content. Avoid full-page copying or translation. Explicitly say when sources disagree or a fact remains unverified.
+Do not edit files. Do not present a search snippet as confirmed source content. Recommend `public`, `private`, or `metadata-only` capture scope, but do not assume that availability on the Web permits redistribution or translation publication. Explicitly say when sources disagree or a fact remains unverified.

@@ -1,6 +1,6 @@
 ---
 name: write-zenn-chapter
-description: Draft or revise one Japanese Zenn chapter using registered sources, topic briefs, local code, and measured reports. Use only after research and a concrete practice plan exist. Never invent personal experience.
+description: Draft or revise one Japanese Zenn chapter from a bounded Context Pack, registered sources, local code, and measured reports. Use only after research, knowledge linking, and a concrete practice plan exist. Never invent personal experience or silently import corpus text.
 argument-hint: "<chapter-path or topic-slug>"
 disable-model-invocation: true
 allowed-tools: Read Grep Glob Write Edit Bash(node scripts/check-zenn.mjs) Bash(node scripts/check-sources.mjs) Bash(node labs/grading-assistant/src/run-local-experiment.mjs *)
@@ -17,6 +17,7 @@ Read:
 - `authoring/anti-ai-smell-checklist.md`
 - `authoring/definition-of-done.md`
 - matching `research/topics/<topic>/` files
+- matching `research/contexts/generated/<context-id>.md`
 - relevant source cards
 - relevant `reports/learning/`, `reports/experiments/`, and `reports/decisions/`
 
@@ -42,7 +43,9 @@ Do not force every heading when it harms flow, but all underlying information mu
 - Label planned UI work as planned.
 - Product behavior should come from current official Langfuse material.
 - Research claims should use primary papers.
-- Do not turn a source card into a close translation.
+- Use Claim evidence classes to keep official facts, research, measured results, inference and judgment separate.
+- Do not turn a Source card, saved Source material or working translation into a close translation in the published chapter.
+- If the Context Pack is missing load-bearing evidence, stop drafting that assertion and update the upstream definition or knowledge record.
 
 ## AI-smell rules
 

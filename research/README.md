@@ -10,8 +10,10 @@ sources/cards/            重要資料の人間向け要約
 sources/INDEX.md           台帳から生成する索引
 topics/<topic>/           章・論点ごとの問い、brief、lab plan
 generated/                topic packet の一時生成物
-raw/                      一時取得物。gitignore 対象
+raw/                      旧形式。新規取得物は sources/materials/ へ
 ```
+
+原文、字幕、抽出、翻訳は `sources/materials/`、再利用するClaim・Concept・Relationは `ontology/`、記事別の入力は `contexts/` で管理します。
 
 ## Source card を作る基準
 

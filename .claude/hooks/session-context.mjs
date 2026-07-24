@@ -14,6 +14,8 @@ console.log(`Project reminder:
 - Do not fabricate UI operations, execution results, personal experience, or source support.
 - Prefer official Langfuse docs/SDK/GitHub for product behavior and primary papers for research claims.
 - Keep source facts, measured results, inference, and author opinion distinct.
+- Track source artifacts and translations under research/sources/materials/<SOURCE_ID>/; unassessed material stays private or metadata-only.
+- Build bounded Context Packs from Claims, Concepts, Relations, and reports instead of drafting from the whole corpus.
 - Public data must remain synthetic. Never call an unadjudicated set "golden" without qualification.
 - Before finishing, run the relevant pure-Node checks; use npm test/typecheck only when dependencies exist.
 ${changed.length ? `Current changed files (first ${changed.length}):\n${changed.join("\n")}` : "Working tree has no reported changes or Git is unavailable."}`);

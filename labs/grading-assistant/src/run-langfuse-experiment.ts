@@ -65,11 +65,8 @@ try {
     evaluators: [
       async ({ output, expectedOutput }) => {
         if (!isRecord(output) || !isRecord(expectedOutput)) {
-          return {
-            name: "score_absolute_error",
-            value: null,
-            comment: "Output or expected output was not an object",
-          };
+          // 算出不能なら score を出さない（null は CreateScoreValue 非許容）。
+          return [];
         }
         const predicted = Number(output.score);
         const expected = Number(expectedOutput.score);
@@ -86,9 +83,12 @@ try {
           Number.isFinite(output.max_score) &&
           Number(output.score) >= 0 &&
           Number(output.score) <= Number(output.max_score);
+        // Langfuse の BOOLEAN score は value を 0/1(number) + dataType で渡す。
+        // 生の boolean を渡すと score 取り込み API が型検証で拒否する（2026-07-24 実測）。
         return {
           name: "format_valid",
-          value: valid,
+          value: valid ? 1 : 0,
+          dataType: "BOOLEAN" as const,
           comment: valid ? "Basic grading output shape is valid" : "Invalid grading output",
         };
       },
@@ -100,13 +100,15 @@ try {
           .filter((evaluation) => evaluation.name === "score_absolute_error")
           .map((evaluation) => evaluation.value)
           .filter((value): value is number => typeof value === "number");
-        const mean = errors.length
-          ? errors.reduce((sum, value) => sum + value, 0) / errors.length
-          : null;
+        if (errors.length === 0) {
+          // 数値 error が無ければ run 級 score を出さない。
+          return [];
+        }
+        const mean = errors.reduce((sum, value) => sum + value, 0) / errors.length;
         return {
           name: "mean_absolute_error",
           value: mean,
-          comment: mean === null ? "No numeric errors" : `MAE=${mean.toFixed(3)}`,
+          comment: `MAE=${mean.toFixed(3)}`,
         };
       },
     ],
@@ -117,5 +119,9 @@ try {
     "Note: local data creates traces and scores, not a Langfuse dataset run. Sync the dataset and use dataset.runExperiment for run comparison.",
   );
 } finally {
+  // score は LangfuseClient の独自キューで batch 送信される。これを flush せずに
+  // プロセス終了すると、キュー内の score が失われる（2026-07-24 実測: 9件中5件しか
+  // 取り込まれなかった）。trace 用の otel shutdown だけでは不十分。
+  await langfuse.flush();
   await otelSdk.shutdown();
 }

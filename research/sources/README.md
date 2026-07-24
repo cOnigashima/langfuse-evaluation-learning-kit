@@ -41,7 +41,7 @@ Langfuse の current UI/API/SDK は公式資料を優先します。実務ブロ
 - 実践・章への適用
 - 未解決の問い
 
-全文を保管する場所ではありません。外部記事や動画字幕の全文コピー、全文翻訳は入れません。
+Source cardは全文を保管する場所ではありません。原文、字幕、抽出、全文の作業訳を保持する場合は `materials/<SOURCE_ID>/` を使い、manifestで保存範囲と派生元を管理します。
 
 ## 追加
 
@@ -59,6 +59,6 @@ npm run sources:add -- \
   --topics scores,evaluation
 ```
 
-この command は `indexed` の registry entry と未レビュー card を作ります。原典を読んだ後、card を適切な category へ移し、`status` と `last_verified_at` を更新します。
+この command は `indexed` の registry entry、未レビューcard、`capture_status: planned` のSource material manifestを作ります。原典を読んだ後、cardを適切なcategoryへ移し、artifactの保存範囲を決め、`status` と `last_verified_at` を更新します。
 
 Claude Code では `/ingest-source <URL>` を使えます。

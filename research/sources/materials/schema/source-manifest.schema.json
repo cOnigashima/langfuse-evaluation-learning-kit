@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/langfuse-learning-kit/source-material-manifest.schema.json",
+  "title": "Corpus source manifest",
+  "type": "object",
+  "required": ["schema_version", "source_id", "capture_status", "rights", "artifacts"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "source_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]+$" },
+    "capture_status": {
+      "enum": ["planned", "captured", "partial", "not-stored", "stale"]
+    },
+    "rights": {
+      "type": "object",
+      "required": ["redistribution", "translation", "basis", "checked_at", "notes"],
+      "properties": {
+        "redistribution": { "enum": ["allowed", "restricted", "unassessed"] },
+        "translation": { "enum": ["allowed", "restricted", "unassessed"] },
+        "basis": { "type": "string" },
+        "checked_at": { "type": ["string", "null"], "format": "date" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "path",
+          "language",
+          "media_type",
+          "storage_scope",
+          "derived_from",
+          "captured_at",
+          "sha256"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$" },
+          "role": {
+            "enum": [
+              "original",
+              "snapshot",
+              "transcript",
+              "extracted-text",
+              "translation",
+              "annotation"
+            ]
+          },
+          "path": { "type": "string" },
+          "language": { "type": "string" },
+          "media_type": { "type": "string" },
+          "storage_scope": { "enum": ["public", "private"] },
+          "derived_from": { "type": ["string", "null"] },
+          "captured_at": { "type": "string", "format": "date" },
+          "sha256": {
+            "type": ["string", "null"],
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

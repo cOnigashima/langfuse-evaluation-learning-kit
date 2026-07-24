@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "node_types": [
+    {
+      "id": "concept",
+      "description": "記事間で再利用する用語、オブジェクト、評価方法"
+    }
+  ],
+  "relation_types": [
+    {
+      "id": "contains",
+      "description": "fromがtoを構造上含む"
+    },
+    {
+      "id": "attaches-to",
+      "description": "fromをtoへ関連付けて保存できる"
+    },
+    {
+      "id": "uses",
+      "description": "fromがtoを入力または構成要素として使う"
+    },
+    {
+      "id": "produces",
+      "description": "fromの処理または実行がtoを生成する"
+    },
+    {
+      "id": "subtype-of",
+      "description": "fromがtoの具体的な方式または下位概念である"
+    },
+    {
+      "id": "records-result-of",
+      "description": "fromがtoの結果を記録する"
+    }
+  ]
+}

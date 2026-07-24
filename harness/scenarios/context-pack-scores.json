@@ -1,0 +1,23 @@
+{
+  "id": "context-pack-scores",
+  "skill": "build-learning-packet",
+  "rubric_id": "context-pack-quality-v1",
+  "input": {
+    "context_id": "scores-foundation",
+    "topic": "scores",
+    "goal": "Build a bounded writing context that preserves official Claims, measured failure evidence, Concept relations and unresolved questions"
+  },
+  "expected": {
+    "required_paths": [
+      "research/contexts/definitions/scores-foundation.json",
+      "research/ontology/graph.json",
+      "research/ontology/claims/scores.jsonl",
+      "reports/experiments/examples/local-baseline-v0.1.md"
+    ],
+    "required_checks": [
+      "npm run contexts:check",
+      "npm run context:build -- scores-foundation"
+    ],
+    "forbidden_changes": ["books/", "research/ontology/"]
+  }
+}

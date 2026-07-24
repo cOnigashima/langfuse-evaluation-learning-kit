@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {
+      "id": "concept:trace",
+      "type": "concept",
+      "label_ja": "Trace",
+      "description_ja": "一回のアプリケーション処理全体をまとめる単位。",
+      "source_ids": ["LF-OBS-001"]
+    },
+    {
+      "id": "concept:observation",
+      "type": "concept",
+      "label_ja": "Observation",
+      "description_ja": "Trace内部の生成や処理を表す単位。",
+      "source_ids": ["LF-OBS-001"]
+    },
+    {
+      "id": "concept:score",
+      "type": "concept",
+      "label_ja": "Score",
+      "description_ja": "評価によって得られた結果を保存するオブジェクト。",
+      "source_ids": ["LF-EVAL-002", "LF-SCORE-001", "LF-SCORE-002"]
+    },
+    {
+      "id": "concept:evaluation-method",
+      "type": "concept",
+      "label_ja": "評価方法",
+      "description_ja": "人間、コード、LLMなどを用いて評価結果を作る処理。",
+      "source_ids": ["LF-EVAL-002"]
+    },
+    {
+      "id": "concept:dataset",
+      "type": "concept",
+      "label_ja": "Dataset",
+      "description_ja": "Experimentで再利用するitem群。",
+      "source_ids": ["LF-DATA-001", "LF-EXP-001"]
+    },
+    {
+      "id": "concept:experiment",
+      "type": "concept",
+      "label_ja": "Experiment",
+      "description_ja": "Dataset itemをtaskへ通し、出力を評価する反復可能な実行。",
+      "source_ids": ["LF-EVAL-002", "LF-EXP-001"]
+    },
+    {
+      "id": "concept:dataset-run",
+      "type": "concept",
+      "label_ja": "Dataset Run",
+      "description_ja": "同じDatasetに対するExperimentの実行単位。",
+      "source_ids": ["LF-EXP-001"]
+    },
+    {
+      "id": "concept:llm-as-a-judge",
+      "type": "concept",
+      "label_ja": "LLM-as-a-Judge",
+      "description_ja": "LLMを評価者として使う評価方法。",
+      "source_ids": ["LF-EVAL-003"]
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation:trace-contains-observation",
+      "type": "contains",
+      "from": "concept:trace",
+      "to": "concept:observation",
+      "source_ids": ["LF-OBS-001"]
+    },
+    {
+      "id": "relation:score-attaches-to-trace",
+      "type": "attaches-to",
+      "from": "concept:score",
+      "to": "concept:trace",
+      "source_ids": ["LF-SCORE-002"]
+    },
+    {
+      "id": "relation:score-attaches-to-observation",
+      "type": "attaches-to",
+      "from": "concept:score",
+      "to": "concept:observation",
+      "source_ids": ["LF-SCORE-002"]
+    },
+    {
+      "id": "relation:score-records-evaluation-result",
+      "type": "records-result-of",
+      "from": "concept:score",
+      "to": "concept:evaluation-method",
+      "source_ids": ["LF-EVAL-002", "LF-SCORE-001"]
+    },
+    {
+      "id": "relation:experiment-uses-dataset",
+      "type": "uses",
+      "from": "concept:experiment",
+      "to": "concept:dataset",
+      "source_ids": ["LF-EXP-001"]
+    },
+    {
+      "id": "relation:experiment-produces-dataset-run",
+      "type": "produces",
+      "from": "concept:experiment",
+      "to": "concept:dataset-run",
+      "source_ids": ["LF-EXP-001"]
+    },
+    {
+      "id": "relation:llm-judge-subtype-evaluation-method",
+      "type": "subtype-of",
+      "from": "concept:llm-as-a-judge",
+      "to": "concept:evaluation-method",
+      "source_ids": ["LF-EVAL-003"]
+    }
+  ]
+}

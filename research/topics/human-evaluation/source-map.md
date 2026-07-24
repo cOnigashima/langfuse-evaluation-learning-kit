@@ -6,6 +6,10 @@
 | `LF-SCORE-003` | 人間・Judge間のmatched比較と統計指標 | important sections | reviewed |
 | `PAPER-IAA-001` | タスクに応じた評価者間一致指標の選択 | abstract + limitations | indexed |
 | `LF-YT-008` | 自由記述から失敗分類を作るワークフロー | targeted viewing | metadata-needs-review |
+| `BLOG-HAMEL-EVAL-FAQ-001` | annotation、error analysis、人間とLLMの役割分担に関する実務FAQ | targeted questions | reviewed |
+| `BLOG-HAMEL-JUDGE-001` | domain expertのpass/failとcritiqueをJudgeへ接続するworkflow | important sections | reviewed |
+| `PAPER-HUMAN-001` | 生成文の人間評価を設計・報告するbest practices | abstract + recommendations | indexed |
+| `PAPER-HUMAN-002` | human rating studyのstatistical powerとsample設計 | abstract + experiments | indexed |
 
 ## 使うときの注意
 

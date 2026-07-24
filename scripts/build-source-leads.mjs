@@ -36,7 +36,9 @@ function normalizeUrl(value) {
 
 function isExternalLead(url) {
   const parsed = new URL(url);
-  if (["langfuse.com", "www.langfuse.com"].includes(parsed.hostname)) return false;
+  if (parsed.hostname === "langfuse.com" || parsed.hostname.endsWith(".langfuse.com")) {
+    return false;
+  }
   if (
     parsed.hostname === "github.com" &&
     (parsed.pathname.startsWith("/langfuse/") || parsed.pathname === "/langfuse")

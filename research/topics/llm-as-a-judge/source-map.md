@@ -8,6 +8,10 @@
 | `PAPER-JUDGE-003` | position biasとcalibration/human fallback | abstract + limitations | reviewed |
 | `LF-YT-003` | Dataset ExperimentへJudgeを付ける操作例 | targeted viewing | indexed |
 | `LF-SCORE-003` | 人間・Judge間のmatched比較と統計指標 | important sections | reviewed |
+| `BLOG-EUGENE-EVAL-001` | Judge方式、meta-evaluation、prompting、bias研究の横断地図 | important sections + references | reviewed |
+| `BLOG-HAMEL-JUDGE-001` | expert critiqueからJudgeを反復構築する実務workflow | important sections | reviewed |
+| `PAPER-JUDGE-004` | pairwise/listwiseにおけるposition biasのsystematic study | abstract + experiments | indexed |
+| `PAPER-JUDGE-005` | context付き実務scenarioでJudgeをmeta-evaluateするbenchmark | abstract + limitations | indexed |
 
 ## 使うときの注意
 

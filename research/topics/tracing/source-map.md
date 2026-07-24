@@ -7,6 +7,8 @@
 | `LF-OBS-003` | JS/TS SDKとOpenTelemetry構成 | important sections | reviewed |
 | `LF-OBS-004` | Observationを切る実装手段 | important sections | indexed |
 | `JP-ZOZO-001` | 国内運用事例と実務上の観測設計 | skim + verify claims | indexed |
+| `BLOG-HAMEL-EVALS-001` | Trace観察をevaluationとdebugへ接続する実務例 | important sections | reviewed |
+| `COURSE-HF-AGENT-EVAL-001` | OpenTelemetryでagentのcost・latency・errorを観測するhands-on | course unit | reviewed |
 
 ## 使うときの注意
 

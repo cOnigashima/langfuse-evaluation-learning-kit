@@ -9,6 +9,10 @@
 | `LF-EXP-004` | CI/CDへ品質条件を組み込む公式パターン | important sections | reviewed |
 | `LF-RESOURCE-001` | 評価セットを継続保守する考え方 | important sections | reviewed |
 | `LF-YT-004` | Experimentの画面と説明順を把握 | targeted viewing | metadata-needs-review |
+| `BLOG-HAMEL-JUDGE-001` | expert critiqueからdatasetとJudgeを反復する実務workflow | important sections | reviewed |
+| `BLOG-SHREYA-FLYWHEEL-001` | production dataを評価と継続改善へ戻す設計 | important sections | reviewed |
+| `PAPER-EVAL-002` | capability×test typeでfailure caseを設計するbehavioral testing | abstract + method | indexed |
+| `PAPER-EVAL-003` | 人間とmodelをloopに入れたdynamic dataset creation | abstract + method | indexed |
 
 ## 使うときの注意
 

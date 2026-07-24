@@ -1,0 +1,4 @@
+research/generated/
+reports/experiments/generated/
+datasets/**/*.jsonl
+package-lock.json

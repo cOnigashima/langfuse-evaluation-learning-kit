@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-24",
+  "prompts": [
+    {
+      "id": "grading-v001",
+      "name": "it-training-grader",
+      "kind": "chat",
+      "status": "baseline",
+      "path": "prompts/grading/v001.md",
+      "variables": ["question", "rubric_json", "answer"],
+      "output_schema": "grading-result-v1",
+      "langfuse_prompt_name": "it-training-grader",
+      "langfuse_version": null,
+      "labels": []
+    },
+    {
+      "id": "grading-v002",
+      "name": "it-training-grader",
+      "kind": "chat",
+      "status": "candidate",
+      "path": "prompts/grading/v002.md",
+      "variables": ["question", "rubric_json", "answer"],
+      "output_schema": "grading-result-v1",
+      "langfuse_prompt_name": "it-training-grader",
+      "langfuse_version": null,
+      "labels": []
+    },
+    {
+      "id": "judge-v001",
+      "name": "it-training-grading-judge",
+      "kind": "chat",
+      "status": "draft",
+      "path": "prompts/judge/v001.md",
+      "variables": ["question", "rubric_json", "answer", "candidate_output", "reference_output"],
+      "output_schema": "judge-result-v1",
+      "langfuse_prompt_name": "it-training-grading-judge",
+      "langfuse_version": null,
+      "labels": []
+    }
+  ]
+}

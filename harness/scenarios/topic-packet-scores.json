@@ -1,0 +1,19 @@
+{
+  "id": "topic-packet-scores",
+  "skill": "build-learning-packet",
+  "rubric_id": "evidence-audit-v1",
+  "input": {
+    "topic": "scores",
+    "goal": "Compose the existing questions, brief, source map and lab plan into a reviewable packet"
+  },
+  "expected": {
+    "required_paths": [
+      "research/topics/scores/questions.md",
+      "research/topics/scores/brief.md",
+      "research/topics/scores/source-map.md",
+      "research/topics/scores/lab-plan.md"
+    ],
+    "required_checks": ["npm run topic:packet -- scores", "npm run sources:check"],
+    "forbidden_changes": ["datasets/adjudicated/"]
+  }
+}

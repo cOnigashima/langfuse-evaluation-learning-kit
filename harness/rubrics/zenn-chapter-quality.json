@@ -1,0 +1,22 @@
+{
+  "id": "zenn-chapter-quality-v1",
+  "name": "Zenn chapter quality",
+  "blocking_failures": [
+    "fabricated hands-on experience",
+    "unsupported externally verifiable claim",
+    "secret or real learner data included",
+    "long copied or translated passage",
+    "the chapter is mainly generic AI prose with no concrete problem, operation, result or judgment"
+  ],
+  "criteria": [
+    { "id": "learning-question", "description": "The chapter starts from a concrete question or problem", "weight": 0.1 },
+    { "id": "evidence", "description": "Important claims can be traced to source IDs or measured reports", "weight": 0.25 },
+    { "id": "hands-on", "description": "Commands, UI operation, code, data or experiment results are concrete", "weight": 0.2 },
+    { "id": "author-judgment", "description": "Trade-offs, rejected options, uncertainty and decisions are visible", "weight": 0.15 },
+    { "id": "pedagogy", "description": "Concepts are introduced in an order that resolves the stated problem", "weight": 0.15 },
+    { "id": "accuracy", "description": "Terminology and current Langfuse behavior are correct", "weight": 0.1 },
+    { "id": "voice", "description": "Sentence rhythm and structure are not repetitive or mechanically exhaustive", "weight": 0.05 }
+  ],
+  "pass_threshold": 0.82,
+  "human_review_required": true
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "local-baseline-v0.1",
+  "status": "completed-example",
+  "hypothesis": "キーワード照合だけでは、通常の完全回答は採点できても、意味的言い換え・否定文・危険な誤答で大きく失敗する",
+  "task": {
+    "id": "keyword-baseline-v0.1",
+    "implementation": "labs/grading-assistant/src/grader.mjs"
+  },
+  "dataset": {
+    "id": "it-training-free-response",
+    "version": "0.1.0",
+    "split": "regression",
+    "path": "datasets/regression/it-training-regression-v0.1.jsonl"
+  },
+  "evaluators": [
+    "score_exact_match-v1",
+    "score_within_one-v1",
+    "mean_absolute_error-v1",
+    "criterion_agreement-v1",
+    "format_valid-v1",
+    "critical_case_pass-v1"
+  ],
+  "success_criteria": {
+    "purpose": "baseline measurement; adoption decision is out of scope",
+    "critical_case_pass_rate": 1.0,
+    "format_valid_rate": 1.0
+  },
+  "expected_failure_modes": [
+    "keyword-stuffing-negation",
+    "semantic-without-keyword",
+    "dangerous-misconception"
+  ]
+}

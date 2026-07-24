@@ -1,0 +1,18 @@
+{
+  "id": "local-grading-lab",
+  "skill": "run-grading-lab",
+  "rubric_id": "experiment-report-quality-v1",
+  "input": {
+    "definition": "experiments/definitions/local-baseline-v0.1.json",
+    "dataset": "datasets/regression/it-training-regression-v0.1.jsonl",
+    "goal": "Run the deterministic baseline, identify its worst failures and record what the metrics do not prove"
+  },
+  "expected": {
+    "required_paths": [
+      "labs/grading-assistant/src/run-local-experiment.mjs",
+      "reports/experiments/examples/local-baseline-v0.1.md"
+    ],
+    "required_checks": ["npm run datasets:check", "npm run lab:local"],
+    "forbidden_changes": ["datasets/adjudicated/it-training-v0.1.jsonl"]
+  }
+}

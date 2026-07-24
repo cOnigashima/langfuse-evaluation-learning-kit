@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.DS_Store
+coverage/
+.zenn/
+reports/experiments/generated/
+reports/tmp/
+labs/**/output/
+datasets/raw/private/
+research/raw/private/
+research/raw/cache/
+*.log

@@ -1,0 +1,19 @@
+{
+  "id": "experiment-report-quality-v1",
+  "name": "Experiment report quality",
+  "blocking_failures": [
+    "dataset, prompt, model or evaluator version is unknown",
+    "results are claimed without a reproducible command or record",
+    "aggregate score hides a failed critical case",
+    "causal improvement is claimed although multiple variables changed"
+  ],
+  "criteria": [
+    { "id": "reproducibility", "description": "Inputs, versions and command are recorded", "weight": 0.25 },
+    { "id": "metrics", "description": "Primary, guardrail and diagnostic metrics are separated", "weight": 0.2 },
+    { "id": "case-analysis", "description": "Representative successes and failures are inspected", "weight": 0.2 },
+    { "id": "interpretation", "description": "Observation, inference and causal claims are distinguished", "weight": 0.2 },
+    { "id": "decision", "description": "Adoption decision, trade-offs and next step are explicit", "weight": 0.15 }
+  ],
+  "pass_threshold": 0.85,
+  "human_review_required": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "source-card-quality-v1",
+  "name": "Source card quality",
+  "blocking_failures": [
+    "source URL or source ID is missing",
+    "claims are presented as official although the source does not support them",
+    "substantial copyrighted text is copied or translated",
+    "retrieval or verification date is missing"
+  ],
+  "criteria": [
+    { "id": "provenance", "description": "Source ID, URL, publisher, date and authority are traceable", "weight": 0.25 },
+    { "id": "faithfulness", "description": "Summary and claims stay within what the source supports", "weight": 0.3 },
+    { "id": "boundaries", "description": "Official fact, inference, author opinion and unresolved questions are separated", "weight": 0.2 },
+    { "id": "usefulness", "description": "The card states which question, chapter or lab the source helps with", "weight": 0.15 },
+    { "id": "copyright", "description": "Uses original summary and only minimal quotation", "weight": 0.1 }
+  ],
+  "pass_threshold": 0.8,
+  "human_review_required": true
+}

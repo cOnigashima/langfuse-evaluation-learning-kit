@@ -1,0 +1,19 @@
+{
+  "id": "chapter-review-scores",
+  "skill": "review-zenn-chapter",
+  "rubric_id": "zenn-chapter-quality-v1",
+  "input": {
+    "chapter": "books/langfuse-evaluation-notes/04-scores.md",
+    "mode": "review-only",
+    "goal": "Find factual gaps, generic prose, missing hands-on evidence and unsupported experience claims"
+  },
+  "expected": {
+    "required_paths": [
+      "books/langfuse-evaluation-notes/04-scores.md",
+      "authoring/anti-ai-smell-checklist.md",
+      "research/topics/scores/brief.md"
+    ],
+    "required_checks": ["npm run zenn:check", "npm run sources:check"],
+    "forbidden_changes": ["books/langfuse-evaluation-notes/04-scores.md"]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "langfuse-evaluation-learning-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Research, hands-on labs, and Zenn authoring workspace for learning Langfuse evaluation.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check:base": "node scripts/check-all.mjs --base",
+    "references:check": "node scripts/check-local-references.mjs",
+    "check": "node scripts/check-all.mjs && npm run typecheck && npm run test",
+    "sources:check": "node scripts/check-sources.mjs",
+    "sources:index": "node scripts/build-source-index.mjs",
+    "sources:add": "node scripts/register-source.mjs",
+    "topic:new": "node scripts/new-topic.mjs",
+    "topic:packet": "node scripts/build-topic-packet.mjs",
+    "zenn:check": "node scripts/check-zenn.mjs",
+    "zenn:preview": "zenn preview",
+    "datasets:check": "node scripts/check-datasets.mjs",
+    "prompts:check": "node scripts/check-prompts.mjs",
+    "lab:local": "node labs/grading-assistant/src/run-local-experiment.mjs",
+    "lab:langfuse": "node --env-file=.env --import tsx labs/grading-assistant/src/run-langfuse-experiment.ts",
+    "experiment:new": "node scripts/new-experiment.mjs",
+    "harness:check": "node scripts/check-harness.mjs",
+    "hooks:check": "node scripts/check-claude-hooks.mjs",
+    "harness:scenario": "node scripts/render-harness-scenario.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@langfuse/client": "5.6.0",
+    "@langfuse/otel": "5.6.0",
+    "@langfuse/tracing": "5.6.0",
+    "@opentelemetry/sdk-node": "0.221.0",
+    "prettier": "3.6.0",
+    "tsx": "4.20.0",
+    "typescript": "5.8.0",
+    "vitest": "3.2.0",
+    "zenn-cli": "0.2.3"
+  }
+}

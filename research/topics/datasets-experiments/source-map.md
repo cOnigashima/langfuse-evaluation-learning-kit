@@ -1,0 +1,17 @@
+# Dataset と Experiment: Source map
+
+| Source ID | 役割 | 読む深さ | 状態 |
+|---|---|---|---|
+| `LF-DATA-001` | Dataset item、expected output、運用機能の現行仕様 | important sections | reviewed |
+| `LF-EXP-001` | Dataset・Run・Trace・Scoreの関係 | important sections | reviewed |
+| `LF-EXP-002` | JS/TS runner、local/hosted差、evaluator API | important sections | reviewed |
+| `LF-EXP-003` | UI実験の対象範囲と操作候補 | important sections | reviewed |
+| `LF-EXP-004` | CI/CDへ品質条件を組み込む公式パターン | important sections | reviewed |
+| `LF-RESOURCE-001` | 評価セットを継続保守する考え方 | important sections | reviewed |
+| `LF-YT-004` | Experimentの画面と説明順を把握 | targeted viewing | metadata-needs-review |
+
+## 使うときの注意
+
+- 公式 Docs を仕様の根拠にする。
+- Blog / YouTube はワークフローと具体例の補助に使う。
+- 論文の数値を今回のケースへそのまま外挿しない。

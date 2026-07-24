@@ -1,0 +1,18 @@
+{
+  "id": "evidence-audit-v1",
+  "name": "Evidence audit",
+  "blocking_failures": [
+    "unknown source ID",
+    "source does not support the cited claim",
+    "measured claim has no report or reproducible command",
+    "time-sensitive claim is based only on an old secondary source"
+  ],
+  "criteria": [
+    { "id": "coverage", "description": "Load-bearing external claims have evidence", "weight": 0.3 },
+    { "id": "authority", "description": "Primary and official sources are preferred for product behavior", "weight": 0.25 },
+    { "id": "freshness", "description": "Changing behavior is verified recently", "weight": 0.2 },
+    { "id": "claim-fit", "description": "Each source actually supports the attached claim", "weight": 0.25 }
+  ],
+  "pass_threshold": 0.9,
+  "human_review_required": true
+}

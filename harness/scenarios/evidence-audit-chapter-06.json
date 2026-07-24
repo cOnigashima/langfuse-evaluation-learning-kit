@@ -1,0 +1,18 @@
+{
+  "id": "evidence-audit-chapter-06",
+  "skill": "audit-evidence",
+  "rubric_id": "evidence-audit-v1",
+  "input": {
+    "artifact": "books/langfuse-evaluation-notes/06-llm-as-a-judge.md",
+    "goal": "Check product behavior against official sources and judge limitations against primary papers"
+  },
+  "expected": {
+    "required_paths": [
+      "books/langfuse-evaluation-notes/06-llm-as-a-judge.md",
+      "research/sources/cards/official/lf-eval-003-llm-as-a-judge.md",
+      "research/sources/cards/papers/paper-judge-001-mt-bench.md"
+    ],
+    "required_checks": ["npm run sources:check"],
+    "forbidden_changes": ["datasets/"]
+  }
+}

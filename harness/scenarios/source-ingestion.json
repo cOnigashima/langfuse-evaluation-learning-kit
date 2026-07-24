@@ -1,0 +1,18 @@
+{
+  "id": "source-ingestion",
+  "skill": "ingest-source",
+  "rubric_id": "source-card-quality-v1",
+  "input": {
+    "source_url": "https://langfuse.com/docs/evaluation/scores/score-analytics",
+    "goal": "Register or refresh the Score Analytics official source without copying the page",
+    "topic": "scores"
+  },
+  "expected": {
+    "required_paths": [
+      "research/sources/registry.json",
+      "research/sources/cards/official/lf-score-003-analytics.md"
+    ],
+    "required_checks": ["npm run sources:check", "npm run sources:index"],
+    "forbidden_changes": ["books/", "datasets/"]
+  }
+}

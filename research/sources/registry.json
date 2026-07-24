@@ -1,0 +1,1024 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-24",
+  "sources": [
+    {
+      "id": "LF-DOC-001",
+      "title": "Langfuse Overview",
+      "url": "https://langfuse.com/docs",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "overview",
+        "tracing",
+        "prompt-management",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EVAL-001",
+      "title": "Evaluation of LLM Applications",
+      "url": "https://langfuse.com/docs/evaluation/overview",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "evaluation",
+        "overview"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EVAL-002",
+      "title": "Evaluation Core Concepts",
+      "url": "https://langfuse.com/docs/evaluation/core-concepts",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "evaluation",
+        "scores",
+        "datasets",
+        "experiments"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-OBS-001",
+      "title": "LLM Observability & Application Tracing",
+      "url": "https://langfuse.com/docs/observability/overview",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "tracing",
+        "observability"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-OBS-002",
+      "title": "Get Started with Tracing",
+      "url": "https://langfuse.com/docs/observability/get-started",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "tracing",
+        "sdk",
+        "quickstart"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-OBS-003",
+      "title": "Langfuse SDK Overview",
+      "url": "https://langfuse.com/docs/observability/sdk/overview",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "tracing",
+        "sdk",
+        "typescript"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-OBS-004",
+      "title": "Instrumentation",
+      "url": "https://langfuse.com/docs/observability/sdk/instrumentation",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "tracing",
+        "observation",
+        "instrumentation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-SCORE-001",
+      "title": "Scores",
+      "url": "https://langfuse.com/docs/evaluation/scores/overview",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "scores"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-SCORE-002",
+      "title": "Scores Data Model",
+      "url": "https://langfuse.com/docs/evaluation/scores/data-model",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "scores",
+        "score-config"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-SCORE-003",
+      "title": "Score Analytics",
+      "url": "https://langfuse.com/docs/evaluation/scores/score-analytics",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "scores",
+        "analytics",
+        "evaluator-validation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EVAL-003",
+      "title": "LLM-as-a-Judge",
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "online-evaluation",
+        "experiments"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EVAL-004",
+      "title": "Code Evaluators",
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "code-evaluators",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EVAL-005",
+      "title": "Annotation Queues",
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "human-evaluation",
+        "annotation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EVAL-006",
+      "title": "Scores via API/SDK",
+      "url": "https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "scores",
+        "sdk",
+        "api"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EVAL-007",
+      "title": "User Feedback",
+      "url": "https://langfuse.com/docs/observability/features/user-feedback",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "user-feedback",
+        "scores",
+        "online-evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-DATA-001",
+      "title": "Datasets",
+      "url": "https://langfuse.com/docs/evaluation/experiments/datasets",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "datasets",
+        "experiments"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EXP-001",
+      "title": "Experiments Data Model",
+      "url": "https://langfuse.com/docs/evaluation/experiments/data-model",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "experiments",
+        "datasets"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EXP-002",
+      "title": "Experiments via SDK",
+      "url": "https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "experiments",
+        "sdk",
+        "typescript"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EXP-003",
+      "title": "Experiments via UI",
+      "url": "https://langfuse.com/docs/evaluation/experiments/experiments-via-ui",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "experiments",
+        "prompt-management",
+        "ui"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-EXP-004",
+      "title": "Experiments in CI/CD",
+      "url": "https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "experiments",
+        "ci-cd",
+        "regression"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-PROMPT-001",
+      "title": "Get Started with Prompt Management",
+      "url": "https://langfuse.com/docs/prompt-management/get-started",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "prompt-management",
+        "typescript"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-GLOSSARY-001",
+      "title": "Langfuse Glossary",
+      "url": "https://langfuse.com/docs/glossary",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "terminology"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-ROADMAP-001",
+      "title": "Langfuse Roadmap",
+      "url": "https://langfuse.com/docs/roadmap",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "roadmap",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-ACADEMY-JP-001",
+      "title": "Langfuse Academy Japan: Evaluate",
+      "url": "https://langfuse.com/academy/japan/evaluate",
+      "kind": "official-academy",
+      "publisher": "Langfuse",
+      "language": "ja",
+      "authority": "official-secondary",
+      "status": "indexed",
+      "topics": [
+        "evaluation",
+        "llm-as-a-judge",
+        "human-evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-COOKBOOK-001",
+      "title": "Langfuse Cookbook",
+      "url": "https://langfuse.com/guides/cookbook",
+      "kind": "official-cookbook",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "reviewed",
+      "topics": [
+        "cookbook",
+        "evaluation",
+        "tracing",
+        "agents",
+        "rag"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-BLOG-001",
+      "title": "Evaluating LLM Applications: A Comprehensive Roadmap",
+      "url": "https://langfuse.com/blog/2025-11-12-evals",
+      "kind": "official-blog",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "reviewed",
+      "topics": [
+        "evaluation",
+        "error-analysis",
+        "datasets",
+        "experiments"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-BLOG-002",
+      "title": "Systematic Evaluation of AI Agents",
+      "url": "https://langfuse.com/blog/2025-11-06-experiment-interpretation",
+      "kind": "official-blog",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "indexed",
+      "topics": [
+        "experiments",
+        "agents",
+        "interpretation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-RESOURCE-001",
+      "title": "Golden dataset evaluation: build and maintain LLM test sets",
+      "url": "https://langfuse.com/resources/engineering/golden-dataset-evaluation",
+      "kind": "official-resource",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "reviewed",
+      "topics": [
+        "datasets",
+        "golden-set",
+        "regression"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-WORKSHOP-001",
+      "title": "Langfuse Workshop 06: Experiments",
+      "url": "https://langfuse.com/workshop/learner/06-experiments",
+      "kind": "official-workshop",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "indexed",
+      "topics": [
+        "experiments",
+        "llm-as-a-judge"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-JAPAN-001",
+      "title": "Langfuse Cloud Japan",
+      "url": "https://langfuse.com/japan",
+      "kind": "official-page",
+      "publisher": "Langfuse",
+      "language": "ja",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "japan-region",
+        "deployment"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-YT-001",
+      "title": "Langfuse official YouTube channel",
+      "url": "https://www.youtube.com/@langfuse/videos",
+      "kind": "official-youtube",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "indexed",
+      "topics": [
+        "video-index"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-YT-002",
+      "title": "Langfuse Intro - Evaluations Deep Dive",
+      "url": "https://www.youtube.com/watch?v=hlgfW0IyREc",
+      "kind": "official-youtube",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "metadata-needs-review",
+      "topics": [
+        "evaluation",
+        "scores",
+        "human-evaluation",
+        "llm-as-a-judge",
+        "datasets"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-YT-003",
+      "title": "LLM-as-a-Judge Evaluation for Dataset Experiments in Langfuse",
+      "url": "https://www.youtube.com/watch?v=JOGMn5nqCSM",
+      "kind": "official-youtube",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "indexed",
+      "topics": [
+        "llm-as-a-judge",
+        "experiments",
+        "datasets"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-YT-004",
+      "title": "Experiments in Langfuse",
+      "url": "https://www.youtube.com/watch?v=ltiXILTpoVg",
+      "kind": "official-youtube",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "metadata-needs-review",
+      "topics": [
+        "experiments"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-YT-005",
+      "title": "Score Analytics",
+      "url": "https://www.youtube.com/watch?v=HSpayZnwHdw",
+      "kind": "official-youtube",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "metadata-needs-review",
+      "topics": [
+        "scores",
+        "analytics"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-YT-006",
+      "title": "RAG Observability and Evaluations",
+      "url": "https://www.youtube.com/watch?v=h5hqelg0_wc",
+      "kind": "official-youtube",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "metadata-needs-review",
+      "topics": [
+        "rag",
+        "tracing",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-YT-007",
+      "title": "Evaluating Multi-Turn Conversations",
+      "url": "https://www.youtube.com/watch?v=btF1x1tpj_s",
+      "kind": "official-youtube",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "metadata-needs-review",
+      "topics": [
+        "multi-turn",
+        "sessions",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-YT-008",
+      "title": "Error Analysis to Evaluate LLM Applications",
+      "url": "https://www.youtube.com/watch?v=Q_-3rJ1kjXA",
+      "kind": "official-youtube",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "metadata-needs-review",
+      "topics": [
+        "error-analysis",
+        "human-evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-GH-001",
+      "title": "langfuse/langfuse",
+      "url": "https://github.com/langfuse/langfuse",
+      "kind": "official-github",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "source-code",
+        "self-hosting"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "LF-GH-002",
+      "title": "langfuse/langfuse-docs",
+      "url": "https://github.com/langfuse/langfuse-docs",
+      "kind": "official-github",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "docs",
+        "cookbook"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-GH-003",
+      "title": "langfuse/skills",
+      "url": "https://github.com/langfuse/skills",
+      "kind": "official-github",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "agent-skills",
+        "tracing",
+        "prompt-management"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "LF-DISCUSS-001",
+      "title": "Multi-turn / session experiments in datasets #4208",
+      "url": "https://github.com/orgs/langfuse/discussions/4208",
+      "kind": "official-discussion",
+      "publisher": "Langfuse Community",
+      "language": "en",
+      "authority": "community",
+      "status": "indexed",
+      "topics": [
+        "multi-turn",
+        "datasets",
+        "experiments"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "PAPER-JUDGE-001",
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "kind": "paper",
+      "publisher": "arXiv",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "bias",
+        "human-alignment"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "PAPER-JUDGE-002",
+      "title": "G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment",
+      "url": "https://aclanthology.org/2023.emnlp-main.153/",
+      "kind": "paper",
+      "publisher": "ACL Anthology",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "rubric",
+        "correlation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "PAPER-JUDGE-003",
+      "title": "Large Language Models are not Fair Evaluators",
+      "url": "https://arxiv.org/abs/2305.17926",
+      "kind": "paper",
+      "publisher": "arXiv",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "position-bias",
+        "calibration"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "PAPER-IAA-001",
+      "title": "Selecting the Right Inter-annotator Agreement Metric for Your NLP Task",
+      "url": "https://arxiv.org/html/2603.06865",
+      "kind": "paper",
+      "publisher": "arXiv",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "human-evaluation",
+        "inter-annotator-agreement",
+        "metrics"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "JP-TECHDOCTOR-001",
+      "title": "LLMアプリケーションを改善したければLangfuseを使ってみてほしい",
+      "url": "https://techblog.technology-doctor.com/entry/2026/04/02/130323",
+      "kind": "practical-blog",
+      "publisher": "TechDoctor 開発者Blog",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "indexed",
+      "topics": [
+        "tracing",
+        "prompt-management",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "JP-ZOZO-001",
+      "title": "LangfuseによるLLMOps基盤の構築と活用事例",
+      "url": "https://techblog.zozo.com/entry/llmops-observability-with-langfuse",
+      "kind": "practical-blog",
+      "publisher": "ZOZO TECH BLOG",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "indexed",
+      "topics": [
+        "tracing",
+        "operations",
+        "prompt-management"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "JP-CLOUDACE-001",
+      "title": "Langfuseを触ってみた",
+      "url": "https://zenn.dev/cloud_ace_jp/articles/44cb9bbcd92865",
+      "kind": "zenn-article",
+      "publisher": "Cloud Ace",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "indexed",
+      "topics": [
+        "tracing",
+        "quickstart"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "JP-QIITA-001",
+      "title": "LLMアプリ開発の必須ツール？！Langfuseがすごい！",
+      "url": "https://qiita.com/moritalous/items/76ba9f2ad200df335d07",
+      "kind": "qiita-article",
+      "publisher": "Qiita",
+      "language": "ja",
+      "authority": "community",
+      "status": "stale",
+      "topics": [
+        "tracing",
+        "integration"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "JP-OPENSTANDIA-001",
+      "title": "Langfuseとは？詳細情報を解説",
+      "url": "https://openstandia.jp/oss_info/langfuse/",
+      "kind": "overview-article",
+      "publisher": "OpenStandia",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "indexed",
+      "topics": [
+        "overview",
+        "self-hosting"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": null,
+      "notes": ""
+    },
+    {
+      "id": "ZENN-CLI-001",
+      "title": "Zenn CLIで記事・本を管理する方法",
+      "url": "https://zenn.dev/zenn/articles/zenn-cli-guide",
+      "kind": "official-doc",
+      "publisher": "Zenn",
+      "language": "ja",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "zenn",
+        "authoring"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "CLAUDE-CODE-001",
+      "title": "Claude Code Overview",
+      "url": "https://code.claude.com/docs/en/overview",
+      "kind": "official-doc",
+      "publisher": "Anthropic",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "claude-code",
+        "agents"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "CLAUDE-CODE-002",
+      "title": "Extend Claude with skills",
+      "url": "https://code.claude.com/docs/en/skills",
+      "kind": "official-doc",
+      "publisher": "Anthropic",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "claude-code",
+        "skills"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "CLAUDE-CODE-003",
+      "title": "Automate actions with hooks",
+      "url": "https://code.claude.com/docs/en/hooks-guide",
+      "kind": "official-doc",
+      "publisher": "Anthropic",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "claude-code",
+        "hooks"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "CLAUDE-CODE-004",
+      "title": "Create custom subagents",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "kind": "official-doc",
+      "publisher": "Anthropic",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "claude-code",
+        "subagents"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "CLAUDE-CODE-005",
+      "title": "Claude Code settings",
+      "url": "https://code.claude.com/docs/en/settings",
+      "kind": "official-doc",
+      "publisher": "Anthropic",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "claude-code",
+        "settings"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    },
+    {
+      "id": "CLAUDE-GH-001",
+      "title": "anthropics/claude-code",
+      "url": "https://github.com/anthropics/claude-code",
+      "kind": "official-github",
+      "publisher": "Anthropic",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "claude-code",
+        "source-code"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "dataset_id": "it-training-free-response",
+  "version": "0.1.0",
+  "created_at": "2026-07-24",
+  "language": "ja",
+  "license": "repository-content-license",
+  "contains_personal_data": false,
+  "synthetic": true,
+  "counts": {
+    "candidates": 12,
+    "annotated_per_annotator": 8,
+    "adjudicated": 12,
+    "regression": 9,
+    "private_holdout": 0
+  },
+  "files": {
+    "candidates": "datasets/candidates/it-training-v0.1.jsonl",
+    "annotations": [
+      "datasets/annotations/round-001/annotator-a.jsonl",
+      "datasets/annotations/round-001/annotator-b.jsonl"
+    ],
+    "adjudicated": "datasets/adjudicated/it-training-v0.1.jsonl",
+    "regression": "datasets/regression/it-training-regression-v0.1.jsonl"
+  },
+  "warning": "教材用の合成データ。実際の社内研修・顧客・受講者データではない。公開リポジトリ内のholdoutは真のholdoutにならない。"
+}

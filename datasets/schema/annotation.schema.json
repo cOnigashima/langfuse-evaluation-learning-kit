@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/annotation.schema.json",
+  "title": "Free-response annotation record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "annotator_id",
+    "rubric_version",
+    "overall_score",
+    "criterion_labels",
+    "comment",
+    "annotation_round",
+    "annotated_at"
+  ],
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1 },
+    "annotator_id": { "type": "string", "minLength": 1 },
+    "rubric_version": { "type": "string", "minLength": 1 },
+    "overall_score": { "type": "number", "minimum": 0 },
+    "criterion_labels": {
+      "type": "object",
+      "additionalProperties": { "enum": ["met", "partial", "not_met"] }
+    },
+    "comment": { "type": "string" },
+    "annotation_round": { "type": "string" },
+    "annotated_at": { "type": "string", "format": "date" },
+    "synthetic_demo": { "type": "boolean" }
+  }
+}

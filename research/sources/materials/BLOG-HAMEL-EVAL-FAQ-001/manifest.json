@@ -1,13 +1,25 @@
 {
   "schema_version": 1,
   "source_id": "BLOG-HAMEL-EVAL-FAQ-001",
-  "capture_status": "planned",
+  "capture_status": "captured",
   "rights": {
-    "redistribution": "unassessed",
-    "translation": "unassessed",
-    "basis": "",
-    "checked_at": null,
-    "notes": "Created with registry entry; assess before capturing or publishing artifacts."
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "No explicit redistribution or translation license was identified on the article page.",
+    "checked_at": "2026-07-24",
+    "notes": "Complete HTML is retained only in the ignored private directory for research."
   },
-  "artifacts": []
+  "artifacts": [
+    {
+      "id": "original-html",
+      "role": "original",
+      "path": "research/sources/materials/BLOG-HAMEL-EVAL-FAQ-001/private/original.html",
+      "language": "en",
+      "media_type": "text/html",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "d026821c4f205f00b72558fd9cca6795b4c9bb30f9ec04829038a72688e58edf"
+    }
+  ]
 }

@@ -1,13 +1,25 @@
 {
   "schema_version": 1,
   "source_id": "BLOG-HAMEL-EVALS-001",
-  "capture_status": "planned",
+  "capture_status": "captured",
   "rights": {
-    "redistribution": "unassessed",
-    "translation": "unassessed",
-    "basis": "",
-    "checked_at": null,
-    "notes": "Created with registry entry; assess before capturing or publishing artifacts."
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "No explicit redistribution or translation license was identified on the article page.",
+    "checked_at": "2026-07-24",
+    "notes": "Complete HTML is retained only in the ignored private directory for research."
   },
-  "artifacts": []
+  "artifacts": [
+    {
+      "id": "original-html",
+      "role": "original",
+      "path": "research/sources/materials/BLOG-HAMEL-EVALS-001/private/original.html",
+      "language": "en",
+      "media_type": "text/html",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "9caa248050ad2d0fb442a697dd0c75de3dedba26f97127427ef0de093bbd3660"
+    }
+  ]
 }

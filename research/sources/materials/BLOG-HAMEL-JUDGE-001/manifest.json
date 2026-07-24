@@ -1,13 +1,25 @@
 {
   "schema_version": 1,
   "source_id": "BLOG-HAMEL-JUDGE-001",
-  "capture_status": "planned",
+  "capture_status": "captured",
   "rights": {
-    "redistribution": "unassessed",
-    "translation": "unassessed",
-    "basis": "",
-    "checked_at": null,
-    "notes": "Created with registry entry; assess before capturing or publishing artifacts."
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "No explicit redistribution or translation license was identified on the article page.",
+    "checked_at": "2026-07-24",
+    "notes": "Complete HTML is retained only in the ignored private directory for research."
   },
-  "artifacts": []
+  "artifacts": [
+    {
+      "id": "original-html",
+      "role": "original",
+      "path": "research/sources/materials/BLOG-HAMEL-JUDGE-001/private/original.html",
+      "language": "en",
+      "media_type": "text/html",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "9c5ded0555894be9eff91443efdcc09280c1fc12c9bce05edf8b530b9bc293b8"
+    }
+  ]
 }

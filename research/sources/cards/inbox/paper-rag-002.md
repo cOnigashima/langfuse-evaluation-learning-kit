@@ -1,10 +1,10 @@
 ---
-source_id: BLOG-EUGENE-EVAL-001
-title: "Evaluating the Effectiveness of LLM-Evaluators (aka LLM-as-Judge)"
-kind: expert-blog
+source_id: PAPER-RAG-002
+title: "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems"
+kind: paper
 status: indexed
 last_verified_at:
-topics: [llm-as-a-judge, meta-evaluation, human-alignment, bias]
+topics: [rag, evaluation, synthetic-data, human-annotation]
 ---
 
 # 30秒要約
@@ -17,7 +17,7 @@ topics: [llm-as-a-judge, meta-evaluation, human-alignment, bias]
 
 # 重要な主張
 
-- [TODO-VERIFY] `source_id: BLOG-EUGENE-EVAL-001`
+- [TODO-VERIFY] `source_id: PAPER-RAG-002`
 
 # 制約・変更されやすい点
 
@@ -29,7 +29,7 @@ topics: [llm-as-a-judge, meta-evaluation, human-alignment, bias]
 
 # 原典
 
-- URL: https://eugeneyan.com/writing/llm-evaluators/
+- URL: https://aclanthology.org/2024.naacl-long.20/
 - 取得日: 2026-07-24
 
 # 未解決の問い

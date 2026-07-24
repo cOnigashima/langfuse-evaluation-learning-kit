@@ -1,10 +1,10 @@
 ---
-source_id: BLOG-HAMEL-JUDGE-001
-title: "Using LLM-as-a-Judge For Evaluation: A Complete Guide"
-kind: expert-blog
+source_id: PAPER-EVAL-003
+title: "Dynabench: Rethinking Benchmarking in NLP"
+kind: paper
 status: indexed
 last_verified_at:
-topics: [llm-as-a-judge, datasets, error-analysis, human-evaluation]
+topics: [evaluation, datasets, dynamic-benchmark, human-in-the-loop]
 ---
 
 # 30秒要約
@@ -17,7 +17,7 @@ topics: [llm-as-a-judge, datasets, error-analysis, human-evaluation]
 
 # 重要な主張
 
-- [TODO-VERIFY] `source_id: BLOG-HAMEL-JUDGE-001`
+- [TODO-VERIFY] `source_id: PAPER-EVAL-003`
 
 # 制約・変更されやすい点
 
@@ -29,7 +29,7 @@ topics: [llm-as-a-judge, datasets, error-analysis, human-evaluation]
 
 # 原典
 
-- URL: https://hamel.dev/blog/posts/llm-judge/
+- URL: https://aclanthology.org/2021.naacl-main.324/
 - 取得日: 2026-07-24
 
 # 未解決の問い

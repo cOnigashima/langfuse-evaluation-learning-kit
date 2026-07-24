@@ -1234,7 +1234,7 @@
       "publisher": "Eugene Yan",
       "language": "en",
       "authority": "expert-secondary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "llm-as-a-judge",
         "meta-evaluation",
@@ -1242,8 +1242,8 @@
         "bias"
       ],
       "retrieved_at": "2026-07-24",
-      "last_verified_at": "",
-      "notes": "Added by register-source; content review pending."
+      "last_verified_at": "2026-07-24",
+      "notes": "Recommended by LF-LIBRARY-001. Article structure and major sections reviewed; complete HTML captured privately. Research claims cited by the article still require individual paper Source IDs."
     },
     {
       "id": "BLOG-HAMEL-EVALS-001",
@@ -1253,7 +1253,7 @@
       "publisher": "Hamel Husain",
       "language": "en",
       "authority": "expert-secondary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "why-evaluation",
         "evaluation-system",
@@ -1261,8 +1261,8 @@
         "rag"
       ],
       "retrieved_at": "2026-07-24",
-      "last_verified_at": "",
-      "notes": "Added by register-source; content review pending."
+      "last_verified_at": "2026-07-24",
+      "notes": "Recommended by LF-LIBRARY-001. Article structure and practical evaluation workflow reviewed; complete HTML captured privately."
     },
     {
       "id": "BLOG-HAMEL-EVAL-FAQ-001",
@@ -1272,7 +1272,7 @@
       "publisher": "Hamel Husain and Shreya Shankar",
       "language": "en",
       "authority": "expert-secondary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "evaluation",
         "error-analysis",
@@ -1280,8 +1280,8 @@
         "production"
       ],
       "retrieved_at": "2026-07-24",
-      "last_verified_at": "",
-      "notes": "Added by register-source; content review pending."
+      "last_verified_at": "2026-07-24",
+      "notes": "Recommended by LF-LIBRARY-001. FAQ coverage and section structure reviewed; complete HTML captured privately."
     },
     {
       "id": "BLOG-HAMEL-JUDGE-001",
@@ -1291,7 +1291,7 @@
       "publisher": "Hamel Husain",
       "language": "en",
       "authority": "expert-secondary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "llm-as-a-judge",
         "datasets",
@@ -1299,8 +1299,8 @@
         "human-evaluation"
       ],
       "retrieved_at": "2026-07-24",
-      "last_verified_at": "",
-      "notes": "Added by register-source; content review pending."
+      "last_verified_at": "2026-07-24",
+      "notes": "Recommended by LF-LIBRARY-001. Stepwise judge-development workflow reviewed; complete HTML captured privately."
     },
     {
       "id": "BLOG-SHREYA-FLYWHEEL-001",
@@ -1310,7 +1310,7 @@
       "publisher": "Shreya Shankar",
       "language": "en",
       "authority": "expert-secondary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "llmops",
         "evaluation",
@@ -1318,8 +1318,8 @@
         "continuous-improvement"
       ],
       "retrieved_at": "2026-07-24",
-      "last_verified_at": "",
-      "notes": "Added by register-source; content review pending."
+      "last_verified_at": "2026-07-24",
+      "notes": "Recommended by LF-LIBRARY-001. Evaluation-monitoring-improvement framework reviewed; complete HTML captured privately."
     },
     {
       "id": "COURSE-HF-AGENT-EVAL-001",
@@ -1329,12 +1329,163 @@
       "publisher": "Hugging Face",
       "language": "en",
       "authority": "expert-secondary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "agents",
         "observability",
         "evaluation",
         "llm-as-a-judge"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "Recommended by LF-LIBRARY-001. Course scope and observability/evaluation learning objectives reviewed; rendered page captured privately."
+    },
+    {
+      "id": "PAPER-EVAL-002",
+      "title": "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+      "url": "https://aclanthology.org/2020.acl-main.442/",
+      "kind": "paper",
+      "publisher": "ACL Anthology",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "evaluation",
+        "behavioral-testing",
+        "test-cases",
+        "failure-analysis"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "PAPER-EVAL-003",
+      "title": "Dynabench: Rethinking Benchmarking in NLP",
+      "url": "https://aclanthology.org/2021.naacl-main.324/",
+      "kind": "paper",
+      "publisher": "ACL Anthology",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "evaluation",
+        "datasets",
+        "dynamic-benchmark",
+        "human-in-the-loop"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "PAPER-HUMAN-001",
+      "title": "Best practices for the human evaluation of automatically generated text",
+      "url": "https://aclanthology.org/W19-8643/",
+      "kind": "paper",
+      "publisher": "ACL Anthology",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "human-evaluation",
+        "annotation",
+        "reporting",
+        "best-practices"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "PAPER-HUMAN-002",
+      "title": "With Little Power Comes Great Responsibility",
+      "url": "https://aclanthology.org/2020.emnlp-main.745/",
+      "kind": "paper",
+      "publisher": "ACL Anthology",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "human-evaluation",
+        "statistical-power",
+        "experiment-design"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "PAPER-RAG-001",
+      "title": "RAGAs: Automated Evaluation of Retrieval Augmented Generation",
+      "url": "https://aclanthology.org/2024.eacl-demo.16/",
+      "kind": "paper",
+      "publisher": "ACL Anthology",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "rag",
+        "evaluation",
+        "faithfulness",
+        "relevance"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "PAPER-RAG-002",
+      "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+      "url": "https://aclanthology.org/2024.naacl-long.20/",
+      "kind": "paper",
+      "publisher": "ACL Anthology",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "rag",
+        "evaluation",
+        "synthetic-data",
+        "human-annotation"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "PAPER-JUDGE-004",
+      "title": "Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge",
+      "url": "https://aclanthology.org/2025.ijcnlp-long.18/",
+      "kind": "paper",
+      "publisher": "ACL Anthology",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "llm-as-a-judge",
+        "position-bias",
+        "meta-evaluation",
+        "stability"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "PAPER-JUDGE-005",
+      "title": "Does Context Matter? ContextualJudgeBench for Evaluating LLM-based Judges in Contextual Settings",
+      "url": "https://aclanthology.org/2025.acl-long.470/",
+      "kind": "paper",
+      "publisher": "ACL Anthology",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "llm-as-a-judge",
+        "context",
+        "meta-evaluation",
+        "benchmark"
       ],
       "retrieved_at": "2026-07-24",
       "last_verified_at": "",

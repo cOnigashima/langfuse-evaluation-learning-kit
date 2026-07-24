@@ -4,20 +4,19 @@ import { extname } from "node:path";
 import { createReporter, displayPath, exists, fromRoot, walkFiles } from "./lib/fs-utils.mjs";
 
 const report = createReporter("local references");
+// archive/ は凍結ゾーンのため走査対象から除外する（ADR-0004）。
+// harness / manuscript / authoring / START_HERE / REPOSITORY_MAP は archive へ移動済み。
 const scanRoots = [
   "README.md",
-  "START_HERE.md",
-  "REPOSITORY_MAP.md",
   "CLAUDE.md",
+  "AUTHORING.md",
   ".claude",
   "articles",
-  "authoring",
   "books",
   "datasets",
   "experiments",
-  "harness",
   "labs",
-  "manuscript",
+  "my_learning_notes",
   "prompts",
   "reports",
   "research",

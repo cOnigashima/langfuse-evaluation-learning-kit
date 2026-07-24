@@ -12,8 +12,6 @@ const checks = [
   "check-zenn.mjs",
   "check-datasets.mjs",
   "check-prompts.mjs",
-  "check-harness.mjs",
-  "check-claude-hooks.mjs",
   "check-local-references.mjs",
 ];
 
@@ -28,11 +26,21 @@ for (const script of checks) {
 }
 
 console.log("\n== local lab smoke test ==");
-const lab = spawnSync(execPath, [fromRoot("labs/grading-assistant/src/run-local-experiment.mjs"), "--no-write", "--json", "--limit", "2"], {
-  cwd: fromRoot("."),
-  stdio: "pipe",
-  encoding: "utf8",
-});
+const lab = spawnSync(
+  execPath,
+  [
+    fromRoot("labs/grading-assistant/src/run-local-experiment.mjs"),
+    "--no-write",
+    "--json",
+    "--limit",
+    "2",
+  ],
+  {
+    cwd: fromRoot("."),
+    stdio: "pipe",
+    encoding: "utf8",
+  },
+);
 if (lab.status !== 0) {
   failed = true;
   console.error(lab.stderr || lab.stdout);
@@ -47,6 +55,9 @@ if (lab.status !== 0) {
   }
 }
 
-if (!baseOnly) console.log("\nBase checks complete; package-level typecheck/test are run by npm script after this command.");
+if (!baseOnly)
+  console.log(
+    "\nBase checks complete; package-level typecheck/test are run by npm script after this command.",
+  );
 if (failed) process.exitCode = 1;
 else console.log("\n✔ all base checks passed");

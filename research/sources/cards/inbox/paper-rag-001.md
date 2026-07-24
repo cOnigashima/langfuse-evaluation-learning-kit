@@ -1,10 +1,10 @@
 ---
-source_id: BLOG-HAMEL-EVALS-001
-title: "Your AI Product Needs Evals"
-kind: expert-blog
+source_id: PAPER-RAG-001
+title: "RAGAs: Automated Evaluation of Retrieval Augmented Generation"
+kind: paper
 status: indexed
 last_verified_at:
-topics: [why-evaluation, evaluation-system, tracing, rag]
+topics: [rag, evaluation, faithfulness, relevance]
 ---
 
 # 30秒要約
@@ -17,7 +17,7 @@ topics: [why-evaluation, evaluation-system, tracing, rag]
 
 # 重要な主張
 
-- [TODO-VERIFY] `source_id: BLOG-HAMEL-EVALS-001`
+- [TODO-VERIFY] `source_id: PAPER-RAG-001`
 
 # 制約・変更されやすい点
 
@@ -29,7 +29,7 @@ topics: [why-evaluation, evaluation-system, tracing, rag]
 
 # 原典
 
-- URL: https://hamel.dev/blog/posts/evals/
+- URL: https://aclanthology.org/2024.eacl-demo.16/
 - 取得日: 2026-07-24
 
 # 未解決の問い

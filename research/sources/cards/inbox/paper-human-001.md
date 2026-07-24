@@ -1,10 +1,10 @@
 ---
-source_id: COURSE-HF-AGENT-EVAL-001
-title: "AI Agent Observability & Evaluation"
-kind: course
+source_id: PAPER-HUMAN-001
+title: "Best practices for the human evaluation of automatically generated text"
+kind: paper
 status: indexed
 last_verified_at:
-topics: [agents, observability, evaluation, llm-as-a-judge]
+topics: [human-evaluation, annotation, reporting, best-practices]
 ---
 
 # 30秒要約
@@ -17,7 +17,7 @@ topics: [agents, observability, evaluation, llm-as-a-judge]
 
 # 重要な主張
 
-- [TODO-VERIFY] `source_id: COURSE-HF-AGENT-EVAL-001`
+- [TODO-VERIFY] `source_id: PAPER-HUMAN-001`
 
 # 制約・変更されやすい点
 
@@ -29,7 +29,7 @@ topics: [agents, observability, evaluation, llm-as-a-judge]
 
 # 原典
 
-- URL: https://huggingface.co/learn/agents-course/bonus-unit2/introduction
+- URL: https://aclanthology.org/W19-8643/
 - 取得日: 2026-07-24
 
 # 未解決の問い

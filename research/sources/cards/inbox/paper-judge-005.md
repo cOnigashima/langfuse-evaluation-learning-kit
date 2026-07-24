@@ -1,10 +1,10 @@
 ---
-source_id: BLOG-HAMEL-EVAL-FAQ-001
-title: "LLM Evals: Everything You Need to Know"
-kind: expert-blog
+source_id: PAPER-JUDGE-005
+title: "Does Context Matter? ContextualJudgeBench for Evaluating LLM-based Judges in Contextual Settings"
+kind: paper
 status: indexed
 last_verified_at:
-topics: [evaluation, error-analysis, human-evaluation, production]
+topics: [llm-as-a-judge, context, meta-evaluation, benchmark]
 ---
 
 # 30秒要約
@@ -17,7 +17,7 @@ topics: [evaluation, error-analysis, human-evaluation, production]
 
 # 重要な主張
 
-- [TODO-VERIFY] `source_id: BLOG-HAMEL-EVAL-FAQ-001`
+- [TODO-VERIFY] `source_id: PAPER-JUDGE-005`
 
 # 制約・変更されやすい点
 
@@ -29,7 +29,7 @@ topics: [evaluation, error-analysis, human-evaluation, production]
 
 # 原典
 
-- URL: https://hamel.dev/blog/posts/evals-faq/
+- URL: https://aclanthology.org/2025.acl-long.470/
 - 取得日: 2026-07-24
 
 # 未解決の問い

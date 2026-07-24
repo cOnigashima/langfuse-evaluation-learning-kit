@@ -1,13 +1,25 @@
 {
   "schema_version": 1,
   "source_id": "BLOG-EUGENE-EVAL-001",
-  "capture_status": "planned",
+  "capture_status": "captured",
   "rights": {
-    "redistribution": "unassessed",
-    "translation": "unassessed",
-    "basis": "",
-    "checked_at": null,
-    "notes": "Created with registry entry; assess before capturing or publishing artifacts."
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "No explicit redistribution or translation license was identified on the article page.",
+    "checked_at": "2026-07-24",
+    "notes": "Complete HTML is retained only in the ignored private directory for research."
   },
-  "artifacts": []
+  "artifacts": [
+    {
+      "id": "original-html",
+      "role": "original",
+      "path": "research/sources/materials/BLOG-EUGENE-EVAL-001/private/original.html",
+      "language": "en",
+      "media_type": "text/html",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "f6cbee9fd8cee1040d582ec3116e74c7d2e54b1cc59ff7ba6cbb86a1c6201fcb"
+    }
+  ]
 }

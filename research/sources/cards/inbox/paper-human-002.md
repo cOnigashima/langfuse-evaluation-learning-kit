@@ -1,10 +1,10 @@
 ---
-source_id: BLOG-SHREYA-FLYWHEEL-001
-title: "Data Flywheels for LLM Applications"
-kind: expert-blog
+source_id: PAPER-HUMAN-002
+title: "With Little Power Comes Great Responsibility"
+kind: paper
 status: indexed
 last_verified_at:
-topics: [llmops, evaluation, monitoring, continuous-improvement]
+topics: [human-evaluation, statistical-power, experiment-design]
 ---
 
 # 30秒要約
@@ -17,7 +17,7 @@ topics: [llmops, evaluation, monitoring, continuous-improvement]
 
 # 重要な主張
 
-- [TODO-VERIFY] `source_id: BLOG-SHREYA-FLYWHEEL-001`
+- [TODO-VERIFY] `source_id: PAPER-HUMAN-002`
 
 # 制約・変更されやすい点
 
@@ -29,7 +29,7 @@ topics: [llmops, evaluation, monitoring, continuous-improvement]
 
 # 原典
 
-- URL: https://www.sh-reya.com/blog/ai-engineering-flywheel/
+- URL: https://aclanthology.org/2020.emnlp-main.745/
 - 取得日: 2026-07-24
 
 # 未解決の問い

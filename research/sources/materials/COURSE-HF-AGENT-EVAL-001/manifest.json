@@ -1,13 +1,25 @@
 {
   "schema_version": 1,
   "source_id": "COURSE-HF-AGENT-EVAL-001",
-  "capture_status": "planned",
+  "capture_status": "captured",
   "rights": {
-    "redistribution": "unassessed",
-    "translation": "unassessed",
-    "basis": "",
-    "checked_at": null,
-    "notes": "Created with registry entry; assess before capturing or publishing artifacts."
+    "redistribution": "restricted",
+    "translation": "restricted",
+    "basis": "No redistribution or translation license for the rendered course page was verified.",
+    "checked_at": "2026-07-24",
+    "notes": "Complete HTML is retained only in the ignored private directory pending repository-license review."
   },
-  "artifacts": []
+  "artifacts": [
+    {
+      "id": "original-html",
+      "role": "original",
+      "path": "research/sources/materials/COURSE-HF-AGENT-EVAL-001/private/original.html",
+      "language": "en",
+      "media_type": "text/html",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "c40f62f36f6bda936061017e0849f48a539dee51df442fabadc497c331aa0daa"
+    }
+  ]
 }

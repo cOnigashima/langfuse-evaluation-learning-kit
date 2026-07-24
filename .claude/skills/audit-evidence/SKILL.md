@@ -8,7 +8,7 @@ allowed-tools: Read Grep Glob WebFetch WebSearch Bash(node scripts/check-sources
 
 Audit evidence for: $ARGUMENTS
 
-Use `harness/rubrics/evidence-audit.json`.
+Use `archive/harness/rubrics/evidence-audit.json`.
 
 ## Procedure
 

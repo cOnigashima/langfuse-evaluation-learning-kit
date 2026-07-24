@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "PAPER-AGENT-002",
+  "capture_status": "captured",
+  "rights": {
+    "redistribution": "unassessed",
+    "translation": "unassessed",
+    "basis": "Publication PDF retained for private research; redistribution rights not yet assessed.",
+    "checked_at": "2026-07-24",
+    "notes": "Publication page is OpenReview; PDF was captured from arXiv 2406.12045."
+  },
+  "artifacts": [
+    {
+      "id": "original-pdf",
+      "role": "original",
+      "path": "research/sources/materials/PAPER-AGENT-002/private/original.pdf",
+      "language": "en",
+      "media_type": "application/pdf",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "0ce66a1763d698c61bb311c3c874bf593d1e9a5bfff11bb35f6f72b981f6da56"
+    }
+  ]
+}

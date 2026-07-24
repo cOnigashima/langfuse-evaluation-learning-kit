@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source_id": "PAPER-EVAL-001",
+  "capture_status": "captured",
+  "rights": {
+    "redistribution": "unassessed",
+    "translation": "unassessed",
+    "basis": "Publication PDF retained for private research; redistribution rights not yet assessed.",
+    "checked_at": "2026-07-24",
+    "notes": "Publication page is OpenReview; PDF was captured from arXiv 2211.09110."
+  },
+  "artifacts": [
+    {
+      "id": "original-pdf",
+      "role": "original",
+      "path": "research/sources/materials/PAPER-EVAL-001/private/original.pdf",
+      "language": "en",
+      "media_type": "application/pdf",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "30970bda8958a1a8adf6a0a82feef9728331840288b7d2b49368bac87fd25f18"
+    }
+  ]
+}

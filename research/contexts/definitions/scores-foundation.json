@@ -26,7 +26,7 @@
     "claim:keyword-baseline-format-can-hide-critical-failure"
   ],
   "report_paths": [
-    "reports/experiments/examples/local-baseline-v0.1.md",
+    "my_learning_notes/runs/examples/local-baseline-v0.1.md",
     "reports/decisions/2026-07-24-keep-keyword-baseline-as-negative-control.md"
   ],
   "constraints": {

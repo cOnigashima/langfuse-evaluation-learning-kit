@@ -9,7 +9,7 @@ Langfuse と LLM 評価を「触って理解し」、Zenn 本（9章）に育て
 
 ONTOLOGY.md を参照（このファイルでは重複させない）。
 
-## 決定ログ（要点のみ。全文は decisions/ と authoring/decisions/ADR-0004）
+## 決定ログ（要点のみ。全文は decisions/ と my_learning_notes/decisions/ADR-0004）
 
 - 2026-07-24: 構造再設計（カーネル+attic、半日時間箱）/ 題材続投 / Cowork=司令塔・CC=実働
 - 2026-07-24: A-2 採用（03章で実LLM化）/ CI/CD 章は削除し9章 / notes → my_learning_notes

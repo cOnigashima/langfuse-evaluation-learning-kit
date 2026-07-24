@@ -1,7 +1,7 @@
 # Decision: keyword baseline を negative control として残す
 
 - Date: 2026-07-24
-- Evidence: `reports/experiments/examples/local-baseline-v0.1.md`
+- Evidence: `my_learning_notes/runs/examples/local-baseline-v0.1.md`
 - Status: accepted-for-learning-only
 
 ## Context

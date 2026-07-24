@@ -8,7 +8,7 @@ allowed-tools: Read Grep Glob Bash(node scripts/check-zenn.mjs) Bash(node script
 
 Review: $ARGUMENTS
 
-Use `harness/rubrics/zenn-chapter-quality.json` and `harness/prompts/review-output-format.md`.
+Use `archive/harness/rubrics/zenn-chapter-quality.json` and `archive/harness/prompts/review-output-format.md`.
 
 Read the chapter, matching topic files, source cards, reports, and authoring guidelines. Run the structural checks, but remember they do not prove accuracy.
 

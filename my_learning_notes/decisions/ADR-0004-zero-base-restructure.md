@@ -82,7 +82,7 @@ Langfuseを触る
 1. `notes/` は `my_learning_notes/` に改名（本文は置換済み）。
 2. `research/topics/`・`research/generated/`・`research/reading-path.md` は **archive 対象から除外**。適宜参考にするため現位置に残す（更新義務はなし）。archive 行きは harness、manuscript、authoring の大半、START_HERE / REPOSITORY_MAP / VERIFICATION のみ。
 3. authoring 統合文書はルートの `AUTHORING.md` として作成済み（CLAUDE.md へは統合しない）。
-4. Zenn 第1版から **CI/CD 章（10章）を削除し9章構成**とする。P1 で `books/langfuse-evaluation-notes/10-cicd-and-production.md` を archive へ移し、config.yaml から除外すること。CI/CD は商業書フェーズの backlog へ。
+4. Zenn 第1版から **CI/CD 章（10章）を削除し9章構成**とする。P1 で `archive/books/langfuse-evaluation-notes/10-cicd-and-production.md` を archive へ移し、config.yaml から除外すること。CI/CD は商業書フェーズの backlog へ。
 5. 実LLMの導入時期は **A-2（早期導入）** を採用。採点アプリ本体を早い段階で実LLM化する。キーワード採点は削除せず「安価な自動評価の失敗例」= baseline として維持する。
 6. 学習の進め方は `my_learning_notes/GUIDE.md`（著者用学習ガイド）を正とする。
 

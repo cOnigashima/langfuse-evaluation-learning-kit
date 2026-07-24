@@ -1490,6 +1490,63 @@
       "retrieved_at": "2026-07-24",
       "last_verified_at": "",
       "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "PAPER-EVAL-001",
+      "title": "Holistic Evaluation of Language Models",
+      "url": "https://openreview.net/forum?id=iO4LZibEqW",
+      "kind": "paper",
+      "publisher": "Transactions on Machine Learning Research",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "evaluation",
+        "benchmark",
+        "scenarios",
+        "metrics"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "PAPER-AGENT-001",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "url": "https://openreview.net/forum?id=zAdUB0aCTQ",
+      "kind": "paper",
+      "publisher": "ICLR 2024 / OpenReview",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "agents",
+        "evaluation",
+        "benchmark",
+        "environments"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "PAPER-AGENT-002",
+      "title": "tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "url": "https://openreview.net/forum?id=roNSXZpUDN",
+      "kind": "paper",
+      "publisher": "ICLR 2025 / OpenReview",
+      "language": "en",
+      "authority": "primary",
+      "status": "indexed",
+      "topics": [
+        "agents",
+        "evaluation",
+        "tool-use",
+        "multi-turn"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "",
+      "notes": "Added by register-source; content review pending."
     }
   ]
 }

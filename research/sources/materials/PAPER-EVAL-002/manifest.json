@@ -1,13 +1,25 @@
 {
   "schema_version": 1,
   "source_id": "PAPER-EVAL-002",
-  "capture_status": "planned",
+  "capture_status": "captured",
   "rights": {
     "redistribution": "unassessed",
     "translation": "unassessed",
-    "basis": "",
-    "checked_at": null,
-    "notes": "Created with registry entry; assess before capturing or publishing artifacts."
+    "basis": "ACL Anthology PDF retained for private research; redistribution rights not yet assessed.",
+    "checked_at": "2026-07-24",
+    "notes": "Do not publish the complete PDF or translation from this repository."
   },
-  "artifacts": []
+  "artifacts": [
+    {
+      "id": "original-pdf",
+      "role": "original",
+      "path": "research/sources/materials/PAPER-EVAL-002/private/original.pdf",
+      "language": "en",
+      "media_type": "application/pdf",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "98d15d259acf15136feed5cd5d4921b60cf313704a629901d115fe910fdb00e1"
+    }
+  ]
 }

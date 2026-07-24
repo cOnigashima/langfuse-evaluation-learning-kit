@@ -1,13 +1,25 @@
 {
   "schema_version": 1,
   "source_id": "PAPER-JUDGE-004",
-  "capture_status": "planned",
+  "capture_status": "captured",
   "rights": {
     "redistribution": "unassessed",
     "translation": "unassessed",
-    "basis": "",
-    "checked_at": null,
-    "notes": "Created with registry entry; assess before capturing or publishing artifacts."
+    "basis": "ACL Anthology PDF retained for private research; redistribution rights not yet assessed.",
+    "checked_at": "2026-07-24",
+    "notes": "Do not publish the complete PDF or translation from this repository."
   },
-  "artifacts": []
+  "artifacts": [
+    {
+      "id": "original-pdf",
+      "role": "original",
+      "path": "research/sources/materials/PAPER-JUDGE-004/private/original.pdf",
+      "language": "en",
+      "media_type": "application/pdf",
+      "storage_scope": "private",
+      "derived_from": null,
+      "captured_at": "2026-07-24",
+      "sha256": "7d8e1a6f3c137aa617ed3b02339856bc230dbb4cf8d0ec3a9a0ed9ff048cea3a"
+    }
+  ]
 }

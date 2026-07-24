@@ -12,14 +12,14 @@ Write or revise: $ARGUMENTS
 
 Read:
 
-- `authoring/chapter-template.md`
-- `authoring/style-guide-ja.md`
-- `authoring/anti-ai-smell-checklist.md`
-- `authoring/definition-of-done.md`
+- `archive/authoring/chapter-template.md`
+- `AUTHORING.md`
+- `AUTHORING.md`
+- `AUTHORING.md`
 - matching `research/topics/<topic>/` files
 - matching `research/contexts/generated/<context-id>.md`
 - relevant source cards
-- relevant `reports/learning/`, `reports/experiments/`, and `reports/decisions/`
+- relevant `my_learning_notes/journal/`, `my_learning_notes/runs/`, and `reports/decisions/`
 
 ## Chapter shape
 

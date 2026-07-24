@@ -26,7 +26,7 @@ Zenn 第1版は次の7章を中心に進めます。
 6. LLM-as-a-Judge
 7. Dataset と Experiment
 
-17章程度への拡張候補は `authoring/backlog.md` に置いてあります。最終構成はまだ固定しません。
+17章程度への拡張候補は `archive/authoring/backlog.md` に置いてあります。最終構成はまだ固定しません。
 
 ## 設計方針
 

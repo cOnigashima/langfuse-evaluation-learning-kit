@@ -20,7 +20,7 @@ Record experiment: $ARGUMENTS
 2. optional machine-readable JSON beside it
 3. `reports/decisions/<date>-<decision>.md` when an adoption decision was actually made
 
-Use the templates in `reports/templates/` and the rubric in `harness/rubrics/experiment-report-quality.json`.
+Use the templates in `my_learning_notes/templates/` and the rubric in `archive/harness/rubrics/experiment-report-quality.json`.
 
 ## Required content
 

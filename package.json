@@ -26,6 +26,7 @@
     "datasets:check": "node scripts/check-datasets.mjs",
     "prompts:check": "node scripts/check-prompts.mjs",
     "lab:local": "node labs/grading-assistant/src/run-local-experiment.mjs",
+    "lab:baseline-v2": "node labs/grading-assistant/src/run-baseline-v2.mjs",
     "lab:langfuse": "node --env-file=.env --import tsx labs/grading-assistant/src/run-langfuse-experiment.ts",
     "experiment:new": "node scripts/new-experiment.mjs",
     "hooks:check": "node scripts/check-claude-hooks.mjs",

@@ -2,12 +2,13 @@
 
 架空の「社内 IT 研修の自由記述採点」を、ローカルで再現する最小ラボです。
 
-このラボには2つの実行経路があります。
+このラボには3つの実行経路があります。
 
-1. **Local baseline**: API キーも npm install も不要。単純なキーワード採点器を動かし、意図的な失敗を観察する
-2. **Langfuse experiment**: `@langfuse/client` と OpenTelemetry を使い、同じローカルデータを Experiment Runner で実行する
+1. **Local baseline（第1世代）**: API キーも npm install も不要。単純なキーワード採点器を動かし、意図的な失敗を観察する
+2. **Baseline v2（第2世代）**: 同じくキー不要・完全オフライン。語彙的類似度で採点し、第1世代・人間と3者比較する
+3. **Langfuse experiment**: `@langfuse/client` と OpenTelemetry を使い、同じローカルデータを Experiment Runner で実行する
 
-## Local baseline
+## Local baseline（第1世代）
 
 ```bash
 npm run lab:local
@@ -33,6 +34,32 @@ baseline は「criterion の `keywords` が1つでも含まれれば満点」と
 
 結果は既定で `reports/experiments/generated/local-baseline-latest.json` と `.md` に書きます。このディレクトリは Git 管理外です。コミットしたい実験は内容を確認して `reports/experiments/examples/` へ移してください。
 
+## Baseline v2（第2世代）
+
+```bash
+npm run lab:baseline-v2              # 第1世代 / 第2世代 / 人間 の3者比較表
+npm run lab:baseline-v2 -- --detail  # criterion ごとの類似度も出す
+npm run lab:baseline-v2 -- --sweep   # 閾値の探索過程を出す
+npm run lab:baseline-v2 -- --threshold 0.1
+```
+
+第2世代（`lexical-baseline-v0.2`）は、criterion の `description` と受講者の回答の**文字 bi-gram コサイン類似度**を取り、閾値以上なら満点、未満なら0点にします。埋め込みモデルも LLM も API キーも使いません。第1世代と同じく完全オフラインで、`npm install` も不要です。
+
+第1世代（`keyword-baseline-v0.1`）は削除していません。両方が同時に動き、同じ表に並びます。
+
+### 閾値の決め方
+
+閾値はコードに直接書かず `LEXICAL_BASELINE_DEFAULTS`（`src/grader-lexical.mjs`）へ出し、既定値は次の手順で決めています。手順は `src/lexical-threshold.mjs` に実装してあり、`--sweep` で誰でも再現できます。
+
+1. adjudicated 12件の全 (case, criterion) ペアの類似度を出す
+2. 人間の met / not_met を正解とする（`partial` は二値へ落とせないため除外）
+3. 閾値を 0.00〜1.00 まで 0.01 刻みで動かし、一致数が最大になる区間を探す
+4. 最大区間が幅を持つ場合はその中点を採る
+
+つまり既定値は**手元の12件に最も当たるよう合わせた値**です。汎化性能の保証ではありません。この素性は `my_learning_notes/runs/2026-07-25-baseline-v2.md` に記録しています。
+
+`--weighting tf-idf` で IDF 重み付けにも切り替えられます。既定が `tf` なのは、一致率が同じで最良区間が広い（＝閾値の選択が安定する）ためです。
+
 ## Langfuse Experiment Runner
 
 ```bash
@@ -48,14 +75,18 @@ npm run lab:langfuse
 
 ## ファイル
 
-| ファイル | 役割 |
-|---|---|
-| `src/grader.mjs` | キーワード baseline |
-| `src/metrics.mjs` | ケース単位・集計指標 |
-| `src/jsonl.mjs` | JSONL 読み込み |
-| `src/run-local-experiment.mjs` | 依存なしの実験 CLI |
+| ファイル                         | 役割                            |
+| -------------------------------- | ------------------------------- |
+| `src/grader.mjs`                 | 第1世代: キーワード baseline    |
+| `src/grader-lexical.mjs`         | 第2世代: 語彙類似度 baseline    |
+| `src/lexical-similarity.mjs`     | 文字 n-gram コサイン類似度      |
+| `src/lexical-threshold.mjs`      | 閾値探索の手順                  |
+| `src/metrics.mjs`                | ケース単位・集計指標            |
+| `src/jsonl.mjs`                  | JSONL 読み込み                  |
+| `src/run-local-experiment.mjs`   | 依存なしの実験 CLI（第1世代）   |
+| `src/run-baseline-v2.mjs`        | 3者比較 CLI（第1/第2世代/人間） |
 | `src/run-langfuse-experiment.ts` | Langfuse Experiment Runner 連携 |
-| `tests/` | baseline と集計の固定テスト |
+| `tests/`                         | baseline と集計の固定テスト     |
 
 ## 次に差し替える場所
 

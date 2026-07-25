@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 500 700">
+  <!-- books/langfuse-evaluation-notes/cover.png の原稿。書き出し手順は同フォルダ運用に合わせ qlmanage + sips -->
+  <rect width="500" height="700" fill="#F2EDE3"/>
+  <rect x="16" y="16" width="468" height="668" rx="12" fill="none" stroke="#262B38" stroke-width="2.5"/>
+  <rect x="50" y="66" width="400" height="6" fill="#D96E35"/>
+  <text x="50" y="127" font-family="Hiragino Sans, sans-serif" font-size="17" font-weight="800" letter-spacing="1.2" fill="#262B38">LANGFUSE / LLM EVALUATION</text>
+  <g font-family="Hiragino Sans, sans-serif" font-weight="800" fill="#262B38">
+    <text x="46" y="222" font-size="44">Langfuseで</text>
+    <text x="46" y="296" font-size="38">LLMアプリケーションの</text>
+    <text x="46" y="370" font-size="44">評価に入門するぞ</text>
+  </g>
+  <g fill="none" stroke="#262B38" stroke-width="2">
+    <rect x="50" y="468" width="70" height="36" rx="9"/>
+    <rect x="130" y="468" width="70" height="36" rx="9"/>
+    <rect x="210" y="468" width="86" height="36" rx="9"/>
+    <rect x="306" y="468" width="112" height="36" rx="9"/>
+  </g>
+  <g font-family="Hiragino Sans, sans-serif" font-size="13" font-weight="700" fill="#262B38" text-anchor="middle">
+    <text x="85" y="491">TRACE</text>
+    <text x="165" y="491">SCORE</text>
+    <text x="253" y="491">DATASET</text>
+    <text x="362" y="491">EXPERIMENT</text>
+  </g>
+  <text x="50" y="611" font-family="Hiragino Sans, sans-serif" font-size="20" font-weight="800" fill="#262B38">公式資料 × 実践 × 自分の判断</text>
+  <text x="50" y="641" font-family="Hiragino Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="0.5" fill="#8A8578">RESEARCH DRAFT / LEARNING KIT</text>
+  <text x="452" y="668" font-family="Hiragino Sans, sans-serif" font-size="15" font-weight="800" fill="#D96E35" text-anchor="end">v0.1</text>
+</svg>

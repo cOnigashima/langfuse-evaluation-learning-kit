@@ -5,6 +5,7 @@ published: false
 price: 0
 toc_depth: 2
 chapters:
+  - 00-preface
   - 01-why-evaluation
   - 02-langfuse-overview
   - 03-tracing

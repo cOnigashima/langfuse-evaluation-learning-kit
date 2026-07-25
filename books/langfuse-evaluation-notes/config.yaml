@@ -1,4 +1,4 @@
-title: "Langfuseで学ぶLLMアプリ評価ノート"
+title: "LangfuseでLLMアプリケーションの評価に入門するぞ"
 summary: "公式資料・動画・架空の自由記述採点アプリを使い、Trace、Score、Monitoring、人間評価、LLM-as-a-Judge、Prompt管理、Dataset、Experimentを手元で確かめながら学ぶための本です。"
 topics: ["langfuse", "llm", "evaluation", "typescript", "ai"]
 published: false

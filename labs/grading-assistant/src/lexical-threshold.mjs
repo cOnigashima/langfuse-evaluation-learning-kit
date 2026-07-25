@@ -1,18 +1,24 @@
 /**
  * 閾値の選び方を再現可能にするための探索ロジック。
  *
- * 第2世代 baseline は「類似度が閾値以上なら met」という1本の線で採点する。
- * その線をどこに引くかは恣意的に決めてはならない。ここでは手順をコードに固定する:
+ * 第2世代 baseline は「第1世代のキーワード判定 OR 類似度が閾値以上」で met を決める。
+ * 類似度側の線をどこに引くかは恣意的に決めてはならない。ここでは手順をコードに固定する:
  *
- *   1. adjudicated データセットの全 (case, criterion) ペアについて類似度を出す
+ *   1. adjudicated データセットの全 (case, criterion) ペアについて類似度と
+ *      第1世代のキーワード判定を出す
  *   2. 人間が付けた met / not_met を正解とする（`partial` は二値へ落とせないため除外）
  *   3. 閾値を 0.00 から 1.00 まで刻んで動かし、一致数が最大になる区間を探す
  *   4. 最大区間が幅を持つ場合、その中点を採る（境界ぎりぎりの値を避けるため）
  *
  * この手順は「当時の担当者が手元の研修データで一番当たる値に合わせた」という、
  * レガシーとして現実的な決め方でもある。12件に合わせた値であるという事実ごと記録する。
+ *
+ * 探索時の予測は実際の採点器と同じ OR で行う（`mode: "composite"`、既定）。
+ * `mode: "similarity-only"` にすると、キーワード判定を無視した「置き換え版」として
+ * 探索できる。複合版と置き換え版で閾値の効き方がどう違うかを比較するための口。
  */
 
+import { gradeWithKeywordBaseline } from "./grader.mjs";
 import { lexicalSimilarity, buildIdf } from "./lexical-similarity.mjs";
 
 /** @param {unknown} value */
@@ -25,7 +31,7 @@ function asObject(value) {
  *
  * @param {unknown[]} items
  * @param {{ngramSize?:number, weighting?:"tf"|"tf-idf"}} [options]
- * @returns {{samples:Array<{case_id:string,criterion_id:string,similarity:number,human_label:string}>,idf:Map<string,number>|null}}
+ * @returns {{samples:Array<{case_id:string,criterion_id:string,similarity:number,keyword_met:boolean,human_label:string}>,idf:Map<string,number>|null}}
  */
 export function collectSimilaritySamples(items, options = {}) {
   const ngramSize = options.ngramSize ?? 2;
@@ -58,6 +64,14 @@ export function collectSimilaritySamples(items, options = {}) {
       }),
     );
 
+    // 第1世代の判定は再実装せず、実際の採点器と同じ関数から取る
+    const keywordLabels = new Map(
+      gradeWithKeywordBaseline(item).criterion_results.map((result) => [
+        result.criterion_id,
+        result.label,
+      ]),
+    );
+
     const answer = typeof input.answer === "string" ? input.answer : "";
     for (const rawCriterion of Array.isArray(input.rubric) ? input.rubric : []) {
       const criterion = asObject(rawCriterion);
@@ -68,6 +82,7 @@ export function collectSimilaritySamples(items, options = {}) {
         case_id: String(item.id ?? "unknown"),
         criterion_id: criterionId,
         similarity: lexicalSimilarity(answer, description, { ngramSize, idf }),
+        keyword_met: keywordLabels.get(criterionId) === "met",
         human_label: humanLabels.get(criterionId) ?? "unknown",
       });
     }
@@ -79,12 +94,13 @@ export function collectSimilaritySamples(items, options = {}) {
 /**
  * 一致数が最大になる閾値を探す。
  *
- * @param {Array<{similarity:number,human_label:string}>} samples
- * @param {{step?:number}} [options]
- * @returns {{threshold:number,agreement:number,evaluated:number,excluded:number,plateau:{from:number,to:number},curve:Array<{threshold:number,agreement:number}>}}
+ * @param {Array<{similarity:number,keyword_met?:boolean,human_label:string}>} samples
+ * @param {{step?:number, mode?:"composite"|"similarity-only"}} [options]
+ * @returns {{mode:string,threshold:number,agreement:number,evaluated:number,excluded:number,plateau:{from:number,to:number},curve:Array<{threshold:number,agreement:number}>}}
  */
 export function selectThreshold(samples, options = {}) {
   const step = options.step ?? 0.01;
+  const mode = options.mode ?? "composite";
   const binary = samples.filter(
     (sample) => sample.human_label === "met" || sample.human_label === "not_met",
   );
@@ -95,8 +111,12 @@ export function selectThreshold(samples, options = {}) {
   for (let threshold = 0; threshold <= 1 + 1e-9; threshold += step) {
     const value = Number(threshold.toFixed(4));
     const matches = binary.filter((sample) => {
-      const predicted = sample.similarity >= value ? "met" : "not_met";
-      return predicted === sample.human_label;
+      // 実際の採点器と同じ判定式で予測する
+      const met =
+        mode === "composite"
+          ? sample.keyword_met === true || sample.similarity >= value
+          : sample.similarity >= value;
+      return (met ? "met" : "not_met") === sample.human_label;
     }).length;
     curve.push({ threshold: value, agreement: matches / binary.length });
   }
@@ -120,6 +140,7 @@ export function selectThreshold(samples, options = {}) {
   const from = curve[bestRange.start].threshold;
   const to = curve[bestRange.end].threshold;
   return {
+    mode,
     threshold: Number(((from + to) / 2).toFixed(4)),
     agreement: best,
     evaluated: binary.length,

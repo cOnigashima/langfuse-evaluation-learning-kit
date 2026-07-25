@@ -13,7 +13,7 @@ import { resolve, relative } from "node:path";
 import { cwd, argv } from "node:process";
 import { readJsonl, writeJson, writeText } from "./jsonl.mjs";
 import { gradeWithKeywordBaseline } from "./grader.mjs";
-import { gradeWithLexicalBaseline, LEXICAL_BASELINE_DEFAULTS } from "./grader-lexical.mjs";
+import { gradeWithCompositeBaseline, COMPOSITE_BASELINE_DEFAULTS } from "./grader-composite.mjs";
 import { collectSimilaritySamples, selectThreshold } from "./lexical-threshold.mjs";
 import { evaluateItem } from "./metrics.mjs";
 import { buildIdf } from "./lexical-similarity.mjs";
@@ -22,8 +22,9 @@ const USAGE = `Usage: node run-baseline-v2.mjs [options]
 
   --dataset <path>     JSONL dataset (default: datasets/adjudicated/it-training-v0.1.jsonl)
   --threshold <n>      Override the similarity threshold
-  --weighting <mode>   tf | tf-idf (default: ${LEXICAL_BASELINE_DEFAULTS.weighting})
+  --weighting <mode>   tf | tf-idf (default: ${COMPOSITE_BASELINE_DEFAULTS.weighting})
   --sweep              Print the threshold search instead of the comparison table
+  --sweep-mode <mode>  composite | similarity-only (default: composite)
   --detail             Include per-criterion similarities in the table output
   --json               Print JSON instead of Markdown
   --write              Write reports/experiments/generated/baseline-v2-latest.{json,md}
@@ -33,8 +34,9 @@ function parseArgs(args) {
   const options = {
     dataset: "datasets/adjudicated/it-training-v0.1.jsonl",
     threshold: null,
-    weighting: LEXICAL_BASELINE_DEFAULTS.weighting,
+    weighting: COMPOSITE_BASELINE_DEFAULTS.weighting,
     sweep: false,
+    sweepMode: "composite",
     detail: false,
     json: false,
     write: false,
@@ -46,6 +48,7 @@ function parseArgs(args) {
     else if (arg === "--threshold") options.threshold = Number(args[++index]);
     else if (arg === "--weighting") options.weighting = args[++index];
     else if (arg === "--sweep") options.sweep = true;
+    else if (arg === "--sweep-mode") options.sweepMode = args[++index];
     else if (arg === "--detail") options.detail = true;
     else if (arg === "--json") options.json = true;
     else if (arg === "--write") options.write = true;
@@ -60,6 +63,11 @@ function parseArgs(args) {
   if (options.weighting !== "tf" && options.weighting !== "tf-idf") {
     throw new Error(`--weighting must be tf or tf-idf, received: ${options.weighting}`);
   }
+  if (options.sweepMode !== "composite" && options.sweepMode !== "similarity-only") {
+    throw new Error(
+      `--sweep-mode must be composite or similarity-only, received: ${options.sweepMode}`,
+    );
+  }
   if (options.threshold !== null && !Number.isFinite(options.threshold)) {
     throw new Error("--threshold must be a number");
   }
@@ -72,9 +80,9 @@ function fixed(value) {
 }
 
 function sweepMarkdown(dataset, weighting, selection) {
-  const highlights = [0, 0.01, 0.02, 0.03, 0.05, 0.08, 0.1, 0.15, 0.2, 0.3];
+  const highlights = [0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.1, 0.15, 0.2, 0.3, 0.5];
   const lines = [
-    `# Threshold sweep (${weighting})`,
+    `# Threshold sweep (${weighting}, mode: ${selection.mode})`,
     "",
     `- Dataset: \`${dataset}\``,
     `- Evaluated criterion pairs: ${selection.evaluated}（\`partial\` ${selection.excluded}件は二値へ落とせないため除外）`,
@@ -109,7 +117,7 @@ function comparisonMarkdown(report, detail) {
     "",
     "## Scores",
     "",
-    "| Case | Type | Gen1 (keyword) | Gen2 (lexical) | Human | Gen1 error | Gen2 error |",
+    "| Case | Type | Gen1 (keyword) | Gen2 (composite) | Human | Gen1 error | Gen2 error |",
     "|---|---|---:|---:|---:|---:|---:|",
   ];
 
@@ -130,18 +138,28 @@ function comparisonMarkdown(report, detail) {
     `| Criterion agreement | ${(aggregate.gen1.criterion_agreement_rate * 100).toFixed(1)}% | ${(aggregate.gen2.criterion_agreement_rate * 100).toFixed(1)}% |`,
     `| Format valid | ${(aggregate.gen1.format_valid_rate * 100).toFixed(1)}% | ${(aggregate.gen2.format_valid_rate * 100).toFixed(1)}% |`,
     "",
+    "## What produced each met (Gen2)",
+    "",
+    "| matched_by | Count |",
+    "|---|---:|",
+    `| keyword（キーワードのみ） | ${aggregate.matched_by.keyword} |`,
+    `| similarity（類似度のみ） | ${aggregate.matched_by.similarity} |`,
+    `| both（両方） | ${aggregate.matched_by.both} |`,
+    `| null（not_met） | ${aggregate.matched_by.none} |`,
+    "",
   );
 
   if (detail) {
     lines.push(
       "## Criterion detail",
       "",
-      "| Case | Criterion | Similarity | Gen1 | Gen2 | Human |",
-      "|---|---|---:|---|---|---|",
+      "| Case | Criterion | Similarity | Keywords | matched_by | Gen1 | Gen2 | Human |",
+      "|---|---|---:|---|---|---|---|---|",
     );
     for (const row of criteria) {
+      const keywords = row.matched_keywords.length ? row.matched_keywords.join("、") : "-";
       lines.push(
-        `| \`${row.case_id}\` | ${row.criterion_id} | ${fixed(row.similarity)} | ${row.gen1_label} | ${row.gen2_label} | ${row.human_label} |`,
+        `| \`${row.case_id}\` | ${row.criterion_id} | ${fixed(row.similarity)} | ${keywords} | ${row.matched_by ?? "-"} | ${row.gen1_label} | ${row.gen2_label} | ${row.human_label} |`,
       );
     }
     lines.push("");
@@ -167,12 +185,12 @@ try {
         if (typeof criterion?.description === "string") documents.push(criterion.description);
       }
     }
-    idf = buildIdf(documents, LEXICAL_BASELINE_DEFAULTS.ngramSize);
+    idf = buildIdf(documents, COMPOSITE_BASELINE_DEFAULTS.ngramSize);
   }
 
   if (options.sweep) {
     const { samples } = collectSimilaritySamples(items, { weighting: options.weighting });
-    const selection = selectThreshold(samples);
+    const selection = selectThreshold(samples, { mode: options.sweepMode });
     if (options.json) {
       console.log(JSON.stringify({ dataset: datasetLabel, ...selection, samples }, null, 2));
     } else {
@@ -181,7 +199,7 @@ try {
     process.exit(0);
   }
 
-  const threshold = options.threshold ?? LEXICAL_BASELINE_DEFAULTS.threshold;
+  const threshold = options.threshold ?? COMPOSITE_BASELINE_DEFAULTS.threshold;
   const rows = [];
   const criteria = [];
   const gen1Evaluations = [];
@@ -189,7 +207,7 @@ try {
 
   for (const item of items) {
     const gen1 = gradeWithKeywordBaseline(item);
-    const gen2 = gradeWithLexicalBaseline(item, { threshold, idf });
+    const gen2 = gradeWithCompositeBaseline(item, { threshold, idf });
     const gen1Evaluation = evaluateItem(item, gen1);
     const gen2Evaluation = evaluateItem(item, gen2);
     gen1Evaluations.push(gen1Evaluation);
@@ -219,6 +237,8 @@ try {
         case_id: gen1Evaluation.case_id,
         criterion_id: result.criterion_id,
         similarity: result.similarity,
+        matched_keywords: result.matched_keywords,
+        matched_by: result.matched_by,
         gen1_label: gen1Labels.get(result.criterion_id) ?? "missing",
         gen2_label: result.label,
         human_label: humanLabels.get(result.criterion_id) ?? "unknown",
@@ -240,20 +260,33 @@ try {
     };
   };
 
+  const matchedByCounts = {
+    keyword: criteria.filter((row) => row.matched_by === "keyword").length,
+    similarity: criteria.filter((row) => row.matched_by === "similarity").length,
+    both: criteria.filter((row) => row.matched_by === "both").length,
+    none: criteria.filter((row) => row.matched_by === null).length,
+  };
+
   const report = {
     schema_version: 1,
     experiment: {
       name: "Baseline generations vs human",
       dataset: datasetLabel,
       gen1_model: "keyword-baseline-v0.1",
-      gen2_model: "lexical-baseline-v0.2",
+      gen2_model: "composite-baseline-v0.2",
+      // 将来 Langfuse へ送るときの割り当て（ADR-0006 補足。この CLI では送信しない）:
+      //   case_type → trace tag / 世代 → version / similarity・matched_by → metadata
       weighting: options.weighting,
       threshold,
       generated_at: new Date().toISOString(),
       reproducible: true,
       offline: true,
     },
-    aggregate: { gen1: summarize(gen1Evaluations), gen2: summarize(gen2Evaluations) },
+    aggregate: {
+      gen1: summarize(gen1Evaluations),
+      gen2: summarize(gen2Evaluations),
+      matched_by: matchedByCounts,
+    },
     rows,
     criteria,
   };

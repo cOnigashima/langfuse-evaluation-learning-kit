@@ -2,7 +2,7 @@
 
 Langfuse と LLM アプリ評価を、**触って・記録して・書く**往復で理解するためのモノレポ。最初の成果物は Zenn 本（9章）で、架空の「社内 IT 研修の自由記述採点」を題材にローカルと自前ホスト Langfuse で一周する。
 
-> 完成原稿ではなく、理解と執筆を生む作業場。AI は代筆者ではなく司書・実験補助・査読者として使う。構造の詳細方針は `my_learning_notes/decisions/ADR-0004-zero-base-restructure.md`。
+> 完成原稿ではなく、理解と執筆を生む作業場。AI は代筆者ではなく司書・実験補助・査読者として使う。構造の詳細方針は `my_learning_notes/decisions/ADR-0005-zero-base-restructure.md`。
 
 ## 構造（カーネルと凍結）
 

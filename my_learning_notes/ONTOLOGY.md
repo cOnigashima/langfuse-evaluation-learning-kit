@@ -6,7 +6,23 @@
 
 - **Trace** — 1リクエスト・1処理の全体記録。input / output / metadata / tags を持つ。採点1件 = 1 Trace。
 - **Observation** — Trace 内の1ステップ。3種類: **Span**（処理区間）/ **Generation**（LLM呼び出し。token・cost が付く）/ **Event**（時点の出来事）。
-- **Score** — 評価「結果」の器（評価処理そのものではない）。付く先: Trace / Observation / Session / Dataset Run。型: NUMERIC / CATEGORICAL / BOOLEAN / TEXT。作り手: 人間 / Judge / コード。
+- **Score** — 評価「結果」の器（評価処理そのものではない）。付く先: Trace / Observation / Session / Dataset Run。型: NUMERIC / CATEGORICAL / BOOLEAN / TEXT。作り手: 人間 / Judge / コード → これは Langfuse の **`source`** 次元に実在する（2026-07-25 確認 `LF-METRICS-002`）。
+  - 2026-02-13 以降、**Judge を個別 Observation に対して直接走らせられる**（それ以前は Trace 単位のみ）。本書の「採点1件＝Generation」を Judge が名指しで評価できる。`LF-CHANGELOG-001`（2026-07-25 追記）
+
+## 集計軸の置き場（2026-07-25 追加 / `LF-METRICS-002`）
+
+**「後で切りたい軸」は、切りたい view の dimension に実在する場所へ置く。metadata とタグはフィルタ用であって、ブレイクダウン用ではない。**
+
+`scores-numeric` view はスコア値（`value`）を持つが `tags` を dimension に持たない。逆に `traces` view は `tags` を持つがスコア値を持たない。したがって「スコアを◯◯別に割る」には、◯◯を score dimension に載せる必要がある。
+
+| 本書で切りたい軸 | 載せる先（score dimension） |
+|---|---|
+| 採点器の世代 | `observationModelName`（Generation の model 名） |
+| `case_type` | `traceName` または score の `name`（+ 保険としてタグ） |
+| 評価者の種類（人間 / Judge / コード） | `source` |
+| プロンプト版 | `observationPromptName` / `observationPromptVersion` |
+
+**trace とタグは immutable**（作成後にUIで追加・編集できない `LF-TAGS-001`）。後から足せないので、迷ったら冗長に付ける。
 - **Score Config** — Score の型・範囲・カテゴリを固定する定義。名前の乱立を防ぐ。
 - **Session** — 複数 Trace の束（会話・一連の操作）。
 - **Annotation Queue** — 人間が Trace を順に確認し Score を付けるための UI ワークフロー。
@@ -33,6 +49,8 @@
 
 ## 未確定・要検証
 
-- Langfuse JS SDK v5 の score API 実装 [TODO-VERIFY]
+- Langfuse JS SDK v5 の score API 実装 [TODO-VERIFY]（本リポジトリは `@langfuse/client` 5.6.0。observation-level evals の要件「JS/TS v4+ OTelベース」は満たす [MEASURED] package.json 確認）
+- observation-level Judge の実UI操作 [TODO-VERIFY]（`LF-CHANGELOG-001`）
+- **criteria drift** — 「採点するには基準が要るが、基準は採点してみないと定まらない」という catch-22。Shankar et al. UIST 2024（`PAPER-EVAL-004`）。06章で著者自身が踏むはずの現象 [TODO-VERIFY]
 - Annotation Queue → corrected output → Dataset 化の実操作 [TODO-VERIFY]
 - 日本リージョンでの機能差 [TODO-VERIFY]

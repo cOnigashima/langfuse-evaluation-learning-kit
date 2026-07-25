@@ -39,11 +39,11 @@ npm run references:check
 
 いずれも通っている状態で引き継いだ。warn は下記が既知で、**いずれも意図したもの**。
 
-| warn | 理由 |
-|---|---|
+| warn                                                                                 | 理由                                                                                                        |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | `00-preface.md` / `01-why-evaluation.md`: 内部語（`rough-draft` / `author-rewrite`） | `<!-- status: -->` コメント。公開時に外す。`published: true` にすると error で落ちる仕様（2026-07-25 追加） |
-| `01` / `05` / `08`: contains unfinished marker | `[TODO-VERIFY]` 等 |
-| `registry.sources[86]`: URL duplicates `BLOG-EUGENE-EVAL-001` | `BLOG-EUGENE-EVAL-002` が同じ URL を持つ。**未決**（統合するか URL にアンカーを付けるか） |
+| `01` / `05` / `08`: contains unfinished marker                                       | `[TODO-VERIFY]` 等                                                                                          |
+| `registry.sources[86]`: URL duplicates `BLOG-EUGENE-EVAL-001`                        | `BLOG-EUGENE-EVAL-002` が同じ URL を持つ。**未決**（統合するか URL にアンカーを付けるか）                   |
 
 ## 2. コミット計画（この順で8本）
 
@@ -115,7 +115,7 @@ docs(research): registry を11件追加し、CheckList と criteria drift を原
 
 - `research/sources/registry.json`（追加11件＋`PAPER-EVAL-002` / `PAPER-EVAL-004` を `reviewed` へ）
 - `research/sources/cards/papers/paper-eval-002-checklist.md` `paper-eval-004-criteria-drift.md`（新規）
-- `research/sources/cards/inbox/paper-eval-002.md`（削除。papers/ へ昇格したもの）
+- `cards/inbox/paper-eval-002.md`（削除。papers/ へ昇格したもの）
 - `research/sources/cards/official/` 新規5件、`cards/expert/blog-eugene-eval-001.md`（重複解消）、`cards/inbox/blog-eugene-eval-002-prompting.md`
 - `research/sources/INDEX.md` `REFERENCE_LEADS.md` `official-reference-leads.json` `research/README.md`
 - `scripts/build-source-index.mjs` `scripts/build-source-leads.mjs`

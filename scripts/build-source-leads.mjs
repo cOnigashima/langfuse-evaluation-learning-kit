@@ -133,7 +133,10 @@ const catalog = {
 
 await writeFile(
   fromRoot("research/sources/official-reference-leads.json"),
-  `${JSON.stringify(catalog, null, 2)}\n`,
+  await format(`${JSON.stringify(catalog, null, 2)}\n`, {
+    parser: "json",
+    printWidth: 100,
+  }),
   "utf8",
 );
 
@@ -176,7 +179,11 @@ lines.push(
 
 await writeFile(
   fromRoot("research/sources/REFERENCE_LEADS.md"),
-  await format(`${lines.join("\n")}\n`, { parser: "markdown" }),
+  await format(`${lines.join("\n")}\n`, {
+    parser: "markdown",
+    printWidth: 100,
+    proseWrap: "preserve",
+  }),
   "utf8",
 );
 

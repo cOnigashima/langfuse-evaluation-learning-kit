@@ -36,6 +36,8 @@ Langfuse teamが有用・興味深いと考えた外部資料の非網羅的read
 
 - Manifest: `research/sources/materials/LF-LIBRARY-001/manifest.json`
 - 原文: `research/sources/materials/LF-LIBRARY-001/public/original.mdx`
+- Library外部リンク33件: `research/sources/REFERENCE_LEADS.md`
+- 全公式Docsから見つけた外部参照: `research/sources/official-reference-leads.json`
 
 # 原典
 
@@ -44,4 +46,5 @@ Langfuse teamが有用・興味深いと考えた外部資料の非網羅的read
 
 # 未解決の問い
 
-- Evaluation欄の外部資料を個別registryへ取り込み、一次研究と実務判断を分ける。
+- Evaluation欄の主要blog/course 6件は個別registryへ取り込み済み。残りはtopicとの関連度を見て昇格する。
+- 登録した一次論文11件を読み、research ClaimとlimitationsをSource cardへ抽出する。

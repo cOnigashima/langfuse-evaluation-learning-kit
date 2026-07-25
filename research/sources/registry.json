@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-07-24",
+  "updated_at": "2026-07-25",
   "sources": [
     {
       "id": "LF-DOC-001",
@@ -1348,7 +1348,7 @@
       "publisher": "ACL Anthology",
       "language": "en",
       "authority": "primary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "evaluation",
         "behavioral-testing",
@@ -1356,8 +1356,8 @@
         "failure-analysis"
       ],
       "retrieved_at": "2026-07-24",
-      "last_verified_at": "",
-      "notes": "Added by register-source; content review pending."
+      "last_verified_at": "2026-07-25",
+      "notes": "本文PDF（homes.cs.washington.edu/~marcotcr/acl20_checklist.pdf）で全主張を確認し、カードを papers/ へ昇格（2026-07-25）。01章の一次出典。単一の集計統計量では失敗の所在が分からないという主張、capability×test type の構造、著者自身が挙げる限界（アノテータバイアスは範囲外）が本書の06章の必要性を裏づける"
     },
     {
       "id": "PAPER-EVAL-003",
@@ -1547,6 +1547,230 @@
       "retrieved_at": "2026-07-24",
       "last_verified_at": "",
       "notes": "Added by register-source; content review pending."
+    },
+    {
+      "id": "BLOG-EUGENE-EVAL-002",
+      "title": "Evaluating the Effectiveness of LLM-Evaluators — Step3: Prompting Techniques",
+      "url": "https://eugeneyan.com/writing/llm-evaluators/",
+      "kind": "expert-blog",
+      "publisher": "Eugene Yan",
+      "language": "en",
+      "authority": "secondary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "prompting",
+        "hallucination",
+        "calibration"
+      ],
+      "retrieved_at": "2026-07-24",
+      "last_verified_at": "2026-07-24",
+      "notes": "07章コラム用。元記事2024-08公開のため鮮度注意。DeepEval/llm-jp-judge/CheckEval/HD-Evalは未検証の後続動向としてカード内にTODO管理"
+    },
+    {
+      "id": "LF-CHANGELOG-001",
+      "title": "Evaluate Individual Operations: Faster, More Precise LLM-as-a-Judge",
+      "url": "https://langfuse.com/changelog/2026-02-13-observation-level-evals",
+      "kind": "official-changelog",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "observation",
+        "score",
+        "online-evaluation"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "2026-02-13。Judge を Trace 全体ではなく個別 Observation に対して実行できるようになった。本書の入れ子構造（grade_answer Generation だけを Judge が評価する）と直結。要件: Python v3+ / JS・TS v4+ (OTel系)。本リポジトリは @langfuse/client 5.6.0 のため条件を満たす"
+    },
+    {
+      "id": "LF-CHANGELOG-002",
+      "title": "Run Experiments on Versioned Datasets",
+      "url": "https://langfuse.com/changelog/2026-02-11-versioned-dataset-experiments",
+      "kind": "official-changelog",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official",
+      "status": "indexed",
+      "topics": [
+        "dataset",
+        "experiment",
+        "versioning"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "2026-02-11。09章 Dataset & Experiment に影響しうる。未読 [TODO-VERIFY]"
+    },
+    {
+      "id": "LF-CHANGELOG-003",
+      "title": "Experiments CI/CD integration",
+      "url": "https://langfuse.com/changelog/2026-05-25-experiment-ci-cd-gates",
+      "kind": "official-changelog",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official",
+      "status": "indexed",
+      "topics": [
+        "experiment",
+        "ci-cd",
+        "regression"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "2026-05-25。本書はCI/CD章を削除し商業書backlogへ回した（ADR-0005）が、公式機能が出た。backlog再検討の材料。未読 [TODO-VERIFY]"
+    },
+    {
+      "id": "LF-CHANGELOG-004",
+      "title": "Langfuse CLI",
+      "url": "https://langfuse.com/changelog/2026-02-17-langfuse-cli",
+      "kind": "official-changelog",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official",
+      "status": "indexed",
+      "topics": [
+        "cli",
+        "tooling"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "2026-02-17。03章のセットアップ手順が簡単になる可能性。未読 [TODO-VERIFY]"
+    },
+    {
+      "id": "PAPER-EVAL-004",
+      "title": "Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences",
+      "url": "https://arxiv.org/abs/2404.12272",
+      "kind": "paper",
+      "publisher": "Shankar et al. (UIST 2024)",
+      "language": "en",
+      "authority": "primary-research",
+      "status": "reviewed",
+      "topics": [
+        "criteria-drift",
+        "human-alignment",
+        "evalgen",
+        "annotation",
+        "dataset"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "criteria drift の一次出典。『採点するには基準が要るが、基準は採点しないと定まらない』というcatch-22。abstract と概要を確認しカードを papers/ へ作成（2026-07-25）。01章のSo What『基準や正解が分かれる中で』と閾値を手元データに合わせた問題の裏づけ。06章（人間の参照点を作る）で著者自身が必ず踏む。BLOG-EUGENE-EVAL-001 カードに混入していた criteria drift 記述の帰属先はここ。本文PDF全体は未読"
+    },
+    {
+      "id": "PAPER-JUDGE-006",
+      "title": "Judging the Judges: A Systematic Evaluation of Bias Mitigation Strategies in LLM-as-a-Judge Pipelines",
+      "url": "https://arxiv.org/abs/2604.23178",
+      "kind": "paper",
+      "publisher": "arXiv",
+      "language": "en",
+      "authority": "primary-research",
+      "status": "indexed",
+      "topics": [
+        "llm-as-a-judge",
+        "bias",
+        "mitigation",
+        "meta-evaluation"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "2026年。Judgeのバイアス低減策の体系的評価。BLOG-EUGENE-EVAL-001(2024-08)の後続。07章の鮮度補正に使う。未読 [TODO-VERIFY]"
+    },
+    {
+      "id": "LF-METRICS-001",
+      "title": "Custom Dashboards",
+      "url": "https://langfuse.com/docs/metrics/features/custom-dashboards",
+      "kind": "official-docs",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official",
+      "status": "reviewed",
+      "topics": [
+        "dashboard",
+        "metrics",
+        "monitoring",
+        "segmentation"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "05章の主教材。Widget = Data Source / Metrics / Dimensions / Filters / Chart Type。重要な制約: metadata はフィルタには使えるが breakdown 次元には使えない（次元は name/user/session/release/version・タグ・score）。case_type は tag、世代は version に持たせる設計へ（03章の Trace 設計に前倒し）"
+    },
+    {
+      "id": "LF-DISCUSS-002",
+      "title": "Allow Trace Metadata Fields to be Used as Dashboard Widget Dimensions (Axis & Breakdown)",
+      "url": "https://github.com/orgs/langfuse/discussions/10833",
+      "kind": "community-discussion",
+      "publisher": "Langfuse GitHub",
+      "language": "en",
+      "authority": "community",
+      "status": "indexed",
+      "topics": [
+        "dashboard",
+        "metadata",
+        "dimension",
+        "limitation"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "metadata を breakdown 次元にできない制約の裏づけ。関連: #9043 / #12614 / #6675。二次情報のため実UIでの確認が必要 [TODO-VERIFY]"
+    },
+    {
+      "id": "LF-METRICS-002",
+      "title": "Metrics API",
+      "url": "https://langfuse.com/docs/metrics/features/metrics-api",
+      "kind": "official-docs",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official",
+      "status": "reviewed",
+      "topics": [
+        "metrics",
+        "dimension",
+        "segmentation",
+        "api"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "★view別の dimension / metric 一覧が公式に明記されている唯一の資料。本書のセグメント設計の根拠。重要: scores-numeric view の dimension に tags は無い。代わりに traceName / observationName / observationModelName / observationPromptName / observationPromptVersion / source が使える。v2 では traces view が廃止され observations view へ"
+    },
+    {
+      "id": "LF-TAGS-001",
+      "title": "Tags",
+      "url": "https://langfuse.com/docs/observability/features/tags",
+      "kind": "official-docs",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official",
+      "status": "reviewed",
+      "topics": [
+        "tags",
+        "observability",
+        "propagation"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "タグは文字列(最大200字)。observation に付き trace へ自動集約される。immutable データモデルのため作成後にUIで追加・編集できない=送信時に決める必要がある。propagate_attributes() をトレース早期に呼ぶこと"
+    },
+    {
+      "id": "LF-PROMPT-002",
+      "title": "Prompt Management Overview",
+      "url": "https://langfuse.com/docs/prompt-management/overview",
+      "kind": "official-docs",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official",
+      "status": "reviewed",
+      "topics": [
+        "prompt-management",
+        "versioning",
+        "label",
+        "caching"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "08章の主教材。主張: プロンプト更新とコードデプロイを分離する(非エンジニアがUIで更新できる)。SDKがクライアント側でキャッシュするためレイテンシ増加なし。link-to-traces により prompt version 別の性能分析ができる=正本をhostedにする実利的根拠(ADR-0007の判断材料)"
     }
   ]
 }

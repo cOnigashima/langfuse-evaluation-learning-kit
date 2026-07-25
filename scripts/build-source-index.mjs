@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { writeFile } from "node:fs/promises";
+import { format } from "prettier";
 import { fromRoot, readJson } from "./lib/fs-utils.mjs";
 
 const registry = await readJson(fromRoot("research/sources/registry.json"));
@@ -9,7 +10,10 @@ for (const source of registry.sources) {
   list.push(source);
   groups.set(source.kind, list);
 }
-const escape = (value) => String(value ?? "").replace(/\|/gu, "\\|").replace(/\r?\n/gu, " ");
+const escape = (value) =>
+  String(value ?? "")
+    .replace(/\|/gu, "\\|")
+    .replace(/\r?\n/gu, " ");
 const lines = [
   "# Source Index",
   "",
@@ -21,13 +25,28 @@ const lines = [
 ];
 
 for (const kind of [...groups.keys()].sort()) {
-  lines.push(`## ${kind}`, "", "| ID | Title | Lang | Authority | Status | Topics |", "|---|---|---|---|---|---|");
+  lines.push(
+    `## ${kind}`,
+    "",
+    "| ID | Title | Lang | Authority | Status | Topics |",
+    "|---|---|---|---|---|---|",
+  );
   for (const source of groups.get(kind).sort((a, b) => a.id.localeCompare(b.id))) {
-    lines.push(`| \`${escape(source.id)}\` | [${escape(source.title)}](${source.url}) | ${escape(source.language)} | ${escape(source.authority)} | ${escape(source.status)} | ${escape(source.topics.join(", "))} |`);
+    lines.push(
+      `| \`${escape(source.id)}\` | [${escape(source.title)}](${source.url}) | ${escape(source.language)} | ${escape(source.authority)} | ${escape(source.status)} | ${escape(source.topics.join(", "))} |`,
+    );
   }
   lines.push("");
 }
 
 const output = fromRoot("research/sources/INDEX.md");
-await writeFile(output, `${lines.join("\n")}\n`, "utf8");
+await writeFile(
+  output,
+  await format(`${lines.join("\n")}\n`, {
+    parser: "markdown",
+    printWidth: 100,
+    proseWrap: "preserve",
+  }),
+  "utf8",
+);
 console.log(`Wrote research/sources/INDEX.md (${registry.sources.length} sources)`);

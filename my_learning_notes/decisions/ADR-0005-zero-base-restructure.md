@@ -1,4 +1,6 @@
-# ADR-0004: ゼロベース再設計（カーネル優先の構造へ）
+# ADR-0005: ゼロベース再設計（カーネル優先の構造へ）
+
+- Renumbered: 元 ADR-0004 は既存の別文書(source-materials-ontology-context-harness)と番号衝突していたため 0005 へ改番（2026-07-24）
 
 - Status: proposed（著者レビュー待ち）
 - Date: 2026-07-24

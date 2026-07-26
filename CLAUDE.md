@@ -45,7 +45,9 @@ Langfuse と LLM 評価を「触って理解し」、Zenn 本（9章）へ育て
 
 ## Evidence labels
 
-`[OFFICIAL]` 公式資料で確認 / `[SOURCE]` 資料本文で確認 / `[MEASURED]` 実行・画面操作で確認 / `[INFERENCE]` 推論 / `[OPINION]` 著者判断 / `[TODO-VERIFY]` 未検証
+`[SOURCE]` 資料本文で確認（**公式・非公式を問わず。Source ID をインラインで併記する**） / `[MEASURED]` 実行・画面操作で確認 / `[INFERENCE]` 推論 / `[OPINION]` 著者判断 / `[TODO-VERIFY]` 未検証
+
+**`[OFFICIAL]` は廃止（2026-07-25 著者判断）。** 公式かどうかはラベルではなく Source ID が示す。ラベルを分けると「公式が言っていないことに `[OFFICIAL]` が付く」誤りが起きる（02章の査読で実際に3件出た）。**03・04章にまだ `[OFFICIAL]` が残っている。**
 
 ## 不変のルール
 

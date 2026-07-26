@@ -1,0 +1,67 @@
+<svg viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg" role="img" font-family="sans-serif">
+<title>本書の地図: 公式ループに三層を重ね、人間の参照点で接地させる</title>
+<desc>公式の AI Engineering Loop の5段を上に置き、Trace が記録しているのは層1の採点する側であること、Evaluate の下に層2の Judge と層3の人間の参照点が続くことを示す。層2と層3は鶏と卵の関係で往復し、ループは層3で接地して止まる。</desc>
+<defs>
+<marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<text x="40" y="26" text-anchor="start" dominant-baseline="central" font-size="13" fill="#888780">本書の地図 ・ 同じループに三層を重ねる</text>
+
+<rect x="40" y="48" width="740" height="62" rx="10" fill="#F1EFE8" stroke="#C9C6BC" stroke-width="1"/>
+<rect x="56" y="62" width="120" height="34" rx="6" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="116" y="79" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2A">Trace</text>
+<line x1="178" y1="79" x2="196" y2="79" stroke="#5F5E5A" stroke-width="1.1" marker-end="url(#a2)"/>
+<rect x="198" y="62" width="120" height="34" rx="6" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="258" y="79" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2A">Monitor</text>
+<line x1="320" y1="79" x2="338" y2="79" stroke="#5F5E5A" stroke-width="1.1" marker-end="url(#a2)"/>
+<rect x="340" y="62" width="130" height="34" rx="6" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="405" y="79" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2A">Build datasets</text>
+<line x1="472" y1="79" x2="490" y2="79" stroke="#5F5E5A" stroke-width="1.1" marker-end="url(#a2)"/>
+<rect x="492" y="62" width="120" height="34" rx="6" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="552" y="79" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2A">Experiment</text>
+<line x1="614" y1="79" x2="632" y2="79" stroke="#5F5E5A" stroke-width="1.1" marker-end="url(#a2)"/>
+<rect x="634" y="62" width="130" height="34" rx="6" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="699" y="79" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2A">Evaluate</text>
+
+<path d="M116 110 L116 140 L250 140 L250 168" fill="none" stroke="#888780" stroke-width="1.1" stroke-dasharray="4 4" marker-end="url(#a2)"/>
+<text x="128" y="128" text-anchor="start" dominant-baseline="central" font-size="11" fill="#888780">Trace が記録しているのは、この層の仕事</text>
+
+<path d="M699 110 L699 258 L570 258" fill="none" stroke="#888780" stroke-width="1.1" stroke-dasharray="4 4" marker-end="url(#a2)"/>
+<text x="711" y="180" text-anchor="start" dominant-baseline="central" font-size="11" fill="#888780">Evaluate の中身は</text>
+<text x="711" y="196" text-anchor="start" dominant-baseline="central" font-size="11" fill="#888780">この二層である</text>
+
+<text x="240" y="196" text-anchor="end" dominant-baseline="central" font-size="12" fill="#888780">層1</text>
+<rect x="250" y="168" width="320" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="410" y="188" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#042C53">採点する側 ・ 03〜05章</text>
+<text x="410" y="208" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">第1世代 キーワード辞書 → 第2世代 語彙類似度 → 第3世代 LLM</text>
+
+<line x1="410" y1="224" x2="410" y2="258" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="422" y="241" text-anchor="start" dominant-baseline="central" font-size="11" fill="#5F5E5A">出てくるのは点数だけ。確信度も、誰かの警告も無い</text>
+
+<text x="240" y="286" text-anchor="end" dominant-baseline="central" font-size="12" fill="#888780">層2</text>
+<rect x="250" y="258" width="320" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="410" y="278" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#26215C">評価する側の LLM ＝ Judge ・ 07章</text>
+<text x="410" y="298" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#534AB7">その採点は妥当か。ただし基準は借りものである</text>
+
+<line x1="340" y1="314" x2="340" y2="386" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="330" y="341" text-anchor="end" dominant-baseline="central" font-size="11" fill="#5F5E5A">借りた基準は</text>
+<text x="330" y="357" text-anchor="end" dominant-baseline="central" font-size="11" fill="#5F5E5A">合っているか</text>
+
+<line x1="480" y1="386" x2="480" y2="314" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="490" y="341" text-anchor="start" dominant-baseline="central" font-size="11" fill="#5F5E5A">全部は読めない。</text>
+<text x="490" y="357" text-anchor="start" dominant-baseline="central" font-size="11" fill="#5F5E5A">代わりに見て</text>
+
+<text x="600" y="341" text-anchor="start" dominant-baseline="central" font-size="11" fill="#888780">層2と層3は</text>
+<text x="600" y="357" text-anchor="start" dominant-baseline="central" font-size="11" fill="#888780">鶏と卵になる</text>
+
+<text x="240" y="414" text-anchor="end" dominant-baseline="central" font-size="12" fill="#888780">層3</text>
+<rect x="250" y="386" width="320" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="410" y="406" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#04342C">人間の参照点 ・ 06章</text>
+<text x="410" y="426" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">Judge を校正・突合する</text>
+
+<line x1="250" y1="460" x2="570" y2="460" stroke="#2C2C2A" stroke-width="2"/>
+<line x1="410" y1="442" x2="410" y2="458" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="410" y="482" text-anchor="middle" dominant-baseline="central" font-size="13" fill="#2C2C2A">ループはここで止まる。ではその人間の点は正しいのか</text>
+</svg>

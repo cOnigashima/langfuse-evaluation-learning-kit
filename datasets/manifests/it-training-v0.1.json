@@ -22,5 +22,5 @@
     "adjudicated": "datasets/adjudicated/it-training-v0.1.jsonl",
     "regression": "datasets/regression/it-training-regression-v0.1.jsonl"
   },
-  "warning": "教材用の合成データ。実際の社内研修・顧客・受講者データではない。公開リポジトリ内のholdoutは真のholdoutにならない。"
+  "warning": "教材用の合成データ。実際の社内IT研修・顧客・受講者データではない。公開リポジトリ内のholdoutは真のholdoutにならない。"
 }

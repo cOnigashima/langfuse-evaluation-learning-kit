@@ -22,7 +22,7 @@ Tracing、Prompt Management、Evaluation、Dataset、Experiment を一つの改�
 
 ## 実践ケースへの接続
 
-架空の社内 IT 研修・自由記述採点アプリへ適用する。実案件や実データは使わない。
+架空の社内IT研修・自由記述採点アプリへ適用する。実案件や実データは使わない。
 
 ## 状態
 

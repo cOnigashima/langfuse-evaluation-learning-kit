@@ -37,7 +37,7 @@ ONTOLOGY.md を参照（このファイルでは重複させない）。
 3. 04の既存ドラフト（192行）と後追い journey の突き合わせ
 4. 06を回す前に **User Feedback / Comments / Corrections の docs** を読み registry へ登録
 
-## 押さえておく決定（詳細は decisions/ と HANDOFF）
+## 押さえておく決定（詳細は decisions/ と handoffs/）
 
 - **舞台**: 二段の不信。採点器は**三世代**（第1=キーワード辞書 / 第2=`composite-baseline-v0.2` キーワード OR 語彙類似度 / 第3=LLM・03章）。ADR-0006
 - **本書の核**: 入れ子の三層。層1=採点するLLM（03〜05）/ 層2=評価するLLM＝Judge（07）/ 層3=人間の参照点（06）。図: `assets/ch02-loop-and-layers.svg`（2026-07-25 差し替え。公式ループに三層を重ねた形）
@@ -56,4 +56,4 @@ ONTOLOGY.md を参照（このファイルでは重複させない）。
 
 ## 履歴
 
-日次の詳細は `HANDOFF-YYYY-MM-DD.md`。**最新は `HANDOFF-2026-07-25-session2.md`**（01を回したセッション）。同日の設計セッションは `HANDOFF-2026-07-25.md`。このファイルには時系列ログを積まない。
+日次の詳細は `handoffs/YYYY-MM-DD-<scope>.md`（記録のみ。`handoffs/README.md` 参照）。このファイルには時系列ログを積まない。

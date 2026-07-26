@@ -1,7 +1,7 @@
 # Claude Code 作業指示: 2026-07-25 のセッション成果をコミットし、Zenn 表示を確認する
 
 - 日付: 2026-07-25
-- 前提: Cowork セッション2で ch01 を8フェーズ一周した。引き継ぎは `my_learning_notes/HANDOFF-2026-07-25-session2.md`
+- 前提: Cowork セッション2で ch01 を8フェーズ一周した。引き継ぎは `my_learning_notes/handoffs/2026-07-25-ch01-loop.md`（旧 `HANDOFF-2026-07-25-session2.md`。2026-07-25 に handoffs/ へ整理）
 - 未コミット差分: 59件（2日分。設計セッションの成果も未コミットで残っていた）
 - ブランチ: `main`
 
@@ -68,7 +68,9 @@ docs(notes): 全9章の journey 設計を追加（ch02–ch09）
 
 - `my_learning_notes/journeys/ch02.md` 〜 `ch09.md`（新規8件）
 - `my_learning_notes/journeys/ch01.md`（三世代・OR複合・出典リンクを最新化）
-- `my_learning_notes/assets/`（`ch02-nested-two-layers.svg`）
+- `my_learning_notes/assets/`（`book-cover.svg`）
+
+**注（2026-07-25 追記）**: `ch02-nested-two-layers.svg` は ch02 セッションで差し替えられ、`ch02-ai-engineering-loop.svg` と `ch02-loop-and-layers.svg` になった。旧ファイルは `my_learning_notes/assets/_to_delete/` へ退避してある（Cowork からは削除できないため）。**`_to_delete/` ごと削除してからコミットする。** 新しい2枚は (2) ではなく ch02 セッションのコミットに含める。
 
 ### (3) 進め方と方針の更新
 
@@ -81,7 +83,7 @@ docs(notes): SCOPE/SEEDS を新設し、GUIDE・ONTOLOGY・AUTHORING・CONTEXT �
 - `my_learning_notes/ONTOLOGY.md` `AUTHORING.md`（§4 執筆分担の変更＋**AI 下書きは査読とセットで成立する**）
 - `my_learning_notes/runs/reviews-README.md`（保存しない査読は査読として数えない）
 - `my_learning_notes/CONTEXT.md` `CLAUDE.md` `README.md`
-- `my_learning_notes/HANDOFF-2026-07-24.md` `HANDOFF-2026-07-25.md` `HANDOFF-2026-07-25-session2.md`
+- `my_learning_notes/HANDOFF-2026-07-24.md` `HANDOFF-2026-07-25.md` `HANDOFF-2026-07-25-session2.md`（当時のパス。現在は `handoffs/` 配下へ改名済み）
 - `my_learning_notes/journal/2026-07-24-ch01.md` `2026-07-25-ch01.md`
 - `my_learning_notes/cc_prompts/` 配下の新規5件
 

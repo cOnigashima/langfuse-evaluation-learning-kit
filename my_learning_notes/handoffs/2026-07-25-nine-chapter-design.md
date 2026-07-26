@@ -9,11 +9,11 @@
 
 ### 1-1. 悪役を三世代の系譜にした（ADR-0006）
 
-| 世代 | 実装 | 章 |
-|---|---|---|
-| 第1世代 | キーワード辞書＋正規表現（`keyword-baseline-v0.1`） | 01 |
-| 第2世代 | **キーワード OR 語彙類似度**（`composite-baseline-v0.2`、文字 bi-gram コサイン） | 01 |
-| 第3世代 | LLM採点 | 03 |
+| 世代    | 実装                                                                             | 章  |
+| ------- | -------------------------------------------------------------------------------- | --- |
+| 第1世代 | キーワード辞書＋正規表現（`keyword-baseline-v0.1`）                              | 01  |
+| 第2世代 | **キーワード OR 語彙類似度**（`composite-baseline-v0.2`、文字 bi-gram コサイン） | 01  |
+| 第3世代 | LLM採点                                                                          | 03  |
 
 - 「中身不明のモデル」への差し替えは**却下**（01がブラックボックスになり、失敗の理由を説明できなくなる）
 - 埋め込みAPI案 → **語彙類似度**へ変更（読者にAPIキーを要求しない。完全オフライン）
@@ -35,20 +35,20 @@
 
 ### 1-3. 実測を章へ配分した（01を過積載にしない）
 
-| 発見 | 配分先 |
-|---|---|
-| 3者比較表・閾値sweep・床の話 | **01**（`matched_by` は出さない） |
-| 点数が同じでも中身は別物 | **04**（何をScoreに記録するかの核心） |
-| both→keyword の主導権移動 | **05**（変化なしも見誤る） |
-| 差分なしは同じものの証明ではない | **09**（回帰テストの限界） |
+| 発見                             | 配分先                                |
+| -------------------------------- | ------------------------------------- |
+| 3者比較表・閾値sweep・床の話     | **01**（`matched_by` は出さない）     |
+| 点数が同じでも中身は別物         | **04**（何をScoreに記録するかの核心） |
+| both→keyword の主導権移動        | **05**（変化なしも見誤る）            |
+| 差分なしは同じものの証明ではない | **09**（回帰テストの限界）            |
 
 ### 1-4. 02の地図を三軸化した
 
-| 軸 | 問い | 出典 |
-|---|---|---|
-| 軸1 成熟の順（6段階） | いつやるか | LF-BLOG-001 |
-| 軸2 場面（online/offline） | どこで測るか | LF-EVAL-001 |
-| 軸3 評価者（人間/コード/LLM） | 誰が測るか | LF-EVAL-002 |
+| 軸                            | 問い         | 出典        |
+| ----------------------------- | ------------ | ----------- |
+| 軸1 成熟の順（6段階）         | いつやるか   | LF-BLOG-001 |
+| 軸2 場面（online/offline）    | どこで測るか | LF-EVAL-001 |
+| 軸3 評価者（人間/コード/LLM） | 誰が測るか   | LF-EVAL-002 |
 
 三軸は先に提示せず、**逆算表（`it-db-index-003` × 6段階）から導出**する。軸3から入れ子の二層構造が論理的に落ちる。
 **軸3は Langfuse の `source` 次元として実在していた**（地図が机上の分類でなくなった）。
@@ -61,11 +61,11 @@
 - `scores-numeric` view はスコア値を持つが `tags` 次元が無い
 - → **タグでは「スコアを case_type 別に割る」ができない**
 
-| 切りたい軸 | 載せる先 |
-|---|---|
-| 採点器の世代 | `observationModelName` |
-| `case_type` | `traceName` か score の `name`（+保険でタグ） |
-| 評価者の種類 | `source` |
+| 切りたい軸   | 載せる先                                             |
+| ------------ | ---------------------------------------------------- |
+| 採点器の世代 | `observationModelName`                               |
+| `case_type`  | `traceName` か score の `name`（+保険でタグ）        |
+| 評価者の種類 | `source`                                             |
 | プロンプト版 | `observationPromptName` / `observationPromptVersion` |
 
 原則: **「後で切りたい軸」は切りたい view の dimension に実在する場所へ置く。metadata とタグはフィルタ用。** trace とタグは immutable なので迷ったら冗長に付ける。**03章の Trace 設計に前倒し反映済み。**
@@ -92,19 +92,19 @@
 
 ## 2. 新規作成した文書
 
-| ファイル | 中身 |
-|---|---|
-| `journeys/ch05.md` | Monitoring＝01の失敗が時間軸で再演される章 |
-| `journeys/ch08.md` | Prompt管理＝結果だけの記録は比較できない。プロンプトは層1と層2の2種類 |
-| `journeys/ch09.md` | Dataset&Experiment＝01の閾値過学習を holdout で回収し、ループを閉じる |
-| `journeys/ch04.md` | 後追い設計（実施が先行していたため） |
-| `SCOPE.md` | Zenn と商業書の範囲・目的・ギャップ |
-| `SEEDS.md` | 記事ネタの種（journal は章の気づき、SEEDS は単体で記事になる種） |
-| `assets/ch02-nested-two-layers.svg` | 入れ子三層の図 |
-| `decisions/ADR-0006-baseline-two-generations.md` | 悪役の再設計（改訂2まで） |
-| `cc_prompts/2026-07-25-baseline-v2-embedding.md` | 第2世代の実装指示（済） |
-| `cc_prompts/2026-07-25-baseline-v2-or-composite.md` | OR複合への変更指示（済） |
-| `cc_prompts/2026-07-25-ch01-run-the-loop.md` | **ch01 を回す指示（実行中）** |
+| ファイル                                            | 中身                                                                  |
+| --------------------------------------------------- | --------------------------------------------------------------------- |
+| `journeys/ch05.md`                                  | Monitoring＝01の失敗が時間軸で再演される章                            |
+| `journeys/ch08.md`                                  | Prompt管理＝結果だけの記録は比較できない。プロンプトは層1と層2の2種類 |
+| `journeys/ch09.md`                                  | Dataset&Experiment＝01の閾値過学習を holdout で回収し、ループを閉じる |
+| `journeys/ch04.md`                                  | 後追い設計（実施が先行していたため）                                  |
+| `SCOPE.md`                                          | Zenn と商業書の範囲・目的・ギャップ                                   |
+| `SEEDS.md`                                          | 記事ネタの種（journal は章の気づき、SEEDS は単体で記事になる種）      |
+| `assets/ch02-nested-two-layers.svg`                 | 入れ子三層の図                                                        |
+| `decisions/ADR-0006-baseline-two-generations.md`    | 悪役の再設計（改訂2まで）                                             |
+| `cc_prompts/2026-07-25-baseline-v2-embedding.md`    | 第2世代の実装指示（済）                                               |
+| `cc_prompts/2026-07-25-baseline-v2-or-composite.md` | OR複合への変更指示（済）                                              |
+| `cc_prompts/2026-07-25-ch01-run-the-loop.md`        | **ch01 を回す指示（実行中）**                                         |
 
 `journeys/ch01,02,03,06,07.md` と `GUIDE.md` `ONTOLOGY.md` `AUTHORING.md` `CLAUDE.md` は更新。
 
@@ -123,6 +123,7 @@
 `inbox/` と `expert/` に別内容のカードがあり `check:base` が赤かった。**保管済み原典HTMLに直接あたって全主張を検証**し expert/ へ統合、inbox 版は削除。
 
 検証で**3件の混入**が判明（原典に無い主張が `[SOURCE]` ラベルで書かれていた）:
+
 - 「改善ループ: 正解データ数百件」
 - 「軽量分類モデルへの蒸留運用」
 - 「**criteria drift**」→ Shankar et al. "Who Validates the Validators?"（UIST 2024）由来と判明。`PAPER-EVAL-004` として登録
@@ -143,13 +144,7 @@
 
 ---
 
-## 5. 次にやること
-
-1. **ch01 のループ結果を Cowork で受ける**（`cc_prompts/2026-07-25-ch01-run-the-loop.md` の実行結果）。設計との食い違い・新しい `[TODO-VERIFY]` を設計へ戻す
-2. 未コミット差分を Claude Code でコミット
-3. 03の前に **セグメント次元の検証スパイク**（指示: `cc_prompts/2026-07-25-spike-segment-dimensions.md`）。ここがダメなら05の教材が崩れ、03のTrace設計も変わる（最大の未検証）。**目視ではなく Metrics API を叩いて実測列挙する**方式にした。Cowork のサンドボックスからは自前ホスト（`localhost`）に到達できないため CC が実行する
-4. **04の既存ドラフト（192行）と後追い journey の突き合わせ**
-5. 06を回す前に **User Feedback / Comments / Corrections の docs を読み registry へ登録**
+> 次にやることは `CONTEXT.md` の「次の一手」を見る（2026-07-25 に一本化）。
 
 ## 6. 残っている主な `[TODO-VERIFY]`
 

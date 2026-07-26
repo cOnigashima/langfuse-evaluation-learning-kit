@@ -6,19 +6,19 @@ Langfuse と LLM 評価を「触って理解し」、Zenn 本（9章）へ育て
 
 ## ルーティング（どのセッションでも、まずここから該当先だけ読む）
 
-| 知りたいこと | 読むファイル |
-|---|---|
-| 現在地・決定ログ | `my_learning_notes/CONTEXT.md` |
-| 直近セッションの引き継ぎ | `my_learning_notes/HANDOFF-2026-07-25-session2.md`（同日2本目。最新のものを見る） |
-| 用語と関係の定義 | `my_learning_notes/ONTOLOGY.md` |
-| 学習の進め方（正） | `my_learning_notes/GUIDE.md` |
-| 各章の詳細設計 | `my_learning_notes/journeys/`（該当章のファイル） |
-| 執筆方針・章テンプレ・DoD | `AUTHORING.md` |
-| 構造に関する決定 | `my_learning_notes/decisions/`（最新: ADR-0008 読者向けリポジトリの切り出し） |
-| 記事ネタの種 | `my_learning_notes/SEEDS.md`（単体でブログ1本になる種。章の気づきは journal/） |
-| Zenn本と商業書の範囲・目的・ギャップ | `my_learning_notes/SCOPE.md`（未カバー機能の棚卸しと17章案を含む） |
-| Claude Code へ渡す作業指示 | `my_learning_notes/cc_prompts/` |
-| 集めた資料の台帳・要約カード | `research/sources/`（registry.json + cards/。読むだけでなく、新発見はここへ登録） |
+| 知りたいこと                         | 読むファイル                                                                          |
+| ------------------------------------ | ------------------------------------------------------------------------------------- |
+| 現在地・決定ログ                     | `my_learning_notes/CONTEXT.md`                                                        |
+| 直近セッションの記録                 | `my_learning_notes/handoffs/`（記録のみ。次にやることは `CONTEXT.md` の「次の一手」） |
+| 用語と関係の定義                     | `my_learning_notes/ONTOLOGY.md`                                                       |
+| 学習の進め方（正）                   | `my_learning_notes/GUIDE.md`                                                          |
+| 各章の詳細設計                       | `my_learning_notes/journeys/`（該当章のファイル）                                     |
+| 執筆方針・章テンプレ・DoD            | `AUTHORING.md`                                                                        |
+| 構造に関する決定                     | `my_learning_notes/decisions/`（最新: ADR-0008 読者向けリポジトリの切り出し）         |
+| 記事ネタの種                         | `my_learning_notes/SEEDS.md`（単体でブログ1本になる種。章の気づきは journal/）        |
+| Zenn本と商業書の範囲・目的・ギャップ | `my_learning_notes/SCOPE.md`（未カバー機能の棚卸しと17章案を含む）                    |
+| Claude Code へ渡す作業指示           | `my_learning_notes/cc_prompts/`                                                       |
+| 集めた資料の台帳・要約カード         | `research/sources/`（registry.json + cards/。読むだけでなく、新発見はここへ登録）     |
 
 ## セッション種別ごとの読み込み規則
 

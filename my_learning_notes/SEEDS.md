@@ -121,4 +121,4 @@
 - 状態: seed
 - 出どころ: 2026-07-24 の設計会話。著者自身が混同していた
 - 一言: 本書最大の読みどころを、失敗談として単体で書ける。図が1枚あれば伝わる
-- 材料: `assets/ch02-nested-two-layers.svg`
+- 材料: `assets/ch02-loop-and-layers.svg`

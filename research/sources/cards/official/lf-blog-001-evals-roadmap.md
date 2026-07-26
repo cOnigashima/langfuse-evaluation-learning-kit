@@ -1,6 +1,6 @@
 ---
 source_id: LF-BLOG-001
-title: "Evaluating LLM Applications: A Roadmap"
+title: "LLM Evaluation: Methods, Best Practices, and a Practical Roadmap"
 kind: official-blog
 status: reviewed
 last_verified_at: 2026-07-24
@@ -9,7 +9,7 @@ topics: [evaluation, error-analysis, online-evaluation, roadmap]
 
 # 30秒要約
 
-主張は「評価は目的地ではなく旅」。1回のチェックリストではなく、複数技法を層状に重ね、アプリの複雑さに応じて取捨する。6段階ロードマップ（Observability → Error Analysis → Automated Evaluators → Testing Foundation → Synthetic Datasets → Experiments）。全部を一律に使うのではなく、まず Observability から始めて課題に応じて足す。
+主張は「評価は目的地ではなく旅」。1回のチェックリストではなく、複数技法を層状に重ね、アプリの複雑さに応じて取捨する。**7段階**ロードマップ（Observability → Error Analysis → Automated Evaluators → Testing Foundation → Synthetic Datasets → Experiments → **Production Monitoring**）。全部を一律に使うのではなく、まず Observability から始めて課題に応じて足す。
 
 # この資料が答える問い
 
@@ -26,6 +26,9 @@ topics: [evaluation, error-analysis, online-evaluation, roadmap]
 - `[OFFICIAL]` ④Testing Foundation: 決定的チェック（format 検証）＋確率的チェック（LLM Judge による意味的正確さ）を組み合わせ、高影響領域に絞る。
 - `[OFFICIAL]` ⑤Synthetic Datasets: 実データが乏しいとき LLM で多様な入力（敵対的変種含む）を生成。
 - `[OFFICIAL]` ⑥Experiments: 変種を比較し、なぜ差が出たかを Error Analysis / Observability と結びつけて解釈。
+- `[OFFICIAL]` ⑦Production Monitoring: 「オフラインの関門は、本番が送ってくるものを捕まえられない」ため、Score を継続的に見て退行に警告を出す。score analytics / custom dashboards / monitors。**2026-07 更新でこの段が追加された**（記事冒頭に "We updated it in July 2026"）。
+
+**訂正（2026-07-25）**: このカードは長らく「6段階」と記録していたが、原典は7段階。⑦を落としていた。02章の逆算表も7行に直した。
 
 # 制約・変更されやすい点
 

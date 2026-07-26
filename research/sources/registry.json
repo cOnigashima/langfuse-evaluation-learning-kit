@@ -445,7 +445,7 @@
     },
     {
       "id": "LF-BLOG-001",
-      "title": "Evaluating LLM Applications: A Comprehensive Roadmap",
+      "title": "LLM Evaluation: Methods, Best Practices, and a Practical Roadmap",
       "url": "https://langfuse.com/blog/2025-11-12-evals",
       "kind": "official-blog",
       "publisher": "Langfuse",
@@ -1367,7 +1367,7 @@
       "publisher": "ACL Anthology",
       "language": "en",
       "authority": "primary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "evaluation",
         "datasets",
@@ -1375,7 +1375,7 @@
         "human-in-the-loop"
       ],
       "retrieved_at": "2026-07-24",
-      "last_verified_at": "",
+      "last_verified_at": "2026-07-25",
       "notes": "Added by register-source; content review pending."
     },
     {
@@ -1499,7 +1499,7 @@
       "publisher": "Transactions on Machine Learning Research",
       "language": "en",
       "authority": "primary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "evaluation",
         "benchmark",
@@ -1507,7 +1507,7 @@
         "metrics"
       ],
       "retrieved_at": "2026-07-24",
-      "last_verified_at": "",
+      "last_verified_at": "2026-07-25",
       "notes": "Added by register-source; content review pending."
     },
     {

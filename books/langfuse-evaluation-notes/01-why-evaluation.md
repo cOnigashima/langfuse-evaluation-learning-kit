@@ -17,7 +17,7 @@ LLM API を呼び出すだけなら、短いコードでデモを作れます。
 - Prompt を変えて本当に良くなったのか
 - 人によって「良い回答」の基準が違うとき、何を正解とするのか
 
-本書では、架空の「社内 IT 研修の自由記述回答を採点し、フィードバックを返すアプリ」を題材にします。設問とルーブリックと受講者の回答を渡し、点数と根拠を返す——それだけのアプリです。
+本書では、架空の「社内IT研修の自由記述回答を採点し、フィードバックを返すアプリ」を題材にします。設問とルーブリックと受講者の回答を渡し、点数と根拠を返す——それだけのアプリです。
 
 具体的にはこうです（実データ: `datasets/adjudicated/it-training-v0.1.jsonl` の `it-db-index-001`）。入力はこの3つです。
 
@@ -233,8 +233,8 @@ npm run lab:baseline-v2 -- --sweep --sweep-mode similarity-only
 
 そんなに間違うのなら、機械採点をやめて人間が全部見ればいい。当然の反論です。答えは後の章に譲りますが、引っかかりを3つだけ置いておきます。
 
-1. **件数**。研修の提出は数千件規模になりえます
-2. **速度**。採点が翌週に返ってくる研修は、学習の場として機能しません
+1. **件数**。IT研修の提出は数千件規模になりえます
+2. **速度**。採点が翌週に返ってくるIT研修は、学習の場として機能しません
 3. そして最も重要な問題として——**人間も揺れるかもしれない**。同じ回答に採点者2人が別の点を付けたとき、どちらを「正解」と呼ぶのか
 
 3つ目は「人間の採点を正解と呼べる条件は何か」という問いに直結します。この章では人間の採点を比較の基準に使いましたが、その基準自体の信頼性は、06章で2人分の採点データを実際に突き合わせて確かめます。
@@ -281,7 +281,7 @@ prompt を直すだけでは製品の品質が頭打ちになる理由と、最�
 
 - [Evaluation of LLM Applications](https://langfuse.com/docs/evaluation/overview) — 評価とは推測をデータに置き換えること
 - [Evaluation Core Concepts](https://langfuse.com/docs/evaluation/core-concepts)
-- [Evaluating LLM Applications: A Comprehensive Roadmap](https://langfuse.com/blog/2025-11-12-evals) — 評価は目的地ではなく旅
+- [LLM Evaluation: Methods, Best Practices, and a Practical Roadmap](https://langfuse.com/blog/2025-11-12-evals) — 評価は目的地ではなく旅
 - [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList](https://aclanthology.org/2020.acl-main.442/)（Ribeiro et al., ACL 2020）— 単一の集計統計量では失敗の所在が分からない
 - [Who Validates the Validators?](https://arxiv.org/abs/2404.12272)（Shankar et al., UIST 2024）— criteria drift の一次出典
 - [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/)（Hamel Husain）— 最小の評価システムをどこから作るか

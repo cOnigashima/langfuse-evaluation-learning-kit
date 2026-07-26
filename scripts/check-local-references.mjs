@@ -74,12 +74,33 @@ const optionalReferencePrefixes = [
   "reports/tmp/",
   "research/raw/private/",
 ];
+// これから作るファイルを参照する文書（作業指示など）は、冒頭で宣言すれば個別に除外できる。
+// 書式: HTML コメントで planned-paths: に続けてカンマ区切りのパスを並べる。
+//   例) planned-paths: labs/<name>/src/<file>.mjs, labs/<name>/src/<other>.mjs
+// 宣言はその文書の中だけで効く。宣言し忘れた参照は今までどおり error になるので、
+// 「作業指示だから丸ごと除外」より安全（typo は引き続き捕まる）。
+const plannedPathsPattern = /<!--\s*planned-paths:\s*([^>]*?)-->/gu;
+
 const seen = new Set();
 let checked = 0;
+let plannedTotal = 0;
 for (const file of files) {
   const display = displayPath(file);
   if (ignoredPrefixes.some((prefix) => display.startsWith(prefix))) continue;
   const text = await readFile(file, "utf8");
+  const planned = new Set();
+  for (const declaration of text.matchAll(plannedPathsPattern)) {
+    for (const entry of declaration[1].split(/[,\s]+/u)) {
+      const value = entry.replaceAll("`", "").trim();
+      if (value) planned.add(value);
+    }
+  }
+  for (const value of planned) {
+    if (await exists(fromRoot(value))) {
+      report.warn(`${display}: planned-paths に宣言されているが、もう存在する: ${value}（宣言を外す）`);
+    }
+  }
+  plannedTotal += planned.size;
   for (const match of text.matchAll(pathPattern)) {
     let referenced = match[1].replace(/[.,;:]+$/u, "");
     if (
@@ -97,6 +118,7 @@ for (const file of files) {
     ) {
       continue;
     }
+    if (planned.has(referenced)) continue;
     const key = `${display}:${referenced}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -107,5 +129,5 @@ for (const file of files) {
   }
 }
 
-report.info(`${files.length} file(s), ${checked} unique local reference(s)`);
+report.info(`${files.length} file(s), ${checked} unique local reference(s), ${plannedTotal} planned path(s)`);
 report.finish();

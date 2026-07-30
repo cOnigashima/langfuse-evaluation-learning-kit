@@ -1,8 +1,10 @@
+<!-- superseded 2026-07-27: 再設計(handoffs/2026-07-27-eight-chapter-redesign.md)により config.yaml から除外。後継: 05-monitoring→08-monitoring、06-human-evaluation→04-human-evaluation、08-prompt-management→05-prompt-management、09-datasets-and-experiments→06-datasets-and-experiments。このファイルは削除してよい -->
 ---
 title: "MonitoringとダッシュボードでLLMアプリの変化に気づく"
 ---
 
-<!-- source_ids: TODO-VERIFY, LF-EVAL-003 -->
+<!-- source_ids: LF-EVAL-003 -->
+<!-- TODO-VERIFY: 章の source_ids は未確定。journeys/ch05 を回すときに確定する -->
 
 :::message
 この章は下書き（scaffold）です。まだ実測がありません。本文中の「実行結果」「予想と違ったこと」は、Langfuse UI を実際に触ってから埋めます。それまでは仮説・予定として書きます。

@@ -13,6 +13,10 @@
 | `BLOG-SHREYA-FLYWHEEL-001` | production dataを評価と継続改善へ戻す設計 | important sections | reviewed |
 | `PAPER-EVAL-002` | capability×test typeでfailure caseを設計するbehavioral testing | abstract + method | indexed |
 | `PAPER-EVAL-003` | 人間とmodelをloopに入れたdynamic dataset creation | abstract + method | indexed |
+| `JP-SEYA-EVAL-001` | 独自基準・Datasetを探索と本番feedbackで育てる実務者の考察 | important sections | reviewed |
+| `JP-LAYERX-DATASET-001` | synthetic sampleとproduction traceからDatasetを育てる本番case | important sections | reviewed |
+| `JP-LAYERX-EXPERIMENT-001` | Experiment Runner SDKでtask・evaluator・run比較をつなぐ実装case | important sections + code | reviewed |
+| `JP-TECHDOCTOR-001` | Trace・feedback・Dataset・Prompt Experimentの運用case | important sections | reviewed |
 
 ## 使うときの注意
 

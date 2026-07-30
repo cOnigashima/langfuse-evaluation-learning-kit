@@ -10,6 +10,9 @@
 | `BLOG-HAMEL-JUDGE-001` | domain expertのpass/failとcritiqueをJudgeへ接続するworkflow | important sections | reviewed |
 | `PAPER-HUMAN-001` | 生成文の人間評価を設計・報告するbest practices | abstract + recommendations | indexed |
 | `PAPER-HUMAN-002` | human rating studyのstatistical powerとsample設計 | abstract + experiments | indexed |
+| `JP-QIITA-METAEVAL-001` | human labelと複数judgeを混同行列・kappaで比較する実装例 | important sections + code | reviewed |
+| `JP-CLOUDACE-JUDGE-001` | Langfuse上のjudge scoreとhuman annotationを突合する再現候補 | workflow + code caveats | reviewed |
+| `JP-LAYERX-DATASET-001` | explicit/implicit feedbackからreview対象を集める本番case | important sections | reviewed |
 
 ## 使うときの注意
 

@@ -3,6 +3,7 @@ title: "LLM-as-a-Judgeを校正して使う"
 ---
 
 <!-- source_ids: LF-EVAL-003, LF-SCORE-003, PAPER-JUDGE-001, PAPER-JUDGE-002, PAPER-JUDGE-003, LF-YT-003 -->
+<!-- 2026-07-27: 再設計。章番号は据え置き。前後関係の変更(04人間評価→05Prompt→06Experiment→07→08Monitoring)は journeys/ch07.md 参照 -->
 
 ## Judgeは専門家の自動コピーではない
 
@@ -95,7 +96,7 @@ grading_agreement_judge_v1
 
 ## 次章へ
 
-Judge を比較するには、同じケースを何度も実行できる Dataset と Experiment が必要です。次章で、未完成の候補セットから実験可能なデータを育てます。
+Judge は12件の参照点で校正しました。校正済みの Judge を06章の Experiment に evaluator として差せば、突合は自動になります。しかし本番で会うのは、12件の外側です。次章で「研修開始」を宣言し、流れ続けるトラフィックの上に Judge を常駐させます。本書の最終章、Monitoring です。
 
 ## 参考資料
 

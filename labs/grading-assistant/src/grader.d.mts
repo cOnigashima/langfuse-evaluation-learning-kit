@@ -16,4 +16,6 @@ export type GradingOutput = {
 
 export function normalizeText(text: string): string;
 export function gradeWithKeywordBaseline(item: unknown): GradingOutput;
+export function isScoreInRange(output: unknown): boolean;
+export function hasConsistentPointTotal(output: unknown): boolean;
 export function isValidGradingOutput(output: unknown): boolean;

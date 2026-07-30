@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-07-25",
+  "updated_at": "2026-07-29",
   "sources": [
     {
       "id": "LF-DOC-001",
@@ -257,14 +257,14 @@
       "publisher": "Langfuse",
       "language": "en",
       "authority": "primary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "user-feedback",
         "scores",
         "online-evaluation"
       ],
       "retrieved_at": "2026-07-24",
-      "last_verified_at": null,
+      "last_verified_at": "2026-07-29",
       "notes": ""
     },
     {
@@ -822,15 +822,17 @@
       "publisher": "TechDoctor 開発者Blog",
       "language": "ja",
       "authority": "expert-secondary",
-      "status": "indexed",
+      "status": "reviewed",
       "topics": [
         "tracing",
         "prompt-management",
-        "evaluation"
+        "evaluation",
+        "datasets",
+        "human-feedback"
       ],
       "retrieved_at": "2026-07-24",
-      "last_verified_at": null,
-      "notes": ""
+      "last_verified_at": "2026-07-25",
+      "notes": "ヘルスケアLLMアプリでTrace、Good/Bad feedback、Dataset、Prompt Experimentsを運用する実務記事。プロダクト用promptの正本はCloud Spanner、Langfuseには評価用promptを同期する構成。ch03/ch05/ch08/ch09向け。"
     },
     {
       "id": "JP-ZOZO-001",
@@ -1733,7 +1735,7 @@
       ],
       "retrieved_at": "2026-07-25",
       "last_verified_at": "2026-07-25",
-      "notes": "★view別の dimension / metric 一覧が公式に明記されている唯一の資料。本書のセグメント設計の根拠。重要: scores-numeric view の dimension に tags は無い。代わりに traceName / observationName / observationModelName / observationPromptName / observationPromptVersion / source が使える。v2 では traces view が廃止され observations view へ"
+      "notes": "★view別の dimension / metric 一覧が公式に明記されている唯一の資料。本書のセグメント設計の根拠。訂正(2026-07-26 スパイク実測): scores-numeric の dimension に tags は通る(ただしタグ配列の集合単位でしか割れないためフィルタ用に留める)。metadata は 400 拒否。旧記載『tags は無い』は誤り。代わりに traceName / observationName / observationModelName / observationPromptName / observationPromptVersion / source が使える。v2 では traces view が廃止され observations view へ"
     },
     {
       "id": "LF-TAGS-001",
@@ -1771,6 +1773,252 @@
       "retrieved_at": "2026-07-25",
       "last_verified_at": "2026-07-25",
       "notes": "08章の主教材。主張: プロンプト更新とコードデプロイを分離する(非エンジニアがUIで更新できる)。SDKがクライアント側でキャッシュするためレイテンシ増加なし。link-to-traces により prompt version 別の性能分析ができる=正本をhostedにする実利的根拠(ADR-0007の判断材料)"
+    },
+    {
+      "id": "JP-SEYA-EVAL-001",
+      "title": "LLMプロダクト開発における独自評価基準とデータセットの作り方の考察",
+      "url": "https://zenn.dev/seya/articles/ba06e37d226182",
+      "kind": "practical-blog",
+      "publisher": "seya / Zenn",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "reviewed",
+      "topics": [
+        "evaluation",
+        "datasets",
+        "human-evaluation",
+        "production-feedback"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "評価基準・Dataset・本番フィードバックを反復的に育てる実務者の考察。著者の経験・判断と外部資料由来の説明を分離して使う。ch01/ch02/ch06/ch09向け。"
+    },
+    {
+      "id": "JP-GAUDIY-JUDGE-001",
+      "title": "自動化するLLMシステムの品質管理: LLM-as-a-judge の作り方",
+      "url": "https://techblog.gaudiy.com/entry/2024/10/22/105609",
+      "kind": "practical-blog",
+      "publisher": "Gaudiy Tech Blog",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "code-evaluators",
+        "evaluator-validation",
+        "datasets"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "決定論的code evaluator、LLM judge、judge自体の評価をコード付きで接続する実務記事。LangSmith固有APIは現行Langfuseへ移植して使う。ch04/ch07/ch09向け。"
+    },
+    {
+      "id": "JP-QIITA-METAEVAL-001",
+      "title": "ジャッジを評価するジャッジ ― LLM-as-a-Judgeの信頼性をメタ評価で保証する",
+      "url": "https://qiita.com/taka_yayoi/items/65be4c75b65a6b7363e3",
+      "kind": "practical-tutorial",
+      "publisher": "Qiita",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "meta-evaluation",
+        "human-alignment",
+        "inter-annotator-agreement"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "人手ラベル、複数judge、混同行列、Cohen's kappaを使うメタ評価チュートリアル。記事内デモの結果と閾値を一般化しない。ch07向け。"
+    },
+    {
+      "id": "JP-TSURUBEE-JUDGE-001",
+      "title": "信頼できるLLM-as-a-Judgeの構築に向けた研究動向",
+      "url": "https://zenn.dev/tsurubee/articles/1383f86eee4825",
+      "kind": "research-survey-note",
+      "publisher": "tsurubee / Zenn",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "survey",
+        "bias",
+        "meta-evaluation"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "LLM-as-a-Judgeの改善・bias・meta-evaluation研究を日本語で案内するresearch map。claimはPAPER-JUDGE-007および各一次論文へ戻す。ch07深掘り向け。"
+    },
+    {
+      "id": "PAPER-JUDGE-007",
+      "title": "A Survey on LLM-as-a-Judge",
+      "url": "https://arxiv.org/abs/2411.15594",
+      "kind": "paper",
+      "publisher": "arXiv",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "survey",
+        "reliability",
+        "bias",
+        "meta-evaluation"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "v6（2025-10-19）を確認。定義、方式、改善、bias、meta-evaluation、独自比較実験を統合する一次Survey。arXiv表示ライセンスはCC0。ch07の中核研究地図。"
+    },
+    {
+      "id": "JP-PHARMAX-JUDGE-001",
+      "title": "LLMによるLLMの評価（LLM as a judge）の精度改善のためのプロンプトエンジニアリング",
+      "url": "https://zenn.dev/pharmax/articles/0be099ec150e45",
+      "kind": "practical-blog",
+      "publisher": "PharmaX Tech Blog",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "prompt-engineering",
+        "rubric",
+        "few-shot"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "PharmaX内の経験に基づくjudge prompt改善案。定量結果は非公開のため、1 evaluator 1観点、境界明示、few-shot、理由出力をローカルで検証する仮説として使う。"
+    },
+    {
+      "id": "JP-AISHIFT-BIAS-001",
+      "title": "LLM-as-a-Judgeにまつわるバイアスまとめ",
+      "url": "https://www.ai-shift.co.jp/techblog/6252",
+      "kind": "research-survey-note",
+      "publisher": "AI Shift Tech Blog",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "reviewed",
+      "topics": [
+        "llm-as-a-judge",
+        "bias",
+        "meta-evaluation"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "Judge biasを日本語の分類表として案内し個別論文へ接続する二次資料。原因・緩和策の根拠には記事から一次論文へ遡る。ch07探索向け。"
+    },
+    {
+      "id": "JP-CLOUDACE-JUDGE-001",
+      "title": "Langfuse で LLM の出力を評価し、その信頼度を測る",
+      "url": "https://zenn.dev/cloud_ace_jp/articles/0bf21e92d389a7",
+      "kind": "practical-tutorial",
+      "publisher": "Cloud Ace Tech Blog",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "reviewed",
+      "topics": [
+        "langfuse",
+        "llm-as-a-judge",
+        "human-evaluation",
+        "inter-annotator-agreement"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "Langfuse上で100件の翻訳出力をjudgeと人手で評価し、通常kappaと重み付きkappaを計算する実践例。掲載コードのscore pairingと旧SDKは再実装時に検証する。ch06/ch07向け。"
+    },
+    {
+      "id": "JP-DXC-JUDGE-001",
+      "title": "Langfuseの自動評価機能LLM-as-a-Judgeを試してみた（LLMモデルの性能比較編）",
+      "url": "https://zenn.dev/data_and_ai/articles/9802483ddc2510",
+      "kind": "practical-tutorial",
+      "publisher": "DXC Data&AI / Zenn",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "reviewed",
+      "topics": [
+        "langfuse",
+        "llm-as-a-judge",
+        "model-comparison",
+        "evaluation"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "Langfuse UIでLLM-as-a-Judgeを設定し4問でモデル比較した操作例。小標本・単一judge・人手照合なしのため、性能差の根拠ではなくUI導線と弱い実験の教材として使う。"
+    },
+    {
+      "id": "JP-LAYERX-DATASET-001",
+      "title": "Langfuse の Datasets 機能を利用したAIエージェント機能の性能評価のためのデータセット構築",
+      "url": "https://tech.layerx.co.jp/entry/2025/10/02/200000",
+      "kind": "practical-blog",
+      "publisher": "LayerX Engineering Blog",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "reviewed",
+      "topics": [
+        "langfuse",
+        "datasets",
+        "production-feedback",
+        "ai-agents"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "本番AIエージェントで、LLM生成サンプルと実環境の失敗trace・user feedbackからLangfuse Datasetを育てる実務記事。ch05/ch09の主要な日本語ケース。"
+    },
+    {
+      "id": "JP-LAYERX-EXPERIMENT-001",
+      "title": "Langfuse の Experiment Runner SDK を利用した AIエージェント機能の性能評価と実験管理",
+      "url": "https://tech.layerx.co.jp/entry/2025/10/22/133654",
+      "kind": "practical-blog",
+      "publisher": "LayerX Engineering Blog",
+      "language": "ja",
+      "authority": "expert-secondary",
+      "status": "reviewed",
+      "topics": [
+        "langfuse",
+        "experiments",
+        "evaluators",
+        "ai-agents"
+      ],
+      "retrieved_at": "2026-07-25",
+      "last_verified_at": "2026-07-25",
+      "notes": "JP-LAYERX-DATASET-001の後編。Dataset、task、code evaluator、Experiment Runner SDK、run比較を実装・実測する。記事時点のSDK仕様は公式資料で再確認する。ch09向け。"
+    },
+    {
+      "id": "LF-COMMENTS-001",
+      "title": "Comments",
+      "url": "https://langfuse.com/docs/observability/features/comments",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "comments",
+        "collaboration",
+        "annotation"
+      ],
+      "retrieved_at": "2026-07-29",
+      "last_verified_at": "2026-07-29",
+      "notes": ""
+    },
+    {
+      "id": "LF-CORRECTIONS-001",
+      "title": "Corrections",
+      "url": "https://langfuse.com/docs/observability/features/corrections",
+      "kind": "official-doc",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "primary",
+      "status": "reviewed",
+      "topics": [
+        "corrections",
+        "scores",
+        "human-evaluation",
+        "datasets"
+      ],
+      "retrieved_at": "2026-07-29",
+      "last_verified_at": "2026-07-29",
+      "notes": ""
     }
   ]
 }

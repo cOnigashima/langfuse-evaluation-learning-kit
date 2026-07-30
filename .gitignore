@@ -17,3 +17,5 @@ research/sources/materials/*/private/
 research/sources/materials/cache/
 research/contexts/generated/
 *.log
+.fuse_hidden*
+_to_delete/

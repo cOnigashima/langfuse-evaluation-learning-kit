@@ -28,6 +28,7 @@
     "lab:local": "node labs/grading-assistant/src/run-local-experiment.mjs",
     "lab:baseline-v2": "node labs/grading-assistant/src/run-baseline-v2.mjs",
     "lab:langfuse": "node --env-file=.env --import tsx labs/grading-assistant/src/run-langfuse-experiment.ts",
+    "lab:llm": "node --env-file=.env labs/grading-assistant/src/run-llm-experiment.mjs",
     "experiment:new": "node scripts/new-experiment.mjs",
     "hooks:check": "node scripts/check-claude-hooks.mjs",
     "format": "prettier --write .",

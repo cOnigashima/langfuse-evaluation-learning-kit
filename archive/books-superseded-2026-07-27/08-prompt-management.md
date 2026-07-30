@@ -1,8 +1,10 @@
+<!-- superseded 2026-07-27: 再設計(handoffs/2026-07-27-eight-chapter-redesign.md)により config.yaml から除外。後継: 05-monitoring→08-monitoring、06-human-evaluation→04-human-evaluation、08-prompt-management→05-prompt-management、09-datasets-and-experiments→06-datasets-and-experiments。このファイルは削除してよい -->
 ---
 title: "Promptを管理して変更を追跡する"
 ---
 
-<!-- source_ids: LF-PROMPT-001, TODO-VERIFY -->
+<!-- source_ids: LF-PROMPT-001 -->
+<!-- TODO-VERIFY: 章の source_ids は未確定。journeys/ch08 を回すときに確定する -->
 
 :::message
 この章は下書き（scaffold）です。ローカルの prompts/ は確認済みですが、Langfuse Prompt Management への同期は未実施です。実測は UI/SDK を触ってから埋めます。

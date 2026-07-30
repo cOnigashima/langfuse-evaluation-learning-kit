@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source_id": "PAPER-JUDGE-007",
+  "capture_status": "planned",
+  "rights": {
+    "redistribution": "allowed",
+    "translation": "allowed",
+    "basis": "The arXiv record for 2411.15594 links the submission license to CC0 1.0 Universal.",
+    "checked_at": "2026-07-25",
+    "notes": "No artifact has been captured yet. Recheck third-party figures or quoted material separately before publishing them."
+  },
+  "artifacts": []
+}

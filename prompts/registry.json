@@ -27,6 +27,18 @@
       "labels": []
     },
     {
+      "id": "grading-v003",
+      "name": "it-training-grader",
+      "kind": "chat",
+      "status": "candidate",
+      "path": "prompts/grading/v003.md",
+      "variables": ["question", "rubric_json", "answer"],
+      "output_schema": "grading-result-v1",
+      "langfuse_prompt_name": "it-training-grader",
+      "langfuse_version": null,
+      "labels": []
+    },
+    {
       "id": "judge-v001",
       "name": "it-training-grading-judge",
       "kind": "chat",

@@ -5,9 +5,7 @@
 
 /** @param {unknown} value */
 function asObject(value) {
-  return value !== null && typeof value === "object" && !Array.isArray(value)
-    ? value
-    : null;
+  return value !== null && typeof value === "object" && !Array.isArray(value) ? value : null;
 }
 
 /** @param {string} text */
@@ -73,14 +71,30 @@ export function gradeWithKeywordBaseline(item) {
 }
 
 /**
+ * `isValidGradingOutput` の範囲チェック部分。
+ * score / max_score が有限の数値で、0 以上 max_score 以下に収まっているか。
+ *
  * @param {unknown} output
  * @returns {boolean}
  */
-export function isValidGradingOutput(output) {
+export function isScoreInRange(output) {
   const value = asObject(output);
   if (!value) return false;
   if (!Number.isFinite(value.score) || !Number.isFinite(value.max_score)) return false;
-  if (value.score < 0 || value.score > value.max_score) return false;
+  return value.score >= 0 && value.score <= value.max_score;
+}
+
+/**
+ * `isValidGradingOutput` の配点合計の整合部分。
+ * criterion_results が配列で、awarded_points の合計が score と一致するか。
+ *
+ * @param {unknown} output
+ * @returns {boolean}
+ */
+export function hasConsistentPointTotal(output) {
+  const value = asObject(output);
+  if (!value) return false;
+  if (!Number.isFinite(value.score)) return false;
   if (!Array.isArray(value.criterion_results)) return false;
 
   const sum = value.criterion_results.reduce((total, raw) => {
@@ -89,4 +103,12 @@ export function isValidGradingOutput(output) {
   }, 0);
 
   return Number.isFinite(sum) && Math.abs(sum - Number(value.score)) < 1e-9;
+}
+
+/**
+ * @param {unknown} output
+ * @returns {boolean}
+ */
+export function isValidGradingOutput(output) {
+  return isScoreInRange(output) && hasConsistentPointTotal(output);
 }

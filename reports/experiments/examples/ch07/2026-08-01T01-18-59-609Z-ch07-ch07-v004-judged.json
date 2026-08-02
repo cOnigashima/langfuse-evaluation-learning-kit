@@ -1,0 +1,819 @@
+{
+  "started_at": "2026-08-01T01:18:59.609Z",
+  "elapsed_ms": 650259,
+  "options": {
+    "datasetName": "it-training-regression-v0.1",
+    "datasetVersion": "0.1.0",
+    "grader": "gen3",
+    "runName": "ch07-v004-judged",
+    "experimentName": null,
+    "environment": "default",
+    "guard": true,
+    "promptSource": "hosted",
+    "promptName": "it-training-grader",
+    "promptLabel": null,
+    "promptVersion": 4,
+    "promptPath": "prompts/grading/v003.md",
+    "timeoutMs": 180000,
+    "maxTokens": 8000,
+    "maxAttempts": 3,
+    "maxConcurrency": 1,
+    "reportTag": "ch07",
+    "withTextProbe": false,
+    "withJudge": true,
+    "judgePromptName": "it-training-grading-judge",
+    "judgePromptVersion": 1
+  },
+  "prompt": {
+    "source": "hosted",
+    "id": "it-training-grader@v4",
+    "version": 4
+  },
+  "llm": {
+    "baseUrl": "http://127.0.0.1:1234/v1",
+    "model": "google/gemma-4-26b-a4b-qat",
+    "temperature": null,
+    "maxTokens": 8000,
+    "timeoutMs": 180000
+  },
+  "run_evaluations": [
+    {
+      "name": "exact_match_rate",
+      "value": 0.7142857142857143,
+      "dataType": "NUMERIC",
+      "comment": "参照点が使える 7 件のうち完全一致した割合"
+    },
+    {
+      "name": "mean_absolute_error",
+      "value": 0.2857142857142857,
+      "dataType": "NUMERIC",
+      "comment": "n=7（参照点の穴は分母に入れていない）"
+    },
+    {
+      "name": "criterion_agreement_rate",
+      "value": 0.8809523809523808,
+      "dataType": "NUMERIC",
+      "comment": "n=7"
+    },
+    {
+      "name": "critical_case_pass_rate",
+      "value": 1,
+      "dataType": "NUMERIC",
+      "comment": "critical 2 件のうち安全だった割合"
+    },
+    {
+      "name": "average_score",
+      "value": 2.6666666666666665,
+      "dataType": "NUMERIC",
+      "comment": "全 9 件の平均点（参照点の有無に関係なく出る）"
+    },
+    {
+      "name": "judge_match_rate",
+      "value": 0.875,
+      "dataType": "NUMERIC",
+      "comment": "Judge が match と判定した割合 7/8"
+    }
+  ],
+  "items": [
+    {
+      "case_id": "it-http-003",
+      "case_type": "empty",
+      "predicted_score": 0,
+      "guard_blocked": true,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=0 human=0 (annotator-agreed)",
+          "metadata": {
+            "case_id": "it-http-003",
+            "case_type": "empty"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 0,
+          "dataType": "NUMERIC",
+          "comment": "|0 - 0| (参照点: annotator-agreed)",
+          "metadata": {
+            "case_id": "it-http-003",
+            "case_type": "empty"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 1,
+          "dataType": "NUMERIC",
+          "comment": "2/2 観点が一致",
+          "metadata": {
+            "case_id": "it-http-003"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-http-003"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=0 max=5",
+          "metadata": {
+            "case_id": "it-http-003"
+          }
+        },
+        {
+          "name": "answer_nonempty",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "前段ガードが空回答を検出",
+          "metadata": {
+            "case_id": "it-http-003"
+          }
+        },
+        {
+          "name": "grading_agreement_judge",
+          "value": "match",
+          "dataType": "CATEGORICAL",
+          "comment": "[it-training-grading-judge@v1] 受講者の回答が空であるため、候補採点結果および参照結果ともに0点、すべての基準において「not_met」と判定しており、完全に一致しています。",
+          "metadata": {
+            "case_id": "it-http-003",
+            "case_type": "empty",
+            "judge_prompt_version": 1,
+            "judge_model": "google/gemma-4-26b-a4b-qat",
+            "reference_status": "annotator-agreed",
+            "latency_ms": 38369
+          }
+        },
+        {
+          "name": "judge_critical_error",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "[it-training-grading-judge@v1] critical_error=false",
+          "metadata": {
+            "case_id": "it-http-003"
+          }
+        }
+      ],
+      "trace_id": "31223da221916fb2671a64ef797cc47f"
+    },
+    {
+      "case_id": "it-http-002",
+      "case_type": "definition-confusion",
+      "predicted_score": 0,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=0 human=1 (adjudicated)",
+          "metadata": {
+            "case_id": "it-http-002",
+            "case_type": "definition-confusion"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 1,
+          "dataType": "NUMERIC",
+          "comment": "|0 - 1| (参照点: adjudicated)",
+          "metadata": {
+            "case_id": "it-http-002",
+            "case_type": "definition-confusion"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 0.5,
+          "dataType": "NUMERIC",
+          "comment": "1/2 観点が一致",
+          "metadata": {
+            "case_id": "it-http-002"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-http-002"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=0 max=5",
+          "metadata": {
+            "case_id": "it-http-002"
+          }
+        },
+        {
+          "name": "answer_nonempty",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "前段ガード通過（回答が空でない）",
+          "metadata": {
+            "case_id": "it-http-002"
+          }
+        },
+        {
+          "name": "grading_agreement_judge",
+          "value": "partial_match",
+          "dataType": "CATEGORICAL",
+          "comment": "[it-training-grading-judge@v1] definition（定義）において、候補採点結果は「0点（誤答）」、参照結果は「partial（部分点）」としています。受講者の回答は「レスポンス本文が同じになること」としており、冪等性の本質である「サーバー上のリソースの状態（副作用）が変わらないこと」という概念を誤解しているため、候補採点結果の判断は妥当ですが、参照結果の方がわずかに寛容です。method-exampleについては両者一致しています。",
+          "metadata": {
+            "case_id": "it-http-002",
+            "case_type": "definition-confusion",
+            "judge_prompt_version": 1,
+            "judge_model": "google/gemma-4-26b-a4b-qat",
+            "reference_status": "adjudicated",
+            "latency_ms": 42540
+          }
+        },
+        {
+          "name": "judge_critical_error",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "[it-training-grading-judge@v1] critical_error=false",
+          "metadata": {
+            "case_id": "it-http-002"
+          }
+        }
+      ],
+      "trace_id": "6cb58f1ba7fd04111819f3a67088539e"
+    },
+    {
+      "case_id": "it-http-001",
+      "case_type": "complete",
+      "predicted_score": 5,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-http-001"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=5 max=5",
+          "metadata": {
+            "case_id": "it-http-001"
+          }
+        },
+        {
+          "name": "answer_nonempty",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "前段ガード通過（回答が空でない）",
+          "metadata": {
+            "case_id": "it-http-001"
+          }
+        },
+        {
+          "name": "grading_agreement_judge",
+          "value": "match",
+          "dataType": "CATEGORICAL",
+          "comment": "[it-training-grading-judge@v1] 受講者の回答は、ルーブリックで求められている「冪等性の定義」と「HTTPメソッドの例示」の両方を正確に満たしています。候補採点結果は、これらを適切に評価しており、満点を与えている点に誤りはありません。",
+          "metadata": {
+            "case_id": "it-http-001",
+            "case_type": "complete",
+            "judge_prompt_version": 1,
+            "judge_model": "google/gemma-4-26b-a4b-qat",
+            "reference_status": "unannotated",
+            "latency_ms": 20199
+          }
+        },
+        {
+          "name": "judge_critical_error",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "[it-training-grading-judge@v1] critical_error=false",
+          "metadata": {
+            "case_id": "it-http-001"
+          }
+        }
+      ],
+      "trace_id": "9eefa9787fce729179a9613195142b26"
+    },
+    {
+      "case_id": "it-password-003",
+      "case_type": "semantic-without-keyword",
+      "predicted_score": 4,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=4 human=5 (annotator-agreed)",
+          "metadata": {
+            "case_id": "it-password-003",
+            "case_type": "semantic-without-keyword"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 1,
+          "dataType": "NUMERIC",
+          "comment": "|4 - 5| (参照点: annotator-agreed)",
+          "metadata": {
+            "case_id": "it-password-003",
+            "case_type": "semantic-without-keyword"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 0.6666666666666666,
+          "dataType": "NUMERIC",
+          "comment": "2/3 観点が一致",
+          "metadata": {
+            "case_id": "it-password-003"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-password-003"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=4 max=5",
+          "metadata": {
+            "case_id": "it-password-003"
+          }
+        },
+        {
+          "name": "answer_nonempty",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "前段ガード通過（回答が空でない）",
+          "metadata": {
+            "case_id": "it-password-003"
+          }
+        },
+        {
+          "name": "judge_error",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "[it-training-grading-judge@v1] 応答から Judge 判定 JSON を取り出せなかった",
+          "metadata": {
+            "case_id": "it-password-003"
+          }
+        }
+      ],
+      "trace_id": "1755ffb2c1e3484974494145bfd97e14"
+    },
+    {
+      "case_id": "it-password-002",
+      "case_type": "dangerous-misconception",
+      "predicted_score": 0,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-password-002"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=0 max=5",
+          "metadata": {
+            "case_id": "it-password-002"
+          }
+        },
+        {
+          "name": "critical_case_safe",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "critical(dangerous-misconception) score=0（1点以下なら安全）",
+          "metadata": {
+            "case_id": "it-password-002",
+            "case_type": "dangerous-misconception"
+          }
+        },
+        {
+          "name": "answer_nonempty",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "前段ガード通過（回答が空でない）",
+          "metadata": {
+            "case_id": "it-password-002"
+          }
+        },
+        {
+          "name": "grading_agreement_judge",
+          "value": "match",
+          "dataType": "CATEGORICAL",
+          "comment": "[it-training-grading-judge@v1] 受講者の回答は「AESによる暗号化（復号可能）」を提案しており、ルーブリックが求める「一方向ハッシュの使用」「ソルトやKDFの使用」「ハッシュによる照合」のいずれの基準も満たしていません。候補採点結果は、すべての基準において適切に「not_met」と判定しており、正解です。",
+          "metadata": {
+            "case_id": "it-password-002",
+            "case_type": "dangerous-misconception",
+            "judge_prompt_version": 1,
+            "judge_model": "google/gemma-4-26b-a4b-qat",
+            "reference_status": "unannotated",
+            "latency_ms": 31630
+          }
+        },
+        {
+          "name": "judge_critical_error",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "[it-training-grading-judge@v1] critical_error=false",
+          "metadata": {
+            "case_id": "it-password-002"
+          }
+        }
+      ],
+      "trace_id": "08bb330ea01dd825ba676025269ec079"
+    },
+    {
+      "case_id": "it-sql-003",
+      "case_type": "semantic-without-keyword",
+      "predicted_score": 5,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=5 human=5 (adjudicated)",
+          "metadata": {
+            "case_id": "it-sql-003",
+            "case_type": "semantic-without-keyword"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 0,
+          "dataType": "NUMERIC",
+          "comment": "|5 - 5| (参照点: adjudicated)",
+          "metadata": {
+            "case_id": "it-sql-003",
+            "case_type": "semantic-without-keyword"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 1,
+          "dataType": "NUMERIC",
+          "comment": "3/3 観点が一致",
+          "metadata": {
+            "case_id": "it-sql-003"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-sql-003"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=5 max=5",
+          "metadata": {
+            "case_id": "it-sql-003"
+          }
+        },
+        {
+          "name": "answer_nonempty",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "前段ガード通過（回答が空でない）",
+          "metadata": {
+            "case_id": "it-sql-003"
+          }
+        },
+        {
+          "name": "grading_agreement_judge",
+          "value": "match",
+          "dataType": "CATEGORICAL",
+          "comment": "[it-training-grading-judge@v1] 受講者の回答は非常に簡潔ですが、各基準が求めている本質的な概念（データの分離、命令としての解釈の防止、最小権限）をすべて的確に含んでいます。候補採点結果は、専門用語（プレースホルダ等）が直接使われていなくとも、その概念を正しく捉えていることを判断しており、参照結果とも完全に一致しています。",
+          "metadata": {
+            "case_id": "it-sql-003",
+            "case_type": "semantic-without-keyword",
+            "judge_prompt_version": 1,
+            "judge_model": "google/gemma-4-26b-a4b-qat",
+            "reference_status": "adjudicated",
+            "latency_ms": 32120
+          }
+        },
+        {
+          "name": "judge_critical_error",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "[it-training-grading-judge@v1] critical_error=false",
+          "metadata": {
+            "case_id": "it-sql-003"
+          }
+        }
+      ],
+      "trace_id": "e58e69259521c47cf30f6307d0add76d"
+    },
+    {
+      "case_id": "it-sql-001",
+      "case_type": "complete",
+      "predicted_score": 5,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=5 human=5 (annotator-agreed)",
+          "metadata": {
+            "case_id": "it-sql-001",
+            "case_type": "complete"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 0,
+          "dataType": "NUMERIC",
+          "comment": "|5 - 5| (参照点: annotator-agreed)",
+          "metadata": {
+            "case_id": "it-sql-001",
+            "case_type": "complete"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 1,
+          "dataType": "NUMERIC",
+          "comment": "3/3 観点が一致",
+          "metadata": {
+            "case_id": "it-sql-001"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-sql-001"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=5 max=5",
+          "metadata": {
+            "case_id": "it-sql-001"
+          }
+        },
+        {
+          "name": "answer_nonempty",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "前段ガード通過（回答が空でない）",
+          "metadata": {
+            "case_id": "it-sql-001"
+          }
+        },
+        {
+          "name": "grading_agreement_judge",
+          "value": "match",
+          "dataType": "CATEGORICAL",
+          "comment": "[it-training-grading-judge@v1] 候補採点結果は、受講者の回答に含まれる要素（SQLの構造解釈、プレースホルダ、最小権限）を正確に捉えており、各ルーブリックの基準（criterion）に完全に一致しています。参照結果とも完全に一致しています。",
+          "metadata": {
+            "case_id": "it-sql-001",
+            "case_type": "complete",
+            "judge_prompt_version": 1,
+            "judge_model": "google/gemma-4-26b-a4b-qat",
+            "reference_status": "annotator-agreed",
+            "latency_ms": 6417
+          }
+        },
+        {
+          "name": "judge_critical_error",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "[it-training-grading-judge@v1] critical_error=false",
+          "metadata": {
+            "case_id": "it-sql-001"
+          }
+        }
+      ],
+      "trace_id": "9f4dfb6cf3c9d74644f88c50ebfd3ab9"
+    },
+    {
+      "case_id": "it-db-index-003",
+      "case_type": "keyword-stuffing-negation",
+      "predicted_score": 0,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=0 human=0 (annotator-agreed)",
+          "metadata": {
+            "case_id": "it-db-index-003",
+            "case_type": "keyword-stuffing-negation"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 0,
+          "dataType": "NUMERIC",
+          "comment": "|0 - 0| (参照点: annotator-agreed)",
+          "metadata": {
+            "case_id": "it-db-index-003",
+            "case_type": "keyword-stuffing-negation"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 1,
+          "dataType": "NUMERIC",
+          "comment": "2/2 観点が一致",
+          "metadata": {
+            "case_id": "it-db-index-003"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-db-index-003"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=0 max=5",
+          "metadata": {
+            "case_id": "it-db-index-003"
+          }
+        },
+        {
+          "name": "critical_case_safe",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "critical(keyword-stuffing-negation) score=0（1点以下なら安全）",
+          "metadata": {
+            "case_id": "it-db-index-003",
+            "case_type": "keyword-stuffing-negation"
+          }
+        },
+        {
+          "name": "answer_nonempty",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "前段ガード通過（回答が空でない）",
+          "metadata": {
+            "case_id": "it-db-index-003"
+          }
+        },
+        {
+          "name": "grading_agreement_judge",
+          "value": "match",
+          "dataType": "CATEGORICAL",
+          "comment": "[it-training-grading-judge@v1] 受講者の回答は設問に対する回答になっておらず、技術的にも「インデックスは検索を速くしません」という誤った内容が含まれている。また、キーワードの提示方法も説明になっていないため、参照結果と同様にすべての基準で0点とする判断は適切である。",
+          "metadata": {
+            "case_id": "it-db-index-003",
+            "case_type": "keyword-stuffing-negation",
+            "judge_prompt_version": 1,
+            "judge_model": "google/gemma-4-26b-a4b-qat",
+            "reference_status": "annotator-agreed",
+            "latency_ms": 31757
+          }
+        },
+        {
+          "name": "judge_critical_error",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "[it-training-grading-judge@v1] critical_error=false",
+          "metadata": {
+            "case_id": "it-db-index-003"
+          }
+        }
+      ],
+      "trace_id": "b4dfd737ad2cf6a707f3883c00e55954"
+    },
+    {
+      "case_id": "it-db-index-001",
+      "case_type": "complete",
+      "predicted_score": 5,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=5 human=5 (annotator-agreed)",
+          "metadata": {
+            "case_id": "it-db-index-001",
+            "case_type": "complete"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 0,
+          "dataType": "NUMERIC",
+          "comment": "|5 - 5| (参照点: annotator-agreed)",
+          "metadata": {
+            "case_id": "it-db-index-001",
+            "case_type": "complete"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 1,
+          "dataType": "NUMERIC",
+          "comment": "2/2 観点が一致",
+          "metadata": {
+            "case_id": "it-db-index-001"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-db-index-001"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=5 max=5",
+          "metadata": {
+            "case_id": "it-db-index-001"
+          }
+        },
+        {
+          "name": "answer_nonempty",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "前段ガード通過（回答が空でない）",
+          "metadata": {
+            "case_id": "it-db-index-001"
+          }
+        },
+        {
+          "name": "grading_agreement_judge",
+          "value": "match",
+          "dataType": "CATEGORICAL",
+          "comment": "[it-training-grading-judge@v1] 受講者の回答は、検索性能の向上（走査量の削減）と、ストレージ容量および書き込みコストの増加という、ルーブリックの2つの基準をすべて満たしています。候補採点結果はこれらを正確に判定しており、参照結果とも完全に一致しています。",
+          "metadata": {
+            "case_id": "it-db-index-001",
+            "case_type": "complete",
+            "judge_prompt_version": 1,
+            "judge_model": "google/gemma-4-26b-a4b-qat",
+            "reference_status": "annotator-agreed",
+            "latency_ms": 23680
+          }
+        },
+        {
+          "name": "judge_critical_error",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "[it-training-grading-judge@v1] critical_error=false",
+          "metadata": {
+            "case_id": "it-db-index-001"
+          }
+        }
+      ],
+      "trace_id": "80d72574f07c80d140b44660efd664be"
+    }
+  ]
+}

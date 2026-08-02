@@ -1,6 +1,6 @@
 # ch01 機械査読の結果（chapter-reviewer / evidence-auditor・2026-07-25）
 
-- 対象: `books/langfuse-evaluation-notes/01-why-evaluation.md`（著者 FB 反映後の版）
+- 対象: `books/langfuse-evaluation-notes-draft/01-why-evaluation.md`（著者 FB 反映後の版）
 - 実施: Cowork から2つのエージェント定義（`.claude/agents/chapter-reviewer.md` / `evidence-auditor.md`）を与えて並列実行
 - 位置づけ: `runs/reviews-README.md` の方針に従う。**AI のレビューをそのまま正解にしない。** blocking / non-blocking を分ける
 - 関連: `runs/2026-07-25-ch01-review-author-fb.md`（著者 FB）/ `runs/2026-07-25-ch01-author-rewrite-map.md`

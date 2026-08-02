@@ -123,7 +123,7 @@ Monitoring は「ダッシュボードを作る章」ではない。**01の失�
 3. **操作** — 上記の2 run 送信 → セグメント分割。
 4. **気づき** — `journal/2026-07-XX-ch05.md`: 集計だけ見ていたら何を見逃したか / セグメントをどう切るべきだと思ったか / 自分の仕事のダッシュボードは何を隠しているか。
 5. **収集** — 「良いダッシュボードとは何か」の一般論より、**評価特有の落とし穴**（平均への埋没、セグメント設計）に絞る。
-6. **執筆** — `books/langfuse-evaluation-notes/05-monitoring.md`（`[TODO]` 既存ドラフトに unfinished marker あり。要棚卸し）。
+6. **執筆** — `books/langfuse-evaluation-notes-draft/05-monitoring.md`（`[TODO]` 既存ドラフトに unfinished marker あり。要棚卸し）。
 7. **レビュー** — Claude Code の `/review-zenn-chapter`。
 8. **深掘り** — 監視の指標設計、アラート疲れ、SLO 的な考え方が評価に適用できるか。
 

@@ -73,3 +73,13 @@
 ## 改訂方針
 
 意味のあるラベル変更は patch ではなく minor version を上げます。入力ケースの削除・ID変更・スキーマの非互換変更は major version の対象です。詳細は `splits-and-versioning.md` を参照してください。
+
+## 改訂履歴
+
+| version | 日付 | 変更 | manifest |
+|---|---|---|---|
+| 0.1.0 | 2026-07-24 | 初期の合成ケース | `manifests/it-training-v0.1.json` |
+| 0.2.0 | 2026-07-30 | ルーブリック改訂A: `http-idempotency-v2`（partial 成立条件とアンカー例を明文化）。regression のみ更新 | `manifests/it-training-v0.2.json` |
+| 0.3.0 | 2026-07-30 | ルーブリック改訂B: `password-storage-v2`（ソルトの概念説明で met、KDF 言及は必要条件としない）。v0.2 + B | `manifests/it-training-v0.3.json` |
+
+注意: 04章の人間アノテーション（round-001・裁定）は旧ルーブリック v1 の下で付いた点。0.2.0 のアンカー例は裁定ケース `it-http-002` の言い換えであり、当該行はテストとして機能しない（06章で regression からの扱いを設計判断）。

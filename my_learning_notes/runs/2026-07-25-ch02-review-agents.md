@@ -1,6 +1,6 @@
 # ch02 機械査読の結果（2026-07-25）
 
-- 対象: `books/langfuse-evaluation-notes/02-langfuse-overview.md`（203行・7,979字・`rough-draft`）
+- 対象: `books/langfuse-evaluation-notes-draft/02-langfuse-overview.md`（203行・7,979字・`rough-draft`）
 - 実行: Cowork。`.claude/agents/` の定義文を渡して `chapter-reviewer` と `evidence-auditor` を並列実行
 - 保存の根拠: `runs/reviews-README.md`「**指摘をファイルに保存しない査読は査読として数えない**」
 - **指摘のみ。再生成はさせていない**（`AUTHORING.md` §4-6）

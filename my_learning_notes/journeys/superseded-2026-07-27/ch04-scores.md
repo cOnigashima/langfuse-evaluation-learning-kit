@@ -7,7 +7,7 @@
 
 - `my_learning_notes/journal/2026-07-24-scores.md`（学習ログ）
 - `my_learning_notes/runs/2026-07-24-04-scores.md`（chapter-reviewer 監査。review-ready 判定）
-- `books/langfuse-evaluation-notes/04-scores.md`（既存ドラフト）
+- `books/langfuse-evaluation-notes-draft/04-scores.md`（既存ドラフト）
 
 このファイルは後から設計を当てたもの。**既存ドラフトと食い違う場合、どちらを正とするかは著者判断**。無言で書き換えない。
 

@@ -108,7 +108,7 @@ Prompt Management（version / label / 実行時取得）。
 3. **操作** — 上記1〜5。
 4. **気づき** — `journal/`: 正本をどちらにしたか、なぜか / label を切り替えたとき何が怖かったか。
 5. **収集** — 「プロンプトをコードとして扱うか、コンテンツとして扱うか」の議論。
-6. **執筆** — `books/langfuse-evaluation-notes/08-prompt-management.md`（`[TODO]` 既存ドラフトに unfinished marker あり。要棚卸し）。
+6. **執筆** — `books/langfuse-evaluation-notes-draft/08-prompt-management.md`（`[TODO]` 既存ドラフトに unfinished marker あり。要棚卸し）。
 7. **レビュー** — Claude Code。
 8. **深掘り** — プロンプトの CI、レビュー体制、非エンジニアの編集をどう安全にするか。
 

@@ -121,7 +121,7 @@ chore(notes): 「研修」を「IT研修」へ統一する
 refactor(book): 証拠ラベルを [SOURCE] に一本化し [OFFICIAL] を廃止する
 ```
 
-- `CLAUDE.md` / `books/langfuse-evaluation-notes/00-preface.md` / `README.md`（ラベル表）
+- `CLAUDE.md` / `books/langfuse-evaluation-notes-draft/00-preface.md` / `README.md`（ラベル表）
 - `02-langfuse-overview.md`（14件）/ `03-tracing.md`（4件）/ `04-scores.md`（13件）
 
 理由: 公式かどうかはラベルではなく Source ID が示す。**ラベルを分けると「公式が言っていないことに `[OFFICIAL]` が付く」誤りが起きる**（ch02 の査読で実際に3件出た）。
@@ -135,7 +135,7 @@ docs(research): ロードマップを7段階へ訂正し、source が軸3に対�
 - `cards/official/lf-blog-001-evals-roadmap.md`（6段階 → **7段階**。⑦Production Monitoring。記事タイトルも実タイトルへ）
 - `cards/official/lf-metrics-002-metrics-api.md`（`source` が軸3にそのまま対応する、は**誤り**）
 - `research/sources/registry.json`（`LF-BLOG-001` のタイトル、`PAPER-EVAL-001` / `PAPER-EVAL-003` を `reviewed` へ）
-- `books/langfuse-evaluation-notes/01-why-evaluation.md`（参考資料のタイトルのみ）
+- `books/langfuse-evaluation-notes-draft/01-why-evaluation.md`（参考資料のタイトルのみ）
 - `reports/learning/2026-07-25-ch01-failure-modes.md`（内訳の自己矛盾 2+1+11=14 を訂正）
 
 **`[MEASURED]` の裏づけは `runs/2026-07-25-spike-segment-dimensions.md`。** 公式ドキュメントの読解より、手元の実測を優先した。
@@ -191,7 +191,7 @@ docs(notes): ch02 の図を公式ループの変形に描き直す
 writing(book): 02 を逆算表から書き直す
 ```
 
-- `books/langfuse-evaluation-notes/02-langfuse-overview.md`（109行 → **266行**）
+- `books/langfuse-evaluation-notes-draft/02-langfuse-overview.md`（109行 → **266行**）
 
 ### (J) handoff の整理
 

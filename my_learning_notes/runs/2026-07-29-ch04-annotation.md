@@ -146,3 +146,11 @@ User Feedback / Comments / Corrections を registry へ登録済み（`LF-EVAL-0
 
 - バックアップ tar.gz は検証通過につき削除可（著者判断・著者作業）
 - comment 1行目に指示文の貼り込みが混入（`human_grade` score）。修正するかは著者判断（UI の Annotate から編集可）
+
+---
+
+## 追記（2026-07-30・訂正と撮影記録）
+
+- **訂正（§6-7）**: 「コードの判断3本（format_valid / score_in_range / critical_case_safe）と人間の点が同じ trace（gen2 it-http-002）の画面に並んだ」は不正確だった。`critical_case_safe` は critical ケース（3ケース×2世代＝6本）にしか送信しておらず、definition-confusion である it-http-002 には**存在しない**。実画面で human_grade と並ぶコードの点は `format_valid` / `score_in_range`（ほかに集計用の criterion_agreement / grading_agreement / rubric_coverage）。Cowork が Chrome 実画面（Trace 詳細）で確認 `[MEASURED]`。本文とスクショのキャプションはこの事実に合わせて修正済み
+- **撮影記録**（AUTHORING §6.5-4）: 2026-07-30、gen2 it-http-002（trace `1dd8a52eefe79d02bbedbd099864468f`）の Trace 詳細＋Annotate パネル開の状態を著者が撮影。原本 `my_learning_notes/assets/ch04/スクリーンショット 2026-07-30 19.02.59.png` → 確定版 `/images/ch04/annotate-panel.png`。v3.224.1・ダークテーマ
+- 副次観察: Trace 詳細の **Preview に Corrected Output 欄が表示されている**（§6-8「Annotate パネルには出なかった」と両立——欄があるのは Preview 側。付録の記述どおり）

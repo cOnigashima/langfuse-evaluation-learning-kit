@@ -5,7 +5,7 @@
 - 日付: 2026-07-26
 - 種別: **本実装＋実測**（03章の教材データを作る。スパイクではない）
 - 目的: 第3世代（LLM 採点）を実装し、01の宿題4ケースの答え合わせと安定性の実測を行う
-- 根拠: `journeys/ch03.md`（Trace 設計は 2026-07-26 スパイクで確定済み）/ `runs/2026-07-25-spike-segment-dimensions.md` / `books/langfuse-evaluation-notes/03-tracing.md` の `TODO(measure)` 節 / ADR-0006（三世代）
+- 根拠: `journeys/ch03.md`（Trace 設計は 2026-07-26 スパイクで確定済み）/ `runs/2026-07-25-spike-segment-dimensions.md` / `books/langfuse-evaluation-notes-draft/03-tracing.md` の `TODO(measure)` 節 / ADR-0006（三世代）
 - 環境: 自前ホスト `LANGFUSE_BASE_URL`（`.env`）＋ LLM API。**Cowork のサンドボックスからは到達できないため CC が実行する**
 
 ## 前提（開始前に確認。満たさなければ止まって報告）

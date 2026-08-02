@@ -1,0 +1,17 @@
+title: "【draft・凍結】LangfuseでLLMアプリケーションの評価に入門するぞ"
+summary: "公式資料・動画・架空の自由記述採点アプリを使い、Trace、人間評価とScore、Prompt管理、Dataset & Experiment、LLM-as-a-Judge、Monitoringを、実務で困る順に手元で確かめながら学ぶための本です。"
+topics: ["langfuse", "llm", "evaluation", "typescript", "ai"]
+published: false
+price: 0
+toc_depth: 2
+chapters:
+  - 00-preface
+  - 01-why-evaluation
+  - 02-langfuse-overview
+  - 03-tracing
+  - 04-human-evaluation
+  - 05-prompt-management
+  - 06-datasets-and-experiments
+  - 07-llm-as-a-judge
+  - 08-monitoring
+  - 90-appendix-score-spec

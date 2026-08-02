@@ -1,7 +1,7 @@
 # 作業指示: ch02 を回す（Cowork の新セッションで）
 
 - 日付: 2026-07-25 作成
-- 対象章: `books/langfuse-evaluation-notes/02-langfuse-overview.md`（既存109行）
+- 対象章: `books/langfuse-evaluation-notes-draft/02-langfuse-overview.md`（既存109行）
 - 設計: `my_learning_notes/journeys/ch02.md`（**先に全部読む**）
 - **実行者: Cowork。Claude Code ではない**
 
@@ -94,7 +94,7 @@ my_learning_notes/cc_prompts/2026-07-25-ch02-run-the-loop.md の手順で進め�
 
 ### フェーズ6（執筆）— AI 下書き
 
-`books/langfuse-evaluation-notes/02-langfuse-overview.md` を書き直す。
+`books/langfuse-evaluation-notes-draft/02-langfuse-overview.md` を書き直す。
 
 - **図は2枚まで**（①借り物の地図、③本書の二層＋9章ルート）。②は表1つ
 - **三軸を先に提示しない。** 逆算表から導出する

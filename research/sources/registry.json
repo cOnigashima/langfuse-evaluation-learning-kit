@@ -1172,6 +1172,24 @@
       "notes": "Official Workshop entrypoint reviewed against langfuse/langfuse-workshop commit abeaea98c657e1f01c86eeaeecf8647afb07dcb5."
     },
     {
+      "id": "LF-WORKSHOP-003",
+      "title": "Langfuse Workshop 04: Monitoring (learner)",
+      "url": "https://langfuse.com/workshop/learner/04-monitoring",
+      "kind": "official-workshop",
+      "publisher": "Langfuse",
+      "language": "en",
+      "authority": "official-secondary",
+      "status": "indexed",
+      "topics": [
+        "monitoring",
+        "llm-as-a-judge",
+        "evaluators"
+      ],
+      "retrieved_at": "2026-08-01",
+      "last_verified_at": "2026-08-01",
+      "notes": "テンプレevaluator 2種の有効化のみで人間アノテーション・Judge校正は登場しない。差別化メモ reports/learning/2026-08-01-workshop-differentiation.md の根拠。"
+    },
+    {
       "id": "LF-LIBRARY-001",
       "title": "AI Engineering Library",
       "url": "https://langfuse.com/library",

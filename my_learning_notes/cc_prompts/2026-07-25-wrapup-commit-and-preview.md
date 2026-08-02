@@ -128,10 +128,10 @@ docs(research): registry を11件追加し、CheckList と criteria drift を原
 writing(book): 「はじめに」を新設し、01 を author-rewrite まで仕上げる
 ```
 
-- `books/langfuse-evaluation-notes/00-preface.md`（新規）
-- `books/langfuse-evaluation-notes/config.yaml`（chapters 先頭に `00-preface`）
-- `books/langfuse-evaluation-notes/01-why-evaluation.md`（288行。全面改稿＋著者FB12件＋査読反映）
-- `books/langfuse-evaluation-notes/README.md`（ラベル凡例の正の所在を明記）
+- `books/langfuse-evaluation-notes-draft/00-preface.md`（新規）
+- `books/langfuse-evaluation-notes-draft/config.yaml`（chapters 先頭に `00-preface`）
+- `books/langfuse-evaluation-notes-draft/01-why-evaluation.md`（288行。全面改稿＋著者FB12件＋査読反映）
+- `books/langfuse-evaluation-notes-draft/README.md`（ラベル凡例の正の所在を明記）
 
 ### (8) 実施記録
 

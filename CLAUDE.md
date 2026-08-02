@@ -2,7 +2,11 @@
 
 ## このリポジトリ
 
-Langfuse と LLM 評価を「触って理解し」、Zenn 本（9章）へ育てるプロジェクト。将来は商業書へ再編集する。
+Langfuse と LLM 評価を「触って理解し」、Zenn 本（8章+付録）へ育てるプロジェクト。将来は商業書へ再編集する。
+
+**リポジトリは2つ**（ADR-0009）: ここは執筆・学習用。実装・実行は別リポジトリ `langfuse-learning-kit-eval-lab`（読者が clone する側。`~/Documents/GitHub/cOnigashima/langfuse-learning-kit-eval-lab`。その README が各章「手を動かす」節の原型）。**labs/datasets/prompts の編集・実行は eval-lab 側**——このリポジトリ内の同名ディレクトリは参照専用の写し。
+
+**現在は二周目（本文読者テスト）**: draft（`books/langfuse-evaluation-notes-draft/`・凍結）を著者が読者として通読・操作し、本稿（`books/langfuse-evaluation-notes/`）を章ごとに書き起こす。ルールと進捗は `CONTEXT.md` の「二周目」節。
 
 ## ルーティング（どのセッションでも、まずここから該当先だけ読む）
 
@@ -14,7 +18,8 @@ Langfuse と LLM 評価を「触って理解し」、Zenn 本（9章）へ育て
 | 学習の進め方（正）                   | `my_learning_notes/GUIDE.md`                                                          |
 | 各章の詳細設計                       | `my_learning_notes/journeys/`（該当章のファイル）                                     |
 | 執筆方針・章テンプレ・DoD            | `AUTHORING.md`                                                                        |
-| 構造に関する決定                     | `my_learning_notes/decisions/`（最新: ADR-0008 読者向けリポジトリの切り出し）         |
+| 構造に関する決定                     | `my_learning_notes/decisions/`（最新: ADR-0011 draft/本稿分離・v4 基準。ADR-0009 2リポ構成 / ADR-0010 16GBモデル）  |
+| 二周目（本文読者テスト）の回し方     | `CONTEXT.md`「二周目」節 + `cc_prompts/` の該当章 kickoff（章ごとに1セッション。**kickoff が無い章は `my_learning_notes/templates/second-lap-kickoff.md` から生成**——前章セッションの出口で作るのが正） |
 | 記事ネタの種                         | `my_learning_notes/SEEDS.md`（単体でブログ1本になる種。章の気づきは journal/）        |
 | Zenn本と商業書の範囲・目的・ギャップ | `my_learning_notes/SCOPE.md`（未カバー機能の棚卸しと17章案を含む）                    |
 | Claude Code へ渡す作業指示           | `my_learning_notes/cc_prompts/`                                                       |
@@ -23,13 +28,14 @@ Langfuse と LLM 評価を「触って理解し」、Zenn 本（9章）へ育て
 ## セッション種別ごとの読み込み規則
 
 - **章の学習セッション**: `CONTEXT.md` + 該当章の journeys ファイルのみ。他は指示があるまで読まない。
+- **二周目（本文読者テスト）セッション**: `cc_prompts/` の該当章 kickoff + `CONTEXT.md`「二周目」節。**著者には `runs/` を見せない**（クリーンルーム）。出力は本稿ブック。
 - **実装・移行セッション**: `cc_prompts/` の該当プロンプト + 参照先の ADR。
 - **執筆・レビューセッション**: `AUTHORING.md` + 対象章 + 該当章の journeys ファイル。
 - セッション終了時、状態が変わったら `CONTEXT.md` の現在地を1行更新する。
 
 ## 作業場所の1行ルール
 
-決定と設計は `my_learning_notes/`、公開物は `books/` と `articles/`、動くものは `labs/`（データは `datasets/`、プロンプトは `prompts/`）。これ以外に新しい置き場を作らない。
+決定と設計は `my_learning_notes/`、公開物は `books/` と `articles/`、**動くものは eval-lab リポジトリ**（ADR-0009。このリポジトリの `labs/` `datasets/` `prompts/` は参照専用の写し）。これ以外に新しい置き場を作らない。
 
 ## Working language
 

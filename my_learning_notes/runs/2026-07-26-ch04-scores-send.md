@@ -194,7 +194,7 @@ archive は「annotation の入力肢から外す」操作であって、集計�
 - 構成: `docker-compose.yml` の image が `docker.io/clickhouse/clickhouse-server`（**タグ無し = latest**）。稼働中の ClickHouse は **26.7.1.1315**。Langfuse は `langfuse/langfuse:3` → v3.224.1。
 - 影響: 本記録の確認はすべて Metrics API / Trace 詳細チップ / Analytics / Settings で代替できた。**Scores 一覧のスクリーンショットだけはこの環境では撮れない**（05章・06章で一覧画面を使う予定があるなら、ClickHouse のバージョン固定（例: 前スパイク時点相当のタグ）を先にやる必要がある）`[OPINION]`。
 
-## 9. 04本文（`books/langfuse-evaluation-notes/04-scores.md`）との食い違い・追記が要る箇所
+## 9. 04本文（`books/langfuse-evaluation-notes-draft/04-scores.md`）との食い違い・追記が要る箇所
 
 **本文は書き換えていない**（指示どおり）。反映は著者と Cowork 側。
 

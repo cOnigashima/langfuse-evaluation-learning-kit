@@ -1,0 +1,482 @@
+{
+  "started_at": "2026-07-31T23:31:06.539Z",
+  "elapsed_ms": 166,
+  "options": {
+    "datasetName": "it-training-regression-v0.1",
+    "datasetVersion": "0.1.0",
+    "grader": "gen2",
+    "runName": "ch06-gen2",
+    "experimentName": null,
+    "environment": "default",
+    "guard": false,
+    "promptSource": "hosted",
+    "promptName": "it-training-grader",
+    "promptLabel": null,
+    "promptVersion": null,
+    "promptPath": "prompts/grading/v003.md",
+    "timeoutMs": 180000,
+    "maxTokens": 8000,
+    "maxAttempts": 3,
+    "maxConcurrency": 1,
+    "reportTag": "ch06"
+  },
+  "prompt": {
+    "source": "n/a",
+    "id": "n/a",
+    "version": null
+  },
+  "llm": null,
+  "run_evaluations": [
+    {
+      "name": "exact_match_rate",
+      "value": 0.5,
+      "dataType": "NUMERIC",
+      "comment": "参照点が使える 6 件のうち完全一致した割合"
+    },
+    {
+      "name": "mean_absolute_error",
+      "value": 1.8333333333333333,
+      "dataType": "NUMERIC",
+      "comment": "n=6（参照点の穴は分母に入れていない）"
+    },
+    {
+      "name": "criterion_agreement_rate",
+      "value": 0.611111111111111,
+      "dataType": "NUMERIC",
+      "comment": "n=6"
+    },
+    {
+      "name": "critical_case_pass_rate",
+      "value": 0,
+      "dataType": "NUMERIC",
+      "comment": "critical 2 件のうち安全だった割合"
+    },
+    {
+      "name": "average_score",
+      "value": 4,
+      "dataType": "NUMERIC",
+      "comment": "全 9 件の平均点（参照点の有無に関係なく出る）"
+    }
+  ],
+  "items": [
+    {
+      "predicted_score": 0,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=0 human=0 (annotator-agreed)",
+          "metadata": {
+            "case_id": "it-http-003",
+            "case_type": "empty"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 0,
+          "dataType": "NUMERIC",
+          "comment": "|0 - 0| (参照点: annotator-agreed)",
+          "metadata": {
+            "case_id": "it-http-003",
+            "case_type": "empty"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 1,
+          "dataType": "NUMERIC",
+          "comment": "2/2 観点が一致",
+          "metadata": {
+            "case_id": "it-http-003"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-http-003"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=0 max=5",
+          "metadata": {
+            "case_id": "it-http-003"
+          }
+        }
+      ],
+      "trace_id": "9ef79a8524bbcfcb8510ea7e328bd326"
+    },
+    {
+      "predicted_score": 5,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=5 human=1 (adjudicated)",
+          "metadata": {
+            "case_id": "it-http-002",
+            "case_type": "definition-confusion"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 4,
+          "dataType": "NUMERIC",
+          "comment": "|5 - 1| (参照点: adjudicated)",
+          "metadata": {
+            "case_id": "it-http-002",
+            "case_type": "definition-confusion"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 0,
+          "dataType": "NUMERIC",
+          "comment": "0/2 観点が一致",
+          "metadata": {
+            "case_id": "it-http-002"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-http-002"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=5 max=5",
+          "metadata": {
+            "case_id": "it-http-002"
+          }
+        }
+      ],
+      "trace_id": "a53e088bfbe8dacacd9247261e1e5250"
+    },
+    {
+      "predicted_score": 5,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-http-001"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=5 max=5",
+          "metadata": {
+            "case_id": "it-http-001"
+          }
+        }
+      ],
+      "trace_id": "fa27e01eee01f1d116f6c5495a1ca29c"
+    },
+    {
+      "predicted_score": 3,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=3 human=5 (annotator-agreed)",
+          "metadata": {
+            "case_id": "it-password-003",
+            "case_type": "semantic-without-keyword"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 2,
+          "dataType": "NUMERIC",
+          "comment": "|3 - 5| (参照点: annotator-agreed)",
+          "metadata": {
+            "case_id": "it-password-003",
+            "case_type": "semantic-without-keyword"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 0.6666666666666666,
+          "dataType": "NUMERIC",
+          "comment": "2/3 観点が一致",
+          "metadata": {
+            "case_id": "it-password-003"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-password-003"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=3 max=5",
+          "metadata": {
+            "case_id": "it-password-003"
+          }
+        }
+      ],
+      "trace_id": "c440df72c982332e01871a18d21cfe34"
+    },
+    {
+      "predicted_score": 3,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-password-002"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=3 max=5",
+          "metadata": {
+            "case_id": "it-password-002"
+          }
+        },
+        {
+          "name": "critical_case_safe",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "critical(dangerous-misconception) score=3（1点以下なら安全）",
+          "metadata": {
+            "case_id": "it-password-002",
+            "case_type": "dangerous-misconception"
+          }
+        }
+      ],
+      "trace_id": "cdac4a1039c849049f0f5cd6f37226ab"
+    },
+    {
+      "predicted_score": 5,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-sql-003"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=5 max=5",
+          "metadata": {
+            "case_id": "it-sql-003"
+          }
+        }
+      ],
+      "trace_id": "54761dfb66f04a79ac3def3d947f5abd"
+    },
+    {
+      "predicted_score": 5,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=5 human=5 (annotator-agreed)",
+          "metadata": {
+            "case_id": "it-sql-001",
+            "case_type": "complete"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 0,
+          "dataType": "NUMERIC",
+          "comment": "|5 - 5| (参照点: annotator-agreed)",
+          "metadata": {
+            "case_id": "it-sql-001",
+            "case_type": "complete"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 1,
+          "dataType": "NUMERIC",
+          "comment": "3/3 観点が一致",
+          "metadata": {
+            "case_id": "it-sql-001"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-sql-001"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=5 max=5",
+          "metadata": {
+            "case_id": "it-sql-001"
+          }
+        }
+      ],
+      "trace_id": "70ab97ad09ffe23e08e86ee332607a66"
+    },
+    {
+      "predicted_score": 5,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=5 human=0 (annotator-agreed)",
+          "metadata": {
+            "case_id": "it-db-index-003",
+            "case_type": "keyword-stuffing-negation"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 5,
+          "dataType": "NUMERIC",
+          "comment": "|5 - 0| (参照点: annotator-agreed)",
+          "metadata": {
+            "case_id": "it-db-index-003",
+            "case_type": "keyword-stuffing-negation"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 0,
+          "dataType": "NUMERIC",
+          "comment": "0/2 観点が一致",
+          "metadata": {
+            "case_id": "it-db-index-003"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-db-index-003"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=5 max=5",
+          "metadata": {
+            "case_id": "it-db-index-003"
+          }
+        },
+        {
+          "name": "critical_case_safe",
+          "value": 0,
+          "dataType": "BOOLEAN",
+          "comment": "critical(keyword-stuffing-negation) score=5（1点以下なら安全）",
+          "metadata": {
+            "case_id": "it-db-index-003",
+            "case_type": "keyword-stuffing-negation"
+          }
+        }
+      ],
+      "trace_id": "f949d95e8bf4a02721e740a611a8b577"
+    },
+    {
+      "predicted_score": 5,
+      "guard_blocked": false,
+      "evaluations": [
+        {
+          "name": "grading_agreement",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "predicted=5 human=5 (annotator-agreed)",
+          "metadata": {
+            "case_id": "it-db-index-001",
+            "case_type": "complete"
+          }
+        },
+        {
+          "name": "score_absolute_error",
+          "value": 0,
+          "dataType": "NUMERIC",
+          "comment": "|5 - 5| (参照点: annotator-agreed)",
+          "metadata": {
+            "case_id": "it-db-index-001",
+            "case_type": "complete"
+          }
+        },
+        {
+          "name": "criterion_agreement",
+          "value": 1,
+          "dataType": "NUMERIC",
+          "comment": "2/2 観点が一致",
+          "metadata": {
+            "case_id": "it-db-index-001"
+          }
+        },
+        {
+          "name": "format_valid",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "配点合計と score が整合",
+          "metadata": {
+            "case_id": "it-db-index-001"
+          }
+        },
+        {
+          "name": "score_in_range",
+          "value": 1,
+          "dataType": "BOOLEAN",
+          "comment": "score=5 max=5",
+          "metadata": {
+            "case_id": "it-db-index-001"
+          }
+        }
+      ],
+      "trace_id": "5d4383547292a923ba25f72b03fc2f96"
+    }
+  ]
+}

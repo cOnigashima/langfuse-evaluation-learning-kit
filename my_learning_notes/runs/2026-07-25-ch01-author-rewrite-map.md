@@ -1,6 +1,6 @@
 # ch01 author-rewrite 作業マップ（2026-07-25）
 
-- 対象: `books/langfuse-evaluation-notes/01-why-evaluation.md`（197行・AI下書き・`status: rough-draft`）
+- 対象: `books/langfuse-evaluation-notes-draft/01-why-evaluation.md`（197行・AI下書き・`status: rough-draft`）
 - 設計: `my_learning_notes/journeys/ch01.md`
 - 作法: `AUTHORING.md` §4（2026-07-25 改訂）
 - 種別: 査読系の成果物（`runs/reviews-README.md` の方針に従い、全面改稿ではなく著者が判断するための差分として残す）

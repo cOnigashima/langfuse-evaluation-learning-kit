@@ -1,0 +1,37 @@
+{
+  "dataset_id": "it-training-free-response",
+  "version": "0.3.0",
+  "created_at": "2026-07-30",
+  "language": "ja",
+  "license": "repository-content-license",
+  "contains_personal_data": false,
+  "synthetic": true,
+  "changes_from": "0.2.0",
+  "changes": [
+    {
+      "type": "rubric-revision",
+      "rubric": "password-storage-v1 -> password-storage-v2",
+      "affected_cases": ["it-password-002", "it-password-003"],
+      "reason": "salt-kdf 基準を「ソルトの概念説明で met。KDF 言及は必要条件としない。語だけの列挙は partial」へ拡張。スコア(expected)は不変",
+      "decision_record": "my_learning_notes/runs/2026-07-30-ch05-prompt-management.md §8"
+    }
+  ],
+  "counts": {
+    "candidates": 12,
+    "annotated_per_annotator": 8,
+    "adjudicated": 12,
+    "regression": 9,
+    "private_holdout": 0
+  },
+  "files": {
+    "candidates": "datasets/candidates/it-training-v0.1.jsonl",
+    "annotations": [
+      "datasets/annotations/round-001/annotator-a.jsonl",
+      "datasets/annotations/round-001/annotator-b.jsonl"
+    ],
+    "adjudicated": "datasets/adjudicated/it-training-v0.1.jsonl",
+    "regression": "datasets/regression/it-training-regression-v0.3.jsonl"
+  },
+  "note": "v0.2 + 改訂B。AとBの影響ケースは重ならないため、run-4 の password 行の変化は改訂Bだけに帰せる",
+  "warning": "教材用の合成データ。実際の社内IT研修・顧客・受講者データではない。公開リポジトリ内のholdoutは真のholdoutにならない。"
+}

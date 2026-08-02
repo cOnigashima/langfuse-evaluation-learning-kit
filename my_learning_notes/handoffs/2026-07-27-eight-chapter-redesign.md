@@ -141,7 +141,7 @@
 | 設計 | `my_learning_notes/handoffs/2026-07-27-eight-chapter-redesign.md`(本書) | 作成 | 1 |
 | journeys | `journeys/ch04.md`(旧06ベースで新規)/`ch05.md`(旧08ベース)/`ch06.md`(旧09ベース)/`ch07.md`(接続修正)/`ch08.md`(旧05ベースで全面再設計)/旧`ch09.md`(整理)——**完了 2026-07-27** | 張り替え | 2 |
 | journeys | `journeys/ch01.md` `ch02.md` `ch03.md` 内の旧章番号参照(09章への伏線→06章、06章→04章 等)を修正 | 参照修正 | **3**(books と同じ grep で洗う) |
-| 原稿 | `books/langfuse-evaluation-notes/` のファイル改名・`config.yaml` の章リスト/`03-tracing.md` の参照修正+コラム化/`00-preface.md`(部構成に触れるか検討) | 再編 | 3 |
+| 原稿 | `books/langfuse-evaluation-notes-draft/` のファイル改名・`config.yaml` の章リスト/`03-tracing.md` の参照修正+コラム化/`00-preface.md`(部構成に触れるか検討) | 再編 | 3 |
 | 原稿 | `04-scores.md` の解体・移送/付録骨子の新規作成/`01`・`02` 内の章番号参照を grep で確認 | 解体 | 4 |
 | メタ | `SCOPE.md` §2(9章表→8章+付録・構成原理)・§3(並びの対比表)/`CONTEXT.md`(現在地)/`GUIDE.md`/`AUTHORING.md`(構成原理の記述があれば)/`ONTOLOGY.md`(章参照があれば) | 整合 | 5 |
 | 検証 | `npm run check` 系/全 books を `[0-9]章` で grep/通し読み | 検証 | 6 |

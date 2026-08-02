@@ -87,20 +87,58 @@ npm run lab:langfuse
 
 ローカル配列を `data` に渡す場合、Langfuse 側には Trace と Score が作成されますが、Langfuse Dataset Run は作成されません。Dataset Run を比較したい段階で、ローカルの adjudicated / regression set を Langfuse Dataset へ同期し、`dataset.runExperiment(...)` へ切り替えます。
 
+## Prompt Management（05章）
+
+```bash
+npm run lab:register-prompts -- --status                  # hosted と git の本文一致を確認
+npm run lab:register-prompts                              # prompts/grading/ の各版を hosted へ登録
+npm run lab:register-prompts -- --set-label production --version 4   # label の付け替え（＝ロールバック）
+npm run lab:llm -- --guard --prompt-source hosted --prompt-label production   # label 経由で実行
+```
+
+正本は hosted（ADR-0007）。**UI から直接編集・作成せず、必ずこのスクリプト経由で登録する**——そうすれば新版は必ず git 側のプロンプトファイル（`prompts/grading/` の各版）とレビューを通る。`registry.json` の `langfuse_version` / `labels` は手書きせず、スクリプトが実測値で同期する。
+
+## Dataset と Experiment（06章）
+
+```bash
+npm run datasets:check                                    # ローカル JSONL の妥当性
+npm run lab:register-dataset -- --name it-training-regression-v0.1 --dataset-version 0.1.0
+npm run lab:experiment -- --dataset-name it-training-regression-v0.1 --grader gen2 --run-name ch06-gen2
+npm run lab:experiment -- --dataset-name it-training-regression-v0.1 --grader gen3 --guard \
+  --prompt-source hosted --prompt-version 4 --run-name ch06-v004-r1
+npm run lab:compare -- --prefix ch06-                     # run 級と case 単位の突合表を出す
+```
+
+- **Dataset 名に自前の dataset version を入れる**（`…-v0.1`）。Langfuse 側の版はタイムスタンプ版で「いつの状態か」しか固定できないので、「どの物差しか」は名前で守る
+- **Dataset Item の id は case_id**。API が id で upsert するため再実行が冪等で、UI から `…/items/it-http-002` で引ける
+- 参照点（評価の正解列）は `src/reference-points.mjs` が 04章のアノテーションと裁定から決める。**穴（割れ未裁定・未アノテート）は評価の分母から外す**
+- holdout は `--reference-policy expected-only` で登録する（人間のアノテーションが無いので設計時の expected を正解にする＝regression の参照点より弱い）
+
 ## ファイル
 
-| ファイル                         | 役割                              |
-| -------------------------------- | --------------------------------- |
-| `src/grader.mjs`                 | 第1世代: キーワード baseline      |
-| `src/grader-composite.mjs`       | 第2世代: キーワード OR 語彙類似度 |
-| `src/lexical-similarity.mjs`     | 文字 n-gram コサイン類似度        |
-| `src/lexical-threshold.mjs`      | 閾値探索の手順                    |
-| `src/metrics.mjs`                | ケース単位・集計指標              |
-| `src/jsonl.mjs`                  | JSONL 読み込み                    |
-| `src/run-local-experiment.mjs`   | 依存なしの実験 CLI（第1世代）     |
-| `src/run-baseline-v2.mjs`        | 3者比較 CLI（第1/第2世代/人間）   |
-| `src/run-langfuse-experiment.ts` | Langfuse Experiment Runner 連携   |
-| `tests/`                         | baseline と集計の固定テスト       |
+| ファイル                         | 役割                                                                    |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| `src/grader.mjs`                 | 第1世代: キーワード baseline                                            |
+| `src/grader-composite.mjs`       | 第2世代: キーワード OR 語彙類似度                                       |
+| `src/lexical-similarity.mjs`     | 文字 n-gram コサイン類似度                                              |
+| `src/lexical-threshold.mjs`      | 閾値探索の手順                                                          |
+| `src/metrics.mjs`                | ケース単位・集計指標                                                    |
+| `src/jsonl.mjs`                  | JSONL 読み込み                                                          |
+| `src/run-local-experiment.mjs`   | 依存なしの実験 CLI（第1世代）                                           |
+| `src/run-baseline-v2.mjs`        | 3者比較 CLI（第1/第2世代/人間）                                         |
+| `src/run-langfuse-experiment.ts` | Langfuse Experiment Runner 連携（local data・Dataset Run は作られない） |
+| `src/grader-llm.mjs`             | 第3世代: LLM 採点（プロンプト組み立て・パース・業務ルール検証）         |
+| `src/run-llm-experiment.mjs`     | 三世代を回す CLI（03・05章。ガード・hosted プロンプト対応）             |
+| `src/register-prompts.mjs`       | プロンプトを hosted へ登録・label 付け替え（05章）                      |
+| `src/reference-points.mjs`       | 評価の正解列を決める（人間の点を主・穴は分母から外す。06章）            |
+| `src/register-dataset.mjs`       | JSONL を hosted Dataset へ登録（06章）                                  |
+| `src/run-dataset-experiment.mjs` | hosted Dataset 上で Experiment を回す（Dataset Run が作られる。06章）   |
+| `src/compare-runs.mjs`           | run の突合表を出す（06章）                                              |
+| `src/run-judge.mjs`              | 06章の run 出力へ Judge を当て、判定 Score を採点 Generation に紐付ける（07章。offline / transform / B案 probe 対応） |
+| `src/judge-core.mjs`             | Judge の変数組み立てと判定 JSON 取り出しの共通部（07章）                |
+| `src/judge-agreement.py`         | Judge×人間の突合（混同行列・自作 κ・自作 Spearman。07章）               |
+| `fixtures/ch07-fabricated-http-003.json` | 03章記録から復元した捏造採点の fixture（07章の offline 判定用）  |
+| `tests/`                         | baseline と集計の固定テスト                                             |
 
 ## 次に差し替える場所
 

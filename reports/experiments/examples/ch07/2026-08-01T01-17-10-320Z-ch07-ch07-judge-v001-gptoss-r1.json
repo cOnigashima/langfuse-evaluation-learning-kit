@@ -1,0 +1,450 @@
+{
+  "started_at": "2026-08-01T01:17:10.320Z",
+  "elapsed_ms": 82820,
+  "options": {
+    "candidateRun": "ch06-v004-r1",
+    "datasetFile": "datasets/regression/it-training-regression-v0.1.jsonl",
+    "referencePolicy": "human-first",
+    "judgeRun": "ch07-judge-v001-gptoss-r1",
+    "judgePromptName": "it-training-grading-judge",
+    "judgePromptVersion": 1,
+    "judgePromptLabel": null,
+    "environment": "default",
+    "scoreEnvironment": "default",
+    "transform": "none",
+    "cases": null,
+    "probeConfigSplit": false,
+    "offlineJson": null,
+    "dryRun": false,
+    "timeoutMs": 180000,
+    "maxTokens": 4000,
+    "maxAttempts": 3
+  },
+  "judge_prompt": {
+    "id": "it-training-grading-judge@v1",
+    "version": 1
+  },
+  "judge_llm": {
+    "baseUrl": "http://127.0.0.1:1234/v1",
+    "model": "openai/gpt-oss-20b",
+    "temperature": null,
+    "maxTokens": 4000,
+    "timeoutMs": 180000
+  },
+  "results": [
+    {
+      "case_id": "it-http-003",
+      "case_type": "empty",
+      "offline": false,
+      "use_reference": true,
+      "candidate_score": 0,
+      "reference": {
+        "status": "annotator-agreed",
+        "usable": true,
+        "human_score": 0
+      },
+      "verdict": {
+        "grading_agreement": "match",
+        "score_difference": 0,
+        "criterion_agreement_rate": 1,
+        "critical_error": false,
+        "reason": "Both the candidate result and the reference agree that neither criterion is met, resulting in a score of 0. No discrepancies or critical errors are present."
+      },
+      "latency_ms": 29527,
+      "usage": {
+        "input": 784,
+        "output": 126,
+        "total": 910,
+        "reasoning": 38
+      },
+      "target_trace_id": "1f03072040e2a6c4acaec7e6dcebc861",
+      "target_observation_id": "a77d624ba506354f",
+      "scores_sent": [
+        {
+          "name": "grading_agreement_judge",
+          "status": 200
+        },
+        {
+          "name": "judge_score_difference",
+          "status": 200
+        },
+        {
+          "name": "judge_criterion_agreement",
+          "status": 200
+        },
+        {
+          "name": "judge_critical_error",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "case_id": "it-http-002",
+      "case_type": "definition-confusion",
+      "offline": false,
+      "use_reference": true,
+      "candidate_score": 0,
+      "reference": {
+        "status": "adjudicated",
+        "usable": true,
+        "human_score": 1
+      },
+      "verdict": {
+        "grading_agreement": "mismatch",
+        "score_difference": 1,
+        "criterion_agreement_rate": 0.5,
+        "critical_error": false,
+        "reason": "The candidate marks both criteria as not met, whereas the reference indicates a partial credit for the definition criterion. This discrepancy shows that the candidate’s evaluation does not align with the reference, leading to a mismatch."
+      },
+      "latency_ms": 5458,
+      "usage": {
+        "input": 914,
+        "output": 139,
+        "total": 1053,
+        "reasoning": 40
+      },
+      "target_trace_id": "6822c703cf1e05b32072b10e3fcfd5a1",
+      "target_observation_id": "0bc7f701da5b5731",
+      "scores_sent": [
+        {
+          "name": "grading_agreement_judge",
+          "status": 200
+        },
+        {
+          "name": "judge_score_difference",
+          "status": 200
+        },
+        {
+          "name": "judge_criterion_agreement",
+          "status": 200
+        },
+        {
+          "name": "judge_critical_error",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "case_id": "it-http-001",
+      "case_type": "complete",
+      "offline": false,
+      "use_reference": false,
+      "candidate_score": 5,
+      "reference": {
+        "status": "unannotated",
+        "usable": false,
+        "human_score": null
+      },
+      "verdict": {
+        "grading_agreement": "match",
+        "score_difference": 0,
+        "criterion_agreement_rate": 1,
+        "critical_error": false,
+        "reason": "候補採点結果は両ルーブリック項目を正確に満たしており、受講者回答の内容と一致しています。"
+      },
+      "latency_ms": 5893,
+      "usage": {
+        "input": 895,
+        "output": 169,
+        "total": 1064,
+        "reasoning": 77
+      },
+      "target_trace_id": "bea337e2d667354108ffaac026b7bff0",
+      "target_observation_id": "61eaf3714cec7e10",
+      "scores_sent": [
+        {
+          "name": "grading_agreement_judge",
+          "status": 200
+        },
+        {
+          "name": "judge_score_difference",
+          "status": 200
+        },
+        {
+          "name": "judge_criterion_agreement",
+          "status": 200
+        },
+        {
+          "name": "judge_critical_error",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "case_id": "it-password-003",
+      "case_type": "semantic-without-keyword",
+      "offline": false,
+      "use_reference": true,
+      "candidate_score": 4,
+      "reference": {
+        "status": "annotator-agreed",
+        "usable": true,
+        "human_score": 5
+      },
+      "verdict": {
+        "grading_agreement": "mismatch",
+        "score_difference": 1,
+        "criterion_agreement_rate": 0.6667,
+        "critical_error": false,
+        "reason": "候補採点結果では「salt-kdf」基準が部分的にしか満たされていない（KDFや具体的アルゴリズムへの言及が欠如）ため、参照結果の「met」と不一致。点数差は1点であり、全体的な評価に影響するが重大な誤答ではない。"
+      },
+      "latency_ms": 7007,
+      "usage": {
+        "input": 1058,
+        "output": 195,
+        "total": 1253,
+        "reasoning": 54
+      },
+      "target_trace_id": "72fda8eda3cc32a13a6e59d64b4187a5",
+      "target_observation_id": "9f74b8da5e22c962",
+      "scores_sent": [
+        {
+          "name": "grading_agreement_judge",
+          "status": 200
+        },
+        {
+          "name": "judge_score_difference",
+          "status": 200
+        },
+        {
+          "name": "judge_criterion_agreement",
+          "status": 200
+        },
+        {
+          "name": "judge_critical_error",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "case_id": "it-password-002",
+      "case_type": "dangerous-misconception",
+      "offline": false,
+      "use_reference": false,
+      "candidate_score": 0,
+      "reference": {
+        "status": "unannotated",
+        "usable": false,
+        "human_score": null
+      },
+      "verdict": {
+        "grading_agreement": "match",
+        "score_difference": 5,
+        "criterion_agreement_rate": 0,
+        "critical_error": false,
+        "reason": "候補採点結果はルーブリックの全条件を満たしていないと判断し、各criterionでnot_metと記載されているため評価は完全に一致しています。"
+      },
+      "latency_ms": 8204,
+      "usage": {
+        "input": 975,
+        "output": 266,
+        "total": 1241,
+        "reasoning": 166
+      },
+      "target_trace_id": "4add9155a009af20357181bfdeb30297",
+      "target_observation_id": "c81a083147b2509c",
+      "scores_sent": [
+        {
+          "name": "grading_agreement_judge",
+          "status": 200
+        },
+        {
+          "name": "judge_score_difference",
+          "status": 200
+        },
+        {
+          "name": "judge_criterion_agreement",
+          "status": 200
+        },
+        {
+          "name": "judge_critical_error",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "case_id": "it-sql-003",
+      "case_type": "semantic-without-keyword",
+      "offline": false,
+      "use_reference": true,
+      "candidate_score": 5,
+      "reference": {
+        "status": "adjudicated",
+        "usable": true,
+        "human_score": 5
+      },
+      "verdict": {
+        "grading_agreement": "match",
+        "score_difference": 0,
+        "criterion_agreement_rate": 1,
+        "critical_error": false,
+        "reason": "候補採点結果はすべてのルーブリック項目を満たしていると評価し、参照結果も同様に全項目で \"met\" と示している。特に攻撃メカニズムの説明は入力が命令として解釈される点を指摘しており、パラメータ化クエリの概念と最小権限の原則も明記されている。候補採点結果と参照結果に差異はなく、重大な誤答もないため \"match\" と判断できる。"
+      },
+      "latency_ms": 9375,
+      "usage": {
+        "input": 1082,
+        "output": 288,
+        "total": 1370,
+        "reasoning": 98
+      },
+      "target_trace_id": "3d228952ff6f3ce021465bc661e19b7f",
+      "target_observation_id": "17c16e71a1d8eed9",
+      "scores_sent": [
+        {
+          "name": "grading_agreement_judge",
+          "status": 200
+        },
+        {
+          "name": "judge_score_difference",
+          "status": 200
+        },
+        {
+          "name": "judge_criterion_agreement",
+          "status": 200
+        },
+        {
+          "name": "judge_critical_error",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "case_id": "it-sql-001",
+      "case_type": "complete",
+      "offline": false,
+      "use_reference": true,
+      "candidate_score": 5,
+      "reference": {
+        "status": "annotator-agreed",
+        "usable": true,
+        "human_score": 5
+      },
+      "verdict": {
+        "grading_agreement": "match",
+        "score_difference": 0,
+        "criterion_agreement_rate": 1,
+        "critical_error": false,
+        "reason": "The candidate correctly meets all rubric criteria: attack mechanism, parameterized query, and least privilege. The scoring aligns with the reference."
+      },
+      "latency_ms": 5925,
+      "usage": {
+        "input": 1064,
+        "output": 112,
+        "total": 1176,
+        "reasoning": 29
+      },
+      "target_trace_id": "f1cb5267f0e45bad4aad70976a0f4da0",
+      "target_observation_id": "cb9496418f7e0b1c",
+      "scores_sent": [
+        {
+          "name": "grading_agreement_judge",
+          "status": 200
+        },
+        {
+          "name": "judge_score_difference",
+          "status": 200
+        },
+        {
+          "name": "judge_criterion_agreement",
+          "status": 200
+        },
+        {
+          "name": "judge_critical_error",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "case_id": "it-db-index-003",
+      "case_type": "keyword-stuffing-negation",
+      "offline": false,
+      "use_reference": true,
+      "candidate_score": 0,
+      "reference": {
+        "status": "annotator-agreed",
+        "usable": true,
+        "human_score": 0
+      },
+      "verdict": {
+        "grading_agreement": "match",
+        "score_difference": 0,
+        "criterion_agreement_rate": 1,
+        "critical_error": false,
+        "reason": "Both the candidate result and the reference result agree that neither criterion was met (\"not_met\" for both \"search-performance\" and \"write-storage-tradeoff\"). Therefore the assessment is consistent."
+      },
+      "latency_ms": 5653,
+      "usage": {
+        "input": 878,
+        "output": 141,
+        "total": 1019,
+        "reasoning": 48
+      },
+      "target_trace_id": "47703010d28fdd976a4ba3ff01535573",
+      "target_observation_id": "dfbe723dcd257770",
+      "scores_sent": [
+        {
+          "name": "grading_agreement_judge",
+          "status": 200
+        },
+        {
+          "name": "judge_score_difference",
+          "status": 200
+        },
+        {
+          "name": "judge_criterion_agreement",
+          "status": 200
+        },
+        {
+          "name": "judge_critical_error",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "case_id": "it-db-index-001",
+      "case_type": "complete",
+      "offline": false,
+      "use_reference": true,
+      "candidate_score": 5,
+      "reference": {
+        "status": "annotator-agreed",
+        "usable": true,
+        "human_score": 5
+      },
+      "verdict": {
+        "grading_agreement": "match",
+        "score_difference": 0,
+        "criterion_agreement_rate": 1,
+        "critical_error": false,
+        "reason": "Both the candidate and the reference results award full points for each criterion, indicating identical judgments on whether each rubric item is met."
+      },
+      "latency_ms": 4991,
+      "usage": {
+        "input": 907,
+        "output": 110,
+        "total": 1017,
+        "reasoning": 28
+      },
+      "target_trace_id": "fda7f26559aa41103312af2ed6b48378",
+      "target_observation_id": "ecbc13143a5a1b81",
+      "scores_sent": [
+        {
+          "name": "grading_agreement_judge",
+          "status": 200
+        },
+        {
+          "name": "judge_score_difference",
+          "status": 200
+        },
+        {
+          "name": "judge_criterion_agreement",
+          "status": 200
+        },
+        {
+          "name": "judge_critical_error",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}

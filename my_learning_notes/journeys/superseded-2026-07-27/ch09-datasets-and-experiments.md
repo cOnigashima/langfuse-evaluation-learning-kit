@@ -110,7 +110,7 @@ Dataset / Dataset Item / Experiment（Dataset Run）。
 3. **操作** — 上記1〜5。
 4. **気づき** — `journal/`: holdout を切ったら結論は変わったか / 01の閾値選びを今どう思うか。
 5. **収集** — 小さいデータセットで何が言えるか／言えないか。
-6. **執筆** — `books/langfuse-evaluation-notes/09-datasets-and-experiments.md`。
+6. **執筆** — `books/langfuse-evaluation-notes-draft/09-datasets-and-experiments.md`。
 7. **レビュー** — Claude Code。
 8. **深掘り** — CI への組み込み、合成データの作り方、データセットの育て方。
 

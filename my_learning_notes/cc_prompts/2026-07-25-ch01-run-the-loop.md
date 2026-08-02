@@ -1,7 +1,7 @@
 # Claude Code 作業指示: ch01 を8フェーズループで回す
 
 - 日付: 2026-07-25
-- 対象章: `books/langfuse-evaluation-notes/01-why-evaluation.md`
+- 対象章: `books/langfuse-evaluation-notes-draft/01-why-evaluation.md`
 - 設計: `my_learning_notes/journeys/ch01.md`（**先に全部読む**）
 - 実測: `my_learning_notes/runs/2026-07-25-baseline-v2-or.md`（最新）/ `2026-07-25-baseline-v2.md`（置き換え版・比較用）
 - 作法: `AUTHORING.md`（**§4 が 2026-07-25 に変わった。AI 下書きは可。ただし歯止めを読むこと**）
@@ -72,7 +72,7 @@
 
 ### フェーズ6（執筆）— AI 下書き
 
-`books/langfuse-evaluation-notes/01-why-evaluation.md` を書き直す。
+`books/langfuse-evaluation-notes-draft/01-why-evaluation.md` を書き直す。
 
 - 上の「生きている部分」は活かす。「死んだ部分」は削る
 - 「完全に欠けている部分」8項目を入れる

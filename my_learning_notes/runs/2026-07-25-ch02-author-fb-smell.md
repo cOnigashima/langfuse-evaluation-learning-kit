@@ -1,7 +1,7 @@
 # ch02 著者FB — AI臭さの指差しコーパス（第1回・2026-07-25）
 
 - 位置づけ: 著者が「くさい」と指した箇所を集め、パターンを帰納する。**説明は求めない。指差しだけでよい**という運用の初回
-- 対象: `books/langfuse-evaluation-notes/02-langfuse-overview.md`（rough-draft・Cowork 下書き）
+- 対象: `books/langfuse-evaluation-notes-draft/02-langfuse-overview.md`（rough-draft・Cowork 下書き）
 - 帰納したパターンは `AUTHORING.md` §7 に反映した
 
 ## 指された箇所（8件）と対応

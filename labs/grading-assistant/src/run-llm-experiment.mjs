@@ -56,6 +56,15 @@ function parseArgs(args) {
     maxTokens: 8000,
     maxAttempts: 3,
     send: true,
+    // --- ch05 追加分 -------------------------------------------------------------
+    // guard: 空回答を LLM に渡さず 0 点にする前段ガード（03章 §6.4 の実測への回収）
+    guard: false,
+    // promptSource: local = prompts/ のファイル正本 / hosted = Langfuse Prompt Management
+    promptSource: "local",
+    promptName: "it-training-grader",
+    promptLabel: null,
+    promptVersion: null,
+    reportTag: "ch03-llm",
   };
 
   for (let index = 0; index < args.length; index += 1) {
@@ -72,6 +81,12 @@ function parseArgs(args) {
     else if (arg === "--max-tokens") options.maxTokens = Number(args[++index]);
     else if (arg === "--max-attempts") options.maxAttempts = Number(args[++index]);
     else if (arg === "--no-send") options.send = false;
+    else if (arg === "--guard") options.guard = true;
+    else if (arg === "--prompt-source") options.promptSource = args[++index];
+    else if (arg === "--prompt-name") options.promptName = args[++index];
+    else if (arg === "--prompt-label") options.promptLabel = args[++index];
+    else if (arg === "--prompt-version") options.promptVersion = Number(args[++index]);
+    else if (arg === "--report-tag") options.reportTag = args[++index];
     else if (arg === "--help" || arg === "-h") {
       console.log(
         [
@@ -111,7 +126,11 @@ const llmConfig = {
   timeoutMs: options.timeoutMs,
 };
 
-const prompt = await loadGradingPrompt(resolve(projectRoot, options.prompt));
+// local 正本のプロンプト。hosted のときは読まない（実行時取得に一本化して二重取得を避ける）。
+const prompt =
+  options.promptSource === "hosted"
+    ? null
+    : await loadGradingPrompt(resolve(projectRoot, options.prompt));
 
 const allItems = await readJsonl(resolve(projectRoot, options.dataset));
 let items = allItems;
@@ -127,6 +146,11 @@ const GENERATIONS = {
   gen2: { key: "gen2", modelName: "composite-baseline-v0.2", kind: "code" },
   gen3: { key: "gen3", modelName: llmConfig.model, kind: "llm" },
 };
+
+// 前段ガードが空回答を弾いたとき、grade_answer の model にはこの名前が入る。
+// LLM を呼んでいないのに LLM の名前を記録すると「誰が0点を付けたか」が偽りになるため、
+// ガード自身の名前を残す（世代軸 observationModelName にもガード行として現れる）。
+const GUARD_MODEL_NAME = "empty-answer-guard-v0.1";
 
 const selected = options.generations.map((key) => {
   const generation = GENERATIONS[key];
@@ -146,12 +170,69 @@ if (options.send) {
     spanProcessors: [
       new LangfuseSpanProcessor({
         environment: options.environment,
-        release: `ch03-llm-grading-${options.label}`,
+        release: `${options.reportTag}-grading-${options.label}`,
       }),
     ],
   });
   otelSdk.start();
   langfuse = new LangfuseClient();
+}
+
+// --- プロンプトの取得元（05章: label 経由の実行時取得） -----------------------------
+
+let hostedPrompt = null;
+if (options.promptSource === "hosted") {
+  if (!env.LANGFUSE_PUBLIC_KEY || !env.LANGFUSE_SECRET_KEY || !env.LANGFUSE_BASE_URL) {
+    throw new Error("hosted 取得には LANGFUSE_PUBLIC_KEY / _SECRET_KEY / _BASE_URL が必要");
+  }
+  const client = langfuse ?? new LangfuseClient();
+  const fetchStartedAt = Date.now();
+  hostedPrompt = await client.prompt.get(options.promptName, {
+    type: "chat",
+    ...(options.promptLabel ? { label: options.promptLabel } : {}),
+    ...(Number.isFinite(options.promptVersion) && options.promptVersion
+      ? { version: options.promptVersion }
+      : {}),
+  });
+  console.log(
+    `hosted prompt: ${hostedPrompt.name} version=${hostedPrompt.version} ` +
+      `labels=[${hostedPrompt.labels.join(",")}] fallback=${hostedPrompt.isFallback} ` +
+      `fetch_ms=${Date.now() - fetchStartedAt}`,
+  );
+}
+
+// 以降の共通参照。local / hosted のどちらでも同じ形で扱う。
+const promptMeta = hostedPrompt
+  ? {
+      source: "hosted",
+      id: `${hostedPrompt.name}@v${hostedPrompt.version}`,
+      status: `labels=[${hostedPrompt.labels.join(",")}]`,
+      name: hostedPrompt.name,
+      version: hostedPrompt.version,
+      labels: hostedPrompt.labels,
+      requested: options.promptLabel
+        ? `label:${options.promptLabel}`
+        : options.promptVersion
+          ? `version:${options.promptVersion}`
+          : "latest",
+    }
+  : { source: "local", id: prompt.meta.id, status: prompt.meta.status, path: options.prompt };
+
+/** local / hosted 共通の messages 組み立て。 @param {any} item */
+function buildMessages(item) {
+  if (!hostedPrompt) return buildPromptMessages({ prompt, item });
+  const input = item.input ?? {};
+  const variables = {
+    question: String(input.question ?? ""),
+    rubric_json: JSON.stringify(input.rubric ?? [], null, 2),
+    answer: String(input.answer ?? ""),
+  };
+  return {
+    messages: hostedPrompt.compile(variables),
+    variables,
+    promptId: promptMeta.id,
+    promptPath: `langfuse:${hostedPrompt.name} (${promptMeta.requested})`,
+  };
 }
 
 // --- 採点1件ぶん --------------------------------------------------------------------
@@ -171,13 +252,17 @@ function gradeWithCodeBaseline(generation, item) {
  * パース失敗の再試行は Generation を作り直して行い、試行を全部 Trace に残す。
  */
 async function gradeWithLlmTraced(item, { traced }) {
-  const built = buildPromptMessages({ prompt, item });
+  const built = buildMessages(item);
 
   if (traced) {
     const buildSpan = startObservation("build-prompt", {
-      input: { promptId: built.promptId, promptPath: options.prompt, variables: built.variables },
+      input: { promptId: built.promptId, promptPath: built.promptPath, variables: built.variables },
       output: { messages: built.messages },
-      metadata: { prompt_version: prompt.meta.id, prompt_status: prompt.meta.status },
+      metadata: {
+        prompt_version: promptMeta.id,
+        prompt_status: promptMeta.status,
+        prompt_source: promptMeta.source,
+      },
       environment: options.environment,
     });
     buildSpan.end();
@@ -198,12 +283,24 @@ async function gradeWithLlmTraced(item, { traced }) {
             },
             metadata: {
               attempt,
-              prompt_version: prompt.meta.id,
+              prompt_version: promptMeta.id,
+              prompt_source: promptMeta.source,
               base_url: llmConfig.baseUrl,
               case_type: String(item.metadata?.case_type ?? "unknown"),
             },
             version: llmConfig.model,
             environment: options.environment,
+            // hosted のときだけ Langfuse Prompt へ紐付ける。
+            // これが observationPromptName / observationPromptVersion になる（05章の中心）。
+            ...(hostedPrompt
+              ? {
+                  prompt: {
+                    name: hostedPrompt.name,
+                    version: hostedPrompt.version,
+                    isFallback: hostedPrompt.isFallback === true,
+                  },
+                }
+              : {}),
           },
           { asType: "generation" },
         )
@@ -309,7 +406,8 @@ let traceCount = 0;
 let scoreCount = 0;
 
 console.log(
-  `run: label=${options.label} env=${options.environment} prompt=${options.prompt} ` +
+  `run: label=${options.label} env=${options.environment} prompt=${promptMeta.id} (${promptMeta.source})` +
+    (options.guard ? " guard=on " : " ") +
     `model=${llmConfig.model} items=${items.length} generations=${selected.map((g) => g.key).join(",")} repeat=${options.repeat}`,
 );
 
@@ -336,7 +434,7 @@ for (let round = 1; round <= options.repeat; round += 1) {
             external_case_id: String(item.id),
             round: String(round),
             run_label: options.label,
-            prompt_id: generation.kind === "llm" ? String(prompt.meta.id ?? "") : "n/a",
+            prompt_id: generation.kind === "llm" ? String(promptMeta.id ?? "") : "n/a",
           },
         },
         async () =>
@@ -395,17 +493,66 @@ for (let round = 1; round <= options.repeat; round += 1) {
                   scoreTarget = codeGeneration;
                   entry.latency_ms = graded.latencyMs;
                 } else {
-                  const graded = await gradeWithLlmTraced(item, { traced: true });
-                  output = graded.output;
-                  scoreTarget = graded.generationSpan ?? rootSpan;
-                  entry.latency_ms = graded.latencyMs;
-                  entry.violations = graded.violations;
-                  entry.parse_strategy = graded.strategy;
-                  entry.attempts = graded.attempts;
-                  entry.usage = graded.completion.usage;
-                  entry.raw_content = graded.completion.content;
-                  entry.raw_reasoning = graded.completion.reasoning;
-                  entry.finish_reason = graded.completion.finishReason;
+                  // --- 前段ガード（05章）: LLM を呼ぶ前に空回答を判定する ---
+                  const answerNonEmpty =
+                    String(item.input.answer ?? "").trim().length > 0 ? 1 : 0;
+                  if (options.guard) {
+                    const guardSpan = startObservation("guard-answer-nonempty", {
+                      input: { answer: String(item.input.answer ?? "") },
+                      output: {
+                        answer_nonempty: answerNonEmpty,
+                        action: answerNonEmpty ? "pass" : "block",
+                      },
+                      metadata: { guard: GUARD_MODEL_NAME, case_type: caseType },
+                      environment: options.environment,
+                    });
+                    guardSpan.end();
+                    entry.answer_nonempty = answerNonEmpty;
+                  }
+                  if (options.guard && !answerNonEmpty) {
+                    // ガードが弾いた: LLM は呼ばず 0 点を確定し、grade_answer の model には
+                    // ガードの名前を残す（採点したのは LLM ではなくガードであるため）。
+                    const rubric = Array.isArray(item.input.rubric) ? item.input.rubric : [];
+                    output = {
+                      score: 0,
+                      max_score: Number(item.input.max_score ?? 0),
+                      criterion_results: rubric.map((criterion) => ({
+                        criterion_id: String(criterion?.id ?? "unknown"),
+                        label: "not_met",
+                        awarded_points: 0,
+                        rationale: "前段ガード: 回答が空のため採点対象外（LLM は呼んでいない）",
+                      })),
+                      feedback: "回答が空です。前段ガードにより LLM を呼ばず 0 点としました。",
+                    };
+                    const guardGeneration = startObservation(
+                      "grade_answer",
+                      {
+                        input: { question_id: item.input.question_id, answer: "" },
+                        output: { score: output.score, feedback: output.feedback },
+                        model: GUARD_MODEL_NAME,
+                        version: GUARD_MODEL_NAME,
+                        metadata: { case_type: caseType, guard_blocked: true },
+                        environment: options.environment,
+                      },
+                      { asType: "generation" },
+                    );
+                    guardGeneration.end();
+                    scoreTarget = guardGeneration;
+                    entry.guard_blocked = true;
+                    entry.latency_ms = 0;
+                  } else {
+                    const graded = await gradeWithLlmTraced(item, { traced: true });
+                    output = graded.output;
+                    scoreTarget = graded.generationSpan ?? rootSpan;
+                    entry.latency_ms = graded.latencyMs;
+                    entry.violations = graded.violations;
+                    entry.parse_strategy = graded.strategy;
+                    entry.attempts = graded.attempts;
+                    entry.usage = graded.completion.usage;
+                    entry.raw_content = graded.completion.content;
+                    entry.raw_reasoning = graded.completion.reasoning;
+                    entry.finish_reason = graded.completion.finishReason;
+                  }
                 }
 
                 rootSpan.update({ output });
@@ -425,6 +572,26 @@ for (let round = 1; round <= options.repeat; round += 1) {
                       dataType: "NUMERIC",
                       environment: options.environment,
                       comment: `predicted=${output.score} expected=${item.expected_output.score} case=${item.id}`,
+                      metadata: { case_type: caseType, generation: generation.key, round },
+                    },
+                  );
+                  scoreCount += 1;
+                }
+
+                // ガードの判断も Score として残す（05章）。
+                // 命名は answer_nonempty（BOOLEAN、1 = 空でない）。true 側が望ましい状態に
+                // なるよう揃える（付録の命名規約）。値は 0/1 で送る（真偽値は型検証で弾かれる）。
+                if (langfuse && options.guard && generation.kind === "llm") {
+                  langfuse.score.observation(
+                    { otelSpan: scoreTarget.otelSpan },
+                    {
+                      name: "answer_nonempty",
+                      value: Number(entry.answer_nonempty),
+                      dataType: "BOOLEAN",
+                      environment: options.environment,
+                      comment: entry.answer_nonempty
+                        ? "前段ガード通過（回答が空でない）"
+                        : "前段ガードが空回答を検出。LLM を呼ばず 0 点を確定",
                       metadata: { case_type: caseType, generation: generation.key, round },
                     },
                   );
@@ -490,14 +657,14 @@ for (const generation of selected) {
 const stamp = startedAt.toISOString().replace(/[:.]/gu, "-");
 const outputPath = resolve(
   projectRoot,
-  `reports/experiments/generated/${stamp}-ch03-llm-${options.label}.json`,
+  `reports/experiments/generated/${stamp}-${options.reportTag}-${options.label}.json`,
 );
 await writeJson(outputPath, {
   started_at: startedAt.toISOString(),
   finished_at: new Date().toISOString(),
   options,
   llm: { ...llmConfig, apiKey: undefined },
-  prompt: { id: prompt.meta.id, path: options.prompt, status: prompt.meta.status },
+  prompt: promptMeta,
   expected_counts: { traces: traceCount, scores: scoreCount },
   summary_by_generation: summaryByGeneration,
   records,

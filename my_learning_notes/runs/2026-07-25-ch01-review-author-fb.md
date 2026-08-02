@@ -1,6 +1,6 @@
 # ch01 査読結果（著者 FB・2026-07-25）
 
-- 対象: `books/langfuse-evaluation-notes/01-why-evaluation.md`（197行・AI下書き）
+- 対象: `books/langfuse-evaluation-notes-draft/01-why-evaluation.md`（197行・AI下書き）
 - 査読者: **著者**（通読しながらの FB）
 - 記録: Cowork が著者の発言を整理して転記。**判断の言い換えはしていない。案を足した箇所は「案」と明記した**
 - 関連: `runs/2026-07-25-ch01-author-rewrite-map.md`（著者が最終決定する箇所の地図）
@@ -44,7 +44,7 @@
 
 ### 追加所見2: 本の README は Zenn へ同期されない
 
-`books/langfuse-evaluation-notes/README.md` の冒頭が自ら「この README は同期対象外です」と書いている `[MEASURED]`。したがって**ラベル凡例を README に置いても読者には届かない**。暫定として第1章の冒頭に要約を置いたが、恒久的には序（`00-preface`）を章として立て `config.yaml` に1行足すのが筋。**章構成に触るため未実施。著者の判断待ち。**
+`books/langfuse-evaluation-notes-draft/README.md` の冒頭が自ら「この README は同期対象外です」と書いている `[MEASURED]`。したがって**ラベル凡例を README に置いても読者には届かない**。暫定として第1章の冒頭に要約を置いたが、恒久的には序（`00-preface`）を章として立て `config.yaml` に1行足すのが筋。**章構成に触るため未実施。著者の判断待ち。**
 
 ### 追加所見3: `zenn:check` の検出は2段構成にした
 
@@ -112,7 +112,7 @@
 
 事実関係 `[MEASURED]`（リポジトリの状態）＋ `[OFFICIAL]`（Zenn 公式）:
 
-- リポジトリは**すでに GitHub 連携の形になっている**。`zenn-cli@0.2.3` が devDependency に入り、`npm run zenn:preview` があり、`books/langfuse-evaluation-notes/config.yaml` は Zenn の book 形式 `[MEASURED]`
+- リポジトリは**すでに GitHub 連携の形になっている**。`zenn-cli@0.2.3` が devDependency に入り、`npm run zenn:preview` があり、`books/langfuse-evaluation-notes-draft/config.yaml` は Zenn の book 形式 `[MEASURED]`
 - Zenn 公式の手順では、**GitHub Actions は不要**。Zenn のダッシュボード「GitHub からのデプロイ」でリポジトリを連携し、同期ブランチを指定すると、そのブランチへの変更で自動デプロイされる `[OFFICIAL]`（https://zenn.dev/zenn/articles/connect-to-github）
 - リポジトリは **public でも private でもよい** `[OFFICIAL]`（同上）
 - したがって追加で必要なのは「GitHub にリポジトリを作る（現在 remote が無い）」と「Zenn 側で連携を1回設定する」だけ
@@ -147,7 +147,7 @@
 - 著者 FB: 「これ意味わからないので、なんか脚注かタグの説明がどこかで必要ですね」
 - 確認事実: ラベル定義は `CLAUDE.md`（リポジトリ内部向け）にしかない。**Zenn 本文には一度も説明が出ていない**
 - 分類: AI が下書き可
-- 対応候補: 01の冒頭 `:::message` に短い凡例を置く / `books/langfuse-evaluation-notes/README.md`（本の序）に置いて各章から参照 / 章末脚注
+- 対応候補: 01の冒頭 `:::message` に短い凡例を置く / `books/langfuse-evaluation-notes-draft/README.md`（本の序）に置いて各章から参照 / 章末脚注
 - 判断が要る点: **どの階層に置くか**（9章すべてに効くので、01だけの問題ではない）
 - 状態: [ ]
 
@@ -212,7 +212,7 @@
 ### R-11. draft と本稿を分けるか
 
 - 著者 FB: 「そもそもここでいいんだっけ？ draft と本稿を分ける？ いや微妙かなぁ・・・」
-- 現状: `books/langfuse-evaluation-notes/01-why-evaluation.md` **1ファイルに下書きと公開稿が同居**し、状態は L7 の HTML コメント（`status: rough-draft`）で表現している。`AUTHORING.md` §5 の状態遷移（idea → … → published）も1ファイル前提
+- 現状: `books/langfuse-evaluation-notes-draft/01-why-evaluation.md` **1ファイルに下書きと公開稿が同居**し、状態は L7 の HTML コメント（`status: rough-draft`）で表現している。`AUTHORING.md` §5 の状態遷移（idea → … → published）も1ファイル前提
 - トレードオフ:
   - **分けない**（現状）: 履歴が git に一本化される。ただし**公開稿に内部語（`[OPINION]`・「叩き台」）が漏れる**（R-3・R-8 は実際に漏れた例）
   - **分ける**: 内部語の漏れが構造的に止まる。ただし2ファイルの同期コストが9章ぶん発生し、`zenn:check` の対象も分岐する

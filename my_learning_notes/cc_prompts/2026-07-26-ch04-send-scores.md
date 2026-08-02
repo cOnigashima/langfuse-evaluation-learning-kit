@@ -3,7 +3,7 @@
 - 日付: 2026-07-26
 - 種別: **実装 + 検証**。04章の本文が依存している未検証点を潰す
 - 目的: 04の下書きに残っている `[OPINION]` / `[TODO-VERIFY]` を `[MEASURED]` へ上げる
-- 対象原稿: `books/langfuse-evaluation-notes/04-scores.md`（2026-07-26 全面書き直し済み・rough-draft）
+- 対象原稿: `books/langfuse-evaluation-notes-draft/04-scores.md`（2026-07-26 全面書き直し済み・rough-draft）
 - 環境: 自前ホスト `LANGFUSE_BASE_URL`（`.env`）。**Cowork のサンドボックスからは到達できないため CC が実行する**
 - 先行実測: `my_learning_notes/runs/2026-07-25-spike-segment-dimensions.md`（Langfuse v3.224.1 OSS / 2026-07-26 実行）。**この記録と矛盾する結果が出たら、記録の方を疑う前に環境差を確認すること**
 

@@ -61,6 +61,7 @@ Langfuse と LLM 評価を「触って理解し」、Zenn 本（8章+付録）�
 - 公開領域には架空データのみ。`.env`・秘密情報・実データをコミットしない。
 - 依頼範囲を超えた章構成の大改造をしない。
 - 既存ラベル・ルーブリックを無言で変更しない。
+- 並行セッションで同一ファイルを同時に編集しない（特に CONTEXT / REVISIONS / AUTHORING と本稿章）。共有台帳へ書く直前に必ず現物を読み直し、書き込みは変更検知ガード付きで行う（2026-08-02 上書き事故2件の教訓）。
 - 調査で見つけた新ソースは research/sources/registry.json へ登録する（id / url / kind / authority / status / topics / retrieved_at）。登録後は npm run sources:check で整合を確認。
 
 ## Commands

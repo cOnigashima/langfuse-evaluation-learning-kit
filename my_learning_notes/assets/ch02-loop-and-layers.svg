@@ -34,7 +34,7 @@
 
 <text x="240" y="196" text-anchor="end" dominant-baseline="central" font-size="12" fill="#888780">層1</text>
 <rect x="250" y="168" width="320" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
-<text x="410" y="188" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#042C53">採点する側 ・ 03〜05章</text>
+<text x="410" y="188" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#042C53">採点する側 ・ 03章で作り、04〜06章で改良</text>
 <text x="410" y="208" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">第1世代 キーワード辞書 → 第2世代 語彙類似度 → 第3世代 LLM</text>
 
 <line x1="410" y1="224" x2="410" y2="258" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#a2)"/>
@@ -58,7 +58,7 @@
 
 <text x="240" y="414" text-anchor="end" dominant-baseline="central" font-size="12" fill="#888780">層3</text>
 <rect x="250" y="386" width="320" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
-<text x="410" y="406" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#04342C">人間の参照点 ・ 06章</text>
+<text x="410" y="406" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#04342C">人間の参照点 ・ 04章</text>
 <text x="410" y="426" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">Judge を校正・突合する</text>
 
 <line x1="250" y1="460" x2="570" y2="460" stroke="#2C2C2A" stroke-width="2"/>

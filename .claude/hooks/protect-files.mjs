@@ -11,6 +11,8 @@ const absolute = isAbsolute(rawPath) ? resolve(rawPath) : resolve(cwd, rawPath);
 const projectRoot = resolve(process.env.CLAUDE_PROJECT_DIR ?? cwd);
 const rel = relative(projectRoot, absolute).replaceAll("\\", "/");
 
+// project root の外は書かせない。labs/datasets/prompts の編集・実行は eval-lab 側が正で、
+// 執筆側セッションから直接触らせないための壁（ADR-0009）。
 if (rel.startsWith("../") || rel === "..") {
   console.error(`Blocked edit outside project root: ${rawPath}`);
   process.exit(2);

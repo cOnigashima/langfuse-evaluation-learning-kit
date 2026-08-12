@@ -24,7 +24,6 @@
     "zenn:check": "node scripts/check-zenn.mjs",
     "revisions:list": "node scripts/collect-revisions.mjs",
     "zenn:preview": "zenn preview",
-    "experiment:new": "node scripts/new-experiment.mjs",
     "hooks:check": "node scripts/check-claude-hooks.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

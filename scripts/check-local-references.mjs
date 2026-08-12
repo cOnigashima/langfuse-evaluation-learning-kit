@@ -74,6 +74,12 @@ const optionalReferencePrefixes = [
   "reports/tmp/",
   "research/raw/private/",
 ];
+// 2026-08-12: フォルダ整理の移動先マップ（記録: my_learning_notes/runs/2026-08-12-phase2-repo-slim.md）。
+// labs・datasets・prompts・experiments と実験レポートの正本は eval-lab リポジトリ（ADR-0009）。
+// 兄弟ディレクトリに eval-lab の checkout があれば、そちらで実在確認する。
+const movedPrefixes = [["reports/learning/", "my_learning_notes/reports/learning/"]];
+const evalLabPrefixes = ["labs/", "datasets/", "prompts/", "experiments/", "reports/experiments/", "scripts/"];
+const evalLabRoot = fromRoot("../langfuse-learning-kit-eval-lab");
 // これから作るファイルを参照する文書（作業指示など）は、冒頭で宣言すれば個別に除外できる。
 // 書式: HTML コメントで planned-paths: に続けてカンマ区切りのパスを並べる。
 //   例) planned-paths: labs/<name>/src/<file>.mjs, labs/<name>/src/<other>.mjs
@@ -124,6 +130,14 @@ for (const file of files) {
     seen.add(key);
     checked += 1;
     if (!(await exists(fromRoot(referenced)))) {
+      const moved = movedPrefixes.find(([from]) => referenced.startsWith(from));
+      if (moved && (await exists(fromRoot(moved[1] + referenced.slice(moved[0].length))))) continue;
+      if (
+        evalLabPrefixes.some((prefix) => referenced.startsWith(prefix)) &&
+        (await exists(`${evalLabRoot}/${referenced}`))
+      ) {
+        continue;
+      }
       report.error(`${display}: referenced local path does not exist: ${referenced}`);
     }
   }

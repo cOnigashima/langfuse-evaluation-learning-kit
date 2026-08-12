@@ -13,8 +13,6 @@
 | `npm run sources:index` | `research/sources/INDEX.md` の再生成 |
 | `npm run topic:packet -- scores` | topic files を一つの学習パケットへ合成 |
 | `npm run zenn:check` | Zenn book / article の構造 |
-| `npm run datasets:check` | JSONL、配点、参照ラベル、annotation link |
-| `node scripts/check-prompts.mjs` | Prompt registry と変数 |
 | `npm run harness:check` | Claude Code harness scenarios / rubrics |
 
 チェックは意味的な正しさを保証しません。例えば、ラベルの合計点が正しくても、その採点判断が妥当かは人間のレビューが必要です。

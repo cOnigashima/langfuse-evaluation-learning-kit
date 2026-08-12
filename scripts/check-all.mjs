@@ -5,7 +5,7 @@ import { fromRoot } from "./lib/fs-utils.mjs";
 
 const baseOnly = argv.includes("--base");
 // 2026-08-12: check-datasets / check-prompts とローカルラボの smoke test を削除。
-// labs/datasets/prompts の正本は eval-lab（ADR-0009）に一本化し、learning-kit 側の複製を撤去したため。
+// labs・datasets・prompts の正本は eval-lab（ADR-0009）に一本化し、learning-kit 側の複製を撤去したため。
 const checks = [
   "check-sources.mjs",
   "check-source-materials.mjs",

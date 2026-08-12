@@ -83,7 +83,7 @@ for (const path of cardFiles) {
 }
 
 // Validate source IDs referenced from knowledge and authoring materials.
-const scanRoots = ["research/topics", "books", "articles", "reports/learning", "authoring"];
+const scanRoots = ["research/topics", "books", "articles", "my_learning_notes/reports/learning", "authoring"];
 const sourceIdPattern = /\b(?:LF|PAPER|JP|ZENN|CLAUDE)(?:-[A-Z0-9]+)+\b/gu;
 for (const root of scanRoots) {
   const files = await walkFiles(fromRoot(root), (path) => extname(path) === ".md");

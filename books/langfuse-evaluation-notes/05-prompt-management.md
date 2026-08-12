@@ -4,7 +4,7 @@ free: true
 ---
 
 <!-- 本稿（ADR-0011）。2026-08-07 の章契約（AUTHORING §0）ベースで書き起こし、2026-08-10 に章順入れ替え（ADR-0013: この章は第2部の先頭・03 Trace の直後に置く）を反映。事実の採石場: archive/langfuse-evaluation-notes-draft/05-prompt-management.md + runs/2026-07-30-ch05-prompt-management.md + 2026-08-06 読者テストの v4 実測 -->
-<!-- status: 執筆済み・実測転記待ち（【実測待ち】マーカー2箇所: 見本・突合表。v4.1.0 × gemma-4-e4b-it-mlx のクリーン再走で埋める） -->
+<!-- status: 実測転記済み（2026-08-10 クリーン再走 v4.1.0 × gemma-4-e4b-it-mlx）。再走で崩れた記述を2箇所直した: ①v004 は9件すべてで v003 と同点＝「狙った行も動いた」は不成立→「区別できない」へ書き換え（AUTHORING「実測前に結論を書かない」） ②Metrics API の次元名は v4 では promptName / promptVersion（observationPrompt* は 400 InvalidRequestError）。残: スクショ確定版 /images/ch05/・journal 3行 -->
 <!-- TODO(rewrite:structure): 章番号・ファイル名・config の付け替えは一括パス（ADR-0013 段階2・R-07 と同時）で。本文の章参照は番号でなく章名で書いてあるため付け替えの影響なし -->
 
 ## 直したくなっている。その前に3つだけ
@@ -74,7 +74,7 @@ npm run lab:register-prompts -- --set-label production --version 3
 - **画面のどこ**: Prompts → `it-training-grader`。左に version 一覧（#1〜#3）、`production` が #3 に付く。版の本文は **Expand system prompt** で開く（v4.1.0・2026-08-06 時点）
 - **確認方法**: `npm run lab:register-prompts -- --status` が「3版・本文一致・version 3 に production」を表示する
 - **つまずいたら**: 冒頭で接続エラーが出る場合は Langfuse が起動していないか、`.env` の URL・キーが違います
-:::
+  :::
 
 詳細画面では、本文中の `{{rubric_json}}` が **Variables**——実行のたびに値を流し込む穴——として認識されています。ケースごとのルーブリック（採点基準の明文）は、実行時にここから入ります。
 
@@ -109,9 +109,22 @@ npm run lab:llm -- --generations gen3 --prompt prompts/grading/v003.md --guard -
 - **画面のどこ**: Tracing → Tags で `run:my-guard-run` に絞る → `grade_submission:it-http-003`（空回答のケース）
 - **確認方法**: `grade_answer` に `grade_score: 0` と `answer_nonempty: 0` が並び、model がガード名になっている
 - **つまずいたら**: 冒頭で接続エラーが出る場合は Langfuse か LM Studio が起動していません
-:::
+  :::
 
-<!-- 【実測待ち】実行結果の見本（コンソール出力の抜粋）をここに転記。クリーン再走の出力から -->
+コンソールにはこう出ます（抜粋・9件のうち末尾）。
+
+```text
+run: label=my-guard-run env=default prompt=grading-v003 (local) guard=on model=gemma-4-e4b-it-mlx items=9
+  [1/1] it-http-002        gen3 ok score=1 expected=1
+  [1/1] it-http-003        gen3 ok score=0 expected=0
+
+=== 集計 ===
+gen3:round1  n=9 exact=0.778 MAE=0.444 criterion=0.926 format_valid=0.778 failed=0
+送信予定: traces=9 scores=18
+```
+
+`scores=18` は、9件それぞれに `grade_score` と `answer_nonempty` の2枚が付いた数です。
+
 <!-- TODO(rewrite:figure): ガードの Trace 詳細（grade_score 0 / answer_nonempty 0 / model=ガード名が1画面に並ぶ構図）を v4 で撮影 -->
 
 ## 直し②: v004 を書いて、リリースする
@@ -130,7 +143,7 @@ npm run lab:llm -- --generations gen3 --guard --prompt-source hosted --prompt-la
 - **やっていること**: 登録 → `production` を version 4 へ付け替え（リリースの実体はこの1操作。コードもコマンドも変わらない）→ 今度はプロンプトをファイルからではなく **hosted の `production` から実行時に取得**して再採点
 - **画面のどこ**: Tracing → Tags `run:my-fixed-run` → 任意の Trace の `grade_answer` に「Prompt: it-training-grader - v4」のバッジ
 - **確認方法**: バッジの版番号が、いま `production` が指している版と一致する
-:::
+  :::
 
 リリースしたら、**戻れること**も確かめておきます。
 
@@ -143,7 +156,7 @@ npm run lab:register-prompts -- --set-label production --version 4    # 復帰
 
 この軽さには裏面もあります。label の位置を見ていない人には、切り替わりは「何も起きていない」ように見えます。誰も見ていなくても気づける仕組みは、Monitoring の章の話です。
 
-記録は自動で付いてきます。hosted から取得して採点した分は Trace に `promptName` / `promptVersion` が残り、集計でも版で割れます（Widget の Breakdown に `observationPromptName` / `observationPromptVersion` が選べます）。1つだけ注意——**この版の次元が付くのは、hosted から取得して実行した採点だけ**です。それより前に流した採点に後から版を書き足すことはできません（集計では n/a に落ちます）。
+記録は自動で付いてきます。hosted から取得して採点した分は Trace に `promptName` / `promptVersion` が残り、集計でも版で割れます（Metrics API / Widget の次元名も `promptName` / `promptVersion`。v4.1.0・2026-08-10 確認）。1つだけ注意——**この版の次元が付くのは、hosted から取得して実行した採点だけ**です。それより前に流した採点に後から版を書き足すことはできません。実際、いま流した3つの run のうち版が付いているのは hosted 経由の1本分だけで、残りは集計上 null に落ちます。
 
 <!-- TODO(rewrite:figure): 切り戻し中の Prompts 画面（production=#3 / latest=#4 が分かれる構図）を v4 で撮影。素材 assets/ch05/grader-versions-registered-v4-latest.png も候補 -->
 
@@ -151,25 +164,28 @@ npm run lab:register-prompts -- --set-label production --version 4    # 復帰
 
 3つの run（変えない・ガードだけ・プロンプトだけ）を、regression 9件で突き合わせます。
 
-<!-- 【実測待ち】クリーン再走の出力から run 3列を転記（v4.1.0 × gemma-4-e4b-it-mlx） -->
+| case                  | 設計時の正解 | 変えない (v003) | ガードだけ (v003) | プロンプトを直した (v004) |
+| --------------------- | -----------: | --------------: | ----------------: | ------------------------: |
+| it-db-index-001       |            5 |               5 |                 5 |                         5 |
+| it-db-index-003       |            0 |               0 |                 0 |                         0 |
+| it-sql-001            |            5 |               5 |                 5 |                         5 |
+| it-sql-003            |            5 |               3 |                 3 |                         3 |
+| it-password-002       |            0 |               0 |                 0 |                         0 |
+| it-password-003       |            5 |               3 |                 3 |                         3 |
+| it-http-001           |            5 |               5 |                 5 |                         5 |
+| it-http-002           |            1 |               1 |                 1 |                         1 |
+| it-http-003（空回答） |            0 |           **4** |               0\* |                       0\* |
+| **一致率 / 平均誤差** |              |   0.667 / 0.889 |     0.778 / 0.444 |             0.778 / 0.444 |
 
-| case | 設計時の正解 | 変えない (v003) | ガードだけ (v003) | プロンプトを直した (v004) |
-| --- | ---: | ---: | ---: | ---: |
-| it-db-index-001 | 5 | — | — | — |
-| it-db-index-003 | 0 | — | — | — |
-| it-sql-001 | 5 | — | — | — |
-| it-sql-003 | 5 | — | — | — |
-| it-password-002 | 0 | — | — | — |
-| it-password-003 | 5 | — | — | — |
-| it-http-001 | 5 | — | — | — |
-| it-http-002 | 1 | — | — | — |
-| it-http-003（空回答） | 0 | — | — | — |
+（`0*` = ガードが LLM を呼ばずに確定した点）
 
 読み方は3つです。
 
-- **空回答の行**: 総点は動かなくても、経路が「LLM がたまたま 0 を返す」から「LLM に渡さない」へ変わり、`answer_nonempty` が証跡として残りました。**数字が動かないことと、失敗が直ったことは別物です。** 前の章では3回に1回、この行が満点になりました。その余地はもうありません
-- **it-sql-003 の行**: 狙った方向に動いたかを見ます。ただし、同じ版でも回が違えば動くことがある行です——**版と結果を紐付けられても、紐付けは因果を保証しません。**「v004 で動いた」と「v004 だから動いた」は別の主張です
-- **直らない2件**: プロンプトでは動きません。物差しの側の宿題です
+- 空回答の行は、v003 のままだとこの回も 4点が付きました。中身の無い答案に、LLM が根拠まで作文して点を出しています。ガードを入れた2列では 0点で確定し、`answer_nonempty` が証跡として残ります。直ったのはここだけです
+- it-sql-003 の行は動きませんでした。v004 に足した指示は、この件の点を 3 のまま変えていません。プロンプトを直せば直る、とは限りません
+- it-password-003 と it-http-002 は想定どおり動きません。物差しの側の宿題です
+
+v004 の列は、ガードだけの列と9件すべてで同じ点でした。一致率も平均誤差も揃っています。この表から言えるのは「v004 で良くなった」でも「悪くなった」でもなく、この9件では v003 と v004 の違いが見えない、ということだけです。
 
 正直に書いておくと、この作業の最中の実感は「全然直らんわ」です。プロンプト・モデル・物差し・データと、動かせる変数が多すぎて、どこから手を付ければいいのか分からなくなる。だからこそ「1回に1つ・毎回同じ9件」という退屈な規律だけが頼りになります。
 
@@ -189,14 +205,16 @@ npm run lab:register-prompts -- --set-label production --version 4    # 復帰
 
 - [Get Started with Prompt Management](https://langfuse.com/docs/prompt-management/get-started) — 登録・version・label の基本操作
 - [Prompt Management Overview](https://langfuse.com/docs/prompt-management/overview) — prompt types / versioning / labels / configuration の4本柱と、コードデプロイからの分離
-- [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api) — `observationPromptName` / `observationPromptVersion` を含む集計次元の一覧
+- [Metrics API](https://langfuse.com/docs/metrics/features/metrics-api) — `promptName` / `promptVersion` を含む集計次元の一覧
 
 ## 次章へ
 
-直しました。空回答は二度と満点になりませんし、狙った行も動きました。リリースは1操作で、いつでも戻れて、どの版で採点したかも残っています。
+直す仕組みはできました。空回答は二度と満点になりませんし、リリースは1操作で、いつでも戻れて、どの版で採点したかも残っています。
 
-それでも、1つだけ言えないことがあります——**「良くなった」です。**
+それでも「良くなった」だけは言えません。
 
-さっきの表で「良くなった」の根拠にしたのは、設計時の正解（expected）でした。しかしこの正解は、設計のときに自分で書いたものです。そして `it-sql-003` のように、**人間が読んでも点が割れる回答**があることを、私たちはもう知っています。自分で書いた正解と一致した——それは「良くなった」なのか、「自分の思い込みに近づいた」だけなのか。
+狙って直した `it-sql-003` は動かず、v004 の列はガードだけの列と1点も違いませんでした。指示が効かなかったのか、効いたのに9件では見えないだけなのか、表はどちらとも言ってくれません。
 
-言い切るには、機械の点でも設計時の正解でもない、もうひとつの点が要ります。次章では、**人間の判断そのものを点として画面に残します**。この章の直しが本当に良かったのかは、その点との誤差で答え合わせをします。
+もっと手前にも問題があります。この表で「良くなった」の根拠にしたのは、設計時の正解（expected）でした。しかしこの正解は、設計のときに自分で書いたものです。そして `it-sql-003` のように、人間が読んでも点が割れる回答があることは、もう分かっています。自分で書いた正解と一致したとして、それは「良くなった」なのか、自分の思い込みに近づいただけなのか。
+
+言い切るには、機械の点でも設計時の正解でもない、もうひとつの点が要ります。次章では、人間の判断そのものを点として画面に残します。この章の直しが本当に良かったのかは、その点との誤差で答え合わせをします。

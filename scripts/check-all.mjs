@@ -4,14 +4,14 @@ import { argv, execPath } from "node:process";
 import { fromRoot } from "./lib/fs-utils.mjs";
 
 const baseOnly = argv.includes("--base");
+// 2026-08-12: check-datasets / check-prompts とローカルラボの smoke test を削除。
+// labs/datasets/prompts の正本は eval-lab（ADR-0009）に一本化し、learning-kit 側の複製を撤去したため。
 const checks = [
   "check-sources.mjs",
   "check-source-materials.mjs",
   "check-ontology.mjs",
   "check-contexts.mjs",
   "check-zenn.mjs",
-  "check-datasets.mjs",
-  "check-prompts.mjs",
   "check-local-references.mjs",
 ];
 
@@ -23,36 +23,6 @@ for (const script of checks) {
     stdio: "inherit",
   });
   if (result.status !== 0) failed = true;
-}
-
-console.log("\n== local lab smoke test ==");
-const lab = spawnSync(
-  execPath,
-  [
-    fromRoot("labs/grading-assistant/src/run-local-experiment.mjs"),
-    "--no-write",
-    "--json",
-    "--limit",
-    "2",
-  ],
-  {
-    cwd: fromRoot("."),
-    stdio: "pipe",
-    encoding: "utf8",
-  },
-);
-if (lab.status !== 0) {
-  failed = true;
-  console.error(lab.stderr || lab.stdout);
-} else {
-  try {
-    const parsed = JSON.parse(lab.stdout);
-    if (parsed.aggregate?.count !== 2) throw new Error("unexpected smoke-test count");
-    console.log("✔ local lab smoke test: OK");
-  } catch (error) {
-    failed = true;
-    console.error(`✖ local lab smoke test: ${error instanceof Error ? error.message : error}`);
-  }
 }
 
 if (!baseOnly)

@@ -7,10 +7,10 @@
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
     "esModuleInterop": true,
-    "skipLibCheck": true,
     "resolveJsonModule": true,
+    "skipLibCheck": true,
     "outDir": "dist"
   },
-  "include": ["labs/**/*.ts", "tests/**/*.ts", "vitest.config.ts"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["vitest.config.ts"],
+  "exclude": ["node_modules", "dist", "_to_delete"]
 }

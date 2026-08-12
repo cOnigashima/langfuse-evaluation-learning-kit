@@ -6,7 +6,7 @@ Langfuse と LLM 評価を「触って理解し」、Zenn 本（8章+付録）�
 
 **リポジトリは2つ**（ADR-0009）: ここは執筆・学習用。実装・実行は別リポジトリ `langfuse-learning-kit-eval-lab`（読者が clone する側。`~/Documents/GitHub/cOnigashima/langfuse-learning-kit-eval-lab`。その README が各章「手を動かす」節の原型）。**labs/datasets/prompts の編集・実行は eval-lab 側**——このリポジトリ内の同名ディレクトリは参照専用の写し。
 
-**現在は二周目（本文読者テスト）**: draft（`books/langfuse-evaluation-notes-draft/`・凍結）を著者が読者として通読・操作し、本稿（`books/langfuse-evaluation-notes/`）を章ごとに書き起こす。ルールと進捗は `CONTEXT.md` の「二周目」節。
+**現在は二周目（契約ベース書き起こし。2026-08-07 プロセス改訂＝ADR-0012）**: 章は **`AUTHORING.md` §0 章契約**（最上位規範）＋著者の言葉から本稿（`books/langfuse-evaluation-notes/`）へ前向きに書き起こす。**旧 AI draft は `archive/langfuse-evaluation-notes-draft/` にあり、通読しない**——実測値・コマンド・画面・表を引く採石場としてのみ使う（歴史参照に残る `books/…-draft/` パスはここを指すと読み替える）。**第2部の章順は ADR-0013 で「04 Prompt管理 → 05 人間評価」に確定**（ファイル名・番号の付け替えは一括パス待ち。それまで config の並びと本文の前後参照は一致しない）。ルールと進捗は `CONTEXT.md` の「二周目」節。
 
 ## ルーティング（どのセッションでも、まずここから該当先だけ読む）
 
@@ -17,8 +17,9 @@ Langfuse と LLM 評価を「触って理解し」、Zenn 本（8章+付録）�
 | 用語と関係の定義                     | `my_learning_notes/ONTOLOGY.md`                                                       |
 | 学習の進め方（正）                   | `my_learning_notes/GUIDE.md`                                                          |
 | 各章の詳細設計                       | `my_learning_notes/journeys/`（該当章のファイル）                                     |
-| 執筆方針・章テンプレ・DoD            | `AUTHORING.md`                                                                        |
-| 構造に関する決定                     | `my_learning_notes/decisions/`（最新: ADR-0011 draft/本稿分離・v4 基準。ADR-0009 2リポ構成 / ADR-0010 16GBモデル）  |
+| 執筆方針・章テンプレ・DoD            | `AUTHORING.md`（**§0 章契約が最上位規範**・2026-08-07）                               |
+| 構造に関する決定                     | `my_learning_notes/decisions/`（最新: **ADR-0013 04↔05 章順入れ替え** / **ADR-0012 目的再定義・章契約・draft非読化**。ADR-0011 draft/本稿分離・v4 基準 / ADR-0009 2リポ構成 / ADR-0010 16GBモデル）  |
+| 旧 AI draft（採石場・通読禁止）      | `archive/langfuse-evaluation-notes-draft/`（2026-08-07 移動・ADR-0012。収蔵記録は `archive/README.md`） |
 | 二周目（本文読者テスト）の回し方     | `CONTEXT.md`「二周目」節 + `cc_prompts/` の該当章 kickoff（章ごとに1セッション。**kickoff が無い章は `my_learning_notes/templates/second-lap-kickoff.md` から生成**——前章セッションの出口で作るのが正） |
 | 記事ネタの種                         | `my_learning_notes/SEEDS.md`（単体でブログ1本になる種。章の気づきは journal/）        |
 | Zenn本と商業書の範囲・目的・ギャップ | `my_learning_notes/SCOPE.md`（未カバー機能の棚卸しと17章案を含む）                    |

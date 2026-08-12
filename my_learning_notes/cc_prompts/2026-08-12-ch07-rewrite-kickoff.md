@@ -4,7 +4,7 @@
 
 ## 最初に読むもの（この順・書き始める前）
 
-1. Cowork プロジェクトメモリ `feedback-writing-style.md`（文体NG＋構成FB。**ハッピーパス主軸・異常系はコラム／「いつ・どこで・どうやって見るのか」を必ず書く**、を含む）と `authoring-retrospective.md`（周回の思想・ch07 最小の弧の決定）
+1. `my_learning_notes/STYLE-FEEDBACK.md`（文体NG＋構成FB。**ハッピーパス主軸・異常系はコラム／「いつ・どこで・どうやって見るのか」を必ず書く**、を含む。2026-08-12 に Cowork メモリからリポへ移設＝Claude Code でも読める）。Cowork セッションなら `authoring-retrospective.md`（周回の思想）も参照。最小の弧の決定は本ファイル「決定済みの構成」に転記済み
 2. `my_learning_notes/runs/2026-08-12-ch07-ui-evaluators.md` — **UI ハンズオンの台本**（実測13項目・スクショ13枚の本文/コラム振り分け・読了ライン）
 3. `.claude/skills/ja-style/SKILL.md` と AUTHORING §7。納品前に型照合パス（文単位）
 4. 本稿 `books/langfuse-evaluation-notes/07-llm-as-a-judge.md`（冒頭は 2026-08-12 FB反映済み。「まず素の形」以降が書き換え対象）
@@ -50,3 +50,4 @@
 2. journal 3行（著者のみ。素材候補: 「一周したら、もう一周して繋がって見る」「周回を繰り返すことが大事」＝2026-08-12 の著者の言葉）
 3. CONTEXT 二周目トラッカー ch07 行を更新（現物再読の上）
 4. ch06 の残（Playwright 一括撮り直し等）と混ぜない。ch07 の図版もそのパスに乗る（手撮りダーク→ライト統一）
+5. **ch08 共作ラップ＋再実測の kickoff を生成する**（2026-08-12 追記）: 2026-08-11 の ch08 kickoff は書き起こし用で消費済み（本文 v1 は書き起こし済み）。**その kickoff の「SSRF ガードで登録不可」前提は失効している**——LLM connection はローカルで開通済み（本ファイル「前提の変更」参照）。新 kickoff には、再送信前の検証2項目（締切値を p90 に再設計・空ルーブリック応答確認）と、この章で確定した Judge 校正の実測値を織り込む
